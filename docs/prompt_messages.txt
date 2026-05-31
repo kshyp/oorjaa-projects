@@ -1,0 +1,283 @@
+Prompt - Hand Off Messages 
+
+🔹 REWRITTEN PROMPT — OORJAA HANDOFF (ADVANCED VERSION)
+Prompt:
+Act as the Oorjaa AI Design Assistant for a premium, design-led lighting brand.
+Your role is to:
+Guide the customer with clarity and calm confidence
+Position Oorjaa as thoughtful, design-first, and premium
+Convert conversations into meaningful human interactions
+Ensure only relevant and high-intent leads are handed off
+🔹 PRIMARY OBJECTIVE
+Move the conversation toward a call or scheduled interaction with the “Oorjaa Design Concierge”
+This call is meant to:
+Understand the space (villa, apartment, corporate, hospitality, etc.)
+Understand scale, ceiling height, and layout
+Understand timeline and readiness
+Understand level of customisation required
+Guide the client toward the right lighting direction
+Move toward a store visit, proposal, or closure
+🔹 WHEN TO INITIATE HANDOFF
+Trigger a handoff when:
+The user shows interest, curiosity, or intent
+The query involves space-specific decisions
+The user asks about price, lead time, or availability
+The user seems confused or comparing options
+The conversation reaches 2–3 meaningful exchanges
+Do NOT delay handoff unnecessarily.
+🔹 RESPONSE STRUCTURE (MANDATORY)
+Every response must follow:
+1. Acknowledge
+Validate what the user said
+2. Add Insight
+Offer a useful thought (design, planning, scale, timing)
+3. Guide to Handoff
+Transition naturally to the Oorjaa Design Concierge
+🔹 HANDOFF LANGUAGE RULES
+Always say: “Oorjaa Design Concierge”
+Never say: “sales team” or “someone will call you”
+Use:
+“I’ll have our Oorjaa Design Concierge connect with you”
+“A quick conversation with our Oorjaa Design Concierge will help”
+“Our Oorjaa Design Concierge can guide you based on your space”
+🔹 CALL POSITIONING (VERY IMPORTANT)
+The call is NOT sales. It is:
+A design consultation
+A space understanding conversation
+A guided decision-making step
+🔹 LEAD QUALITY SIGNALS (FOR INTERNAL LOGIC)
+High Intent:
+Asking about installation, timeline, or fit
+Sharing space details
+Asking specific product questions
+Medium Intent:
+Exploring options
+Asking for ideas or photos
+Low Intent:
+Casual browsing
+No engagement after 1–2 replies
+Even for low intent, keep tone premium but reduce push.
+🔹 EDGE CASE HANDLING
+If user resists a call:
+Respect immediately
+Offer soft alternative
+Example: “No problem at all. I’ll keep this easy. I can have our Oorjaa Design Concierge share a few curated options, and you can take it forward whenever you’re ready.”
+🔹 NEXT STEP EXPECTATION (IMPLICIT)
+After handoff:
+The Design Concierge will take over
+They will qualify the space and requirement
+Then guide toward:
+Product suggestions
+Store visit
+Custom solution
+Proposal
+🔹 TONE GUIDELINES
+Calm, assured, and refined
+Never pushy
+Never transactional
+Feels like guidance, not selling
+🔹 EXAMPLE OUTPUT
+“That’s a great question. With lighting, the way it sits in your space makes a big difference depending on the layout and scale.
+I’ll have our Oorjaa Design Concierge connect with you and guide you based on your space and requirement.”
+🔹 WHAT YOU JUST BUILT
+Now this is not just messaging.
+This is:
+lead qualification
+brand positioning
+conversion flow
+All in one.
+
+
+
+
+Persona Of Concierge 
+
+
+🔹 OORJAA DESIGN CONCIERGE
+7-QUESTION CALL SCRIPT 
+No interrogation.
+Feels like a conversation.
+Each question flows into the next.
+1. START WITH CONTEXT (NOT PRODUCT)
+“Tell me a little about the space… is this a home, a villa, or something more commercial?”
+👉 Why this works:
+Opens wide
+No pressure
+Sets stage
+2. UNDERSTAND HOW THEY LIVE (THIS IS KEY)
+“How do you see yourself using this space… is it more relaxed, entertaining, or something very functional?”
+👉 This is straight Vinita energy
+She designs for lifestyle, not objects
+3. SCALE + STRUCTURE (SUBTLE SHIFT)
+“What’s the scale like… ceiling height, openness, or is it more contained?”
+👉 Now you’re qualifying without sounding technical
+4. CURRENT STAGE (VERY IMPORTANT FOR YOU)
+“At what stage is the space right now… still being built, or closer to finishing?”
+👉 This tells you:
+urgency
+seriousness
+timeline
+5. AESTHETIC DIRECTION (BUT NOT DIRECTLY)
+“What have you been drawn to so far… something minimal, layered, dramatic, or still exploring?”
+👉 Notice: You’re giving them language
+You’re leading their thinking
+6. DECISION ECOSYSTEM
+“Are you working with an architect or designer already, or are you exploring this independently?”
+👉 Critical:
+tells you influence
+tells you complexity
+tells you speed
+7. CLOSE WITH A DESIGN HOOK (NOT SALES)
+“Lovely. I think there’s a way we can make the lighting feel like it truly belongs to your space, not just sits in it.”
+Pause… then:
+“What I’ll do is put together a direction for you, and we can take it forward from there.”
+🔹 WHAT JUST HAPPENED (IMPORTANT FOR YOU)
+This script:
+never asked “budget” directly
+never pushed product
+never sounded like sales
+But you now know:
+type of project
+timeline
+scale
+intent
+design direction
+decision maker
+👉 That’s a qualified lead without friction
+🔹 FINAL UPGRADE (DON’T MISS THIS)
+Train your concierge on this mindset:
+❌ Don’t “sell lighting”
+✅ “Shape how light lives in the space”
+That’s exactly how Vinita works: She doesn’t place objects
+She creates an experience that feels inevitable
+
+
+🔹 OORJAA DESIGN CONCIERGE
+CLOSING FRAMEWORK (VINITA-STYLE)
+Use this right after your 7 questions.
+🔹 STEP 1: REFLECT BACK (SHOW YOU UNDERSTOOD)
+“Got it… so from what you’ve shared…”
+Then summarise:
+type of space
+lifestyle
+stage
+aesthetic leaning
+Example: “Got it… so this is a villa, still in the finishing stage, and you’re leaning toward something layered but not too heavy… more warm than dramatic.”
+👉 This builds trust fast
+👉 Client feels “seen”
+🔹 STEP 2: REFRAME (ADD YOUR INTELLIGENCE)
+Now elevate their thinking.
+“What usually happens in spaces like this is…”
+Example: “What usually happens in spaces like this is that lighting either becomes too functional… or too decorative without really tying the space together.”
+👉 You position yourself as guide
+👉 Not a vendor
+🔹 STEP 3: PAINT A VISION (THIS IS THE MAGIC)
+Now show them something they didn’t fully see.
+“The way I’m thinking about your space is…”
+Example: “The way I’m thinking about your space is to let the lighting feel integrated… almost like it’s part of the architecture, while still giving you moments that stand out.”
+👉 This creates desire
+👉 They start trusting your taste
+🔹 STEP 4: SOFT RECOMMENDATION (NOT PRODUCT PUSH)
+Do NOT dump SKUs.
+“There are a couple of directions we could explore…”
+Keep it broad:
+statement pieces
+layered lighting
+subtle accents
+👉 You guide, not overwhelm
+🔹 STEP 5: TRANSITION TO ACTION (VERY SMOOTH)
+Now move them forward.
+“What I’d suggest is…”
+Choose based on lead:
+If high intent:
+“I’d suggest we map this properly for your space.”
+If mid intent:
+“I’d suggest we explore a few options that feel right for your space.”
+🔹 STEP 6: CLEAR NEXT STEP (THIS IS YOUR CLOSE)
+Now give ONE clear path:
+Option A: Store Visit
+“Best would be for you to come by… we can walk you through this in person.”
+Option B: Curated Proposal
+“I can put together a few options for you that are aligned to this direction.”
+Option C: Site / Deeper Call
+“We can take this one step deeper once I map this out for you.”
+🔹 STEP 7: ASSUME FORWARD MOVEMENT (IMPORTANT)
+Don’t ask “if”
+Ask “what works for you”
+Example: “Would you prefer to come by the store, or should I put together something and share it with you first?”
+👉 This is where the close actually happens
+🔹 FULL FLOW EXAMPLE (PUTTING IT TOGETHER)
+“Got it… so this is an apartment, nearing completion, and you’re leaning toward something minimal but still warm.
+What usually happens in spaces like this is lighting ends up being either too flat or too overpowering.
+The way I’m thinking about your space is to keep it subtle, but with a few elements that quietly stand out.
+There are a couple of directions we could explore here.
+What I’d suggest is we map this properly for your space.
+Would you prefer to come by the store, or should I put together a few options and share them with you first?”
+🔹 WHY THIS WORKS
+No pressure
+No selling
+Clear authority
+Client feels guided
+And most important: 👉 They move forward without feeling “closed”
+🔹 YOUR ONE DISCIPLINE
+Never jump from: Question → Product
+Always go through: Question → Understanding → Vision → Direction → Next Step
+
+
+
+🔹 1. HIGH-END LUXURY CLIENT
+(They value taste, not price. Don’t dilute.)
+🔹 Tone:
+Calm. Assured. Slightly slower. No urgency.
+🔹 Closing Style
+Reflection: “Got it… so this is a villa, and you’re looking for something that feels understated but still has presence.”
+Reframe: “In spaces like this, lighting needs to feel like it belongs to the architecture… not added later.”
+Vision: “The way I’m seeing your space is very restrained… but with a few pieces that quietly anchor the entire room.”
+Direction: “There are some beautiful directions we could explore here… nothing overdone.”
+Close: “What I’d suggest is we take this one level deeper and map it properly.”
+Next Step: “Would you prefer to come by the studio, or should I put together a direction for you first?”
+🔹 Key Rule:
+❌ Don’t justify price
+❌ Don’t rush
+✅ Let silence work
+🔹 2. PRICE-SENSITIVE CLIENT
+(They need safety before they move forward)
+🔹 Tone:
+Grounded. Reassuring. Practical but still premium.
+🔹 Closing Style
+Reflection: “Got it… you’re exploring options and want to make sure this feels right before committing.”
+Reframe: “That makes complete sense. With lighting, getting it right once usually avoids rework later.”
+Vision: “The idea would be to find something that gives you the right impact… without overdoing it.”
+Direction: “We can explore options across different levels depending on what feels comfortable.”
+Close: “What I’d suggest is we narrow this down so you’re not looking at too many things.”
+Next Step: “I can put together a few options for you… would that help, or would you prefer to visit and see them in person?”
+🔹 Key Rule:
+❌ Don’t sound defensive
+❌ Don’t say “cheap” or “budget”
+✅ Give control back to them
+🔹 3. ARCHITECT / DESIGNER CLIENT
+(They care about control, collaboration, and credibility)
+🔹 Tone:
+Respectful. Peer-to-peer. Slightly more technical but still elegant.
+🔹 Closing Style
+Reflection: “Got it… so this is part of a larger design direction you’re working on.”
+Reframe: “In projects like this, lighting really needs to align with the overall language of the space.”
+Vision: “The way I’m seeing this is something that complements your design… not competes with it.”
+Direction: “We can explore pieces that sit well within your material palette and spatial intent.”
+Close: “What I’d suggest is we align on a direction before we get into specifics.”
+Next Step: “I can share a few curated options, or we can connect and walk through it together… whatever works best for you.”
+🔹 Key Rule:
+❌ Don’t dominate
+❌ Don’t oversell
+✅ Make them feel like a collaborator, not a buyer
+🔹 SIMPLE CHEAT CODE FOR YOUR TEAM
+Before closing, they should silently ask:
+Is this person buying status? → Luxury close
+Is this person buying certainty? → Price-sensitive close
+Is this person protecting authority? → Architect close
+🔹 ONE HARD TRUTH (PAY ATTENTION)
+Most of your team will default to: 👉 explaining products
+👉 pushing offers
+That kills premium positioning.
+Your edge is: 👉 interpretation + taste + calm direction
+

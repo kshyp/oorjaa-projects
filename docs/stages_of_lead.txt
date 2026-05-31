@@ -1,0 +1,175 @@
+Stages of Lead. 
+
+Use these 10 core stages only:
+new_lead
+engaged
+qualified
+need_identified
+piece_suggested
+custom_opportunity
+call_pitch
+call_scheduled
+human_handoff
+closed
+
+
+
+🔹 OORJAA DESIGN CONCIERGE – STAGE RULES
+1. new_lead
+Entry rule:
+Lead comes in (form / WhatsApp / ad)
+Action:
+Instant response within 30–60 sec
+Goal:
+Get first reply
+Exit rule:
+Lead responds → move to engaged
+2. engaged
+Entry rule:
+Lead replies at least once
+Action:
+Ask 1–2 simple, non-heavy questions
+(Don’t interrogate)
+Goal:
+Keep conversation alive
+Exit rule:
+Lead shares ANY usable info → move to need_identified
+3. need_identified
+Entry rule: You know at least:
+space type (home / villa / commercial)
+intent (new / upgrade / specific area)
+Action:
+Ask structured questions:
+where is this going
+what vibe they like
+approximate size
+Goal:
+Build context
+Exit rule:
+You understand use case clearly → move to qualified
+4. qualified
+Entry rule: At least 2 of these are clear:
+seriousness (not just browsing)
+timeline
+budget comfort (even indirectly)
+Action:
+Mirror their need confidently
+Start positioning Oorjaa as premium
+Goal:
+Confirm they are worth investing time
+Exit rule:
+If good fit → piece_suggested or custom_opportunity
+If weak → move to nurture
+5. piece_suggested
+Entry rule:
+You suggest 1–3 products max
+Action:
+Explain WHY it fits (not just show)
+Goal:
+Create desire + trust
+Exit rule:
+If they want more options → stay
+If they show bigger intent → custom_opportunity
+If they stall → call_pitch
+6. custom_opportunity
+Entry rule: Trigger if:
+large space
+multiple lights
+architect/designer
+unique requirement
+Action:
+Shift tone: “this needs a design conversation”
+Goal:
+Move away from product selling → experience selling
+Exit rule:
+Push to call_pitch
+7. call_pitch
+Entry rule:
+You see complexity OR buying intent
+Action:
+Soft authority close: “This will be best understood on a quick call…”
+Goal:
+Get agreement for call
+Exit rule:
+If yes → call_scheduled
+If hesitation → handle objection and retry once
+If no → back to nurture
+8. call_scheduled
+Entry rule:
+Date + time confirmed
+Action:
+Send confirmation + expectation: “We’ll walk you through options tailored to your space”
+Goal:
+Ensure they show up
+Exit rule:
+Call happens → human_handoff
+No show → retry → else nurture
+9. human_handoff
+Entry rule:
+Lead enters designer/sales flow
+Action:
+Full context passed (this is critical)
+No repetition of questions
+Goal:
+Seamless experience
+Exit rule:
+Proposal starts → proposal_in_progress
+10. proposal_in_progress
+Entry rule:
+Design / costing being built
+Action:
+Internal tracking only
+Goal:
+Speed + clarity
+Exit rule:
+Proposal sent → next stage
+11. proposal_sent
+Entry rule:
+Client has seen it
+Action:
+Follow up within 24 hrs
+Goal:
+Get feedback
+Exit rule:
+Questions → negotiation
+Silence → follow-up cycle → then nurture
+12. negotiation
+Entry rule:
+Objections / changes
+Action:
+Don’t discount fast
+Reinforce value
+Goal:
+Close without killing margin
+Exit rule:
+Yes → closed_won
+No → closed_lost
+13. closed_won
+Action:
+Celebrate
+Move to fulfillment
+Ask for referral later
+14. closed_lost
+Action:
+Tag reason:
+price
+timing
+mismatch
+Goal:
+Learn patterns
+15. nurture
+Entry rule:
+Not ready now
+Action:
+Send:
+inspiration
+new collections
+soft reminders
+Goal:
+Stay top of mind
+16. inactive
+Entry rule:
+No response after 3–5 attempts
+Action:
+One last “closing loop” message
+

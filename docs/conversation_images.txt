@@ -1,0 +1,187 @@
+Further to our discussion this morning and after reviewing the current conversational flow internally, I wanted to suggest a few refinements to improve signal quality, reduce unnecessary visual overload, and make the interaction feel more intentional and design-consultative rather than media-heavy.
+
+The objective is to improve:
+
+conversational relevance
+
+lead qualification quality
+
+contextual catalogue routing
+
+and reduce token/noise overload early in the interaction
+
+Reference Image Behaviour
+
+Let’s avoid making the bot overly image-forward during the early stages of the conversation.
+
+Reference images should only be triggered if the lead explicitly asks for:
+
+references
+images
+inspiration
+examples
+visual ideas
+design references
+mood board
+moodboards
+sample designs
+concepts
+look and feel
+aesthetic references
+style references
+can I see
+show me some options
+show me designs
+do you have examples
+previous work
+project references
+finished projects
+product photos
+product images
+catalogue
+catalog
+brochure
+collection
+range
+portfolio
+what does it look like
+any visuals
+can you share pictures
+can you show me
+any ideas for my space
+textures
+finishes
+material references
+swatches
+samples
+design language
+visual direction
+styling ideas
+décor ideas
+lighting references
+installation references
+handcrafted references
+artisanal references
+earthy look
+wabi sabi style
+rustic references
+contemporary references
+minimal references
+Also, all reference imagery should only be pulled from the Drive link shared by Pratkyash on Tuesday evening.
+
+No external scraping or unrelated visual sourcing.
+
+The intent here is to maintain tighter aesthetic consistency and prevent dilution of the OORJAA visual language.
+
+Material Discovery Logic
+
+The catalogue-routing should ideally happen only after a material-intent trigger.
+
+Possible trigger phrases:
+
+what materials do you use
+materials
+what is this made of
+what material is this
+material details
+tell me about the material
+finish
+finishes
+texture
+textures
+fibre
+banana fibre
+banana fabric
+cement
+faux cement
+cork
+lantana
+natural materials
+sustainable materials
+eco friendly materials
+handcrafted materials
+artisanal materials
+earthy materials
+organic materials
+raw materials
+woven materials
+surface finish
+tactile finish
+how is this made
+what is the process
+what medium is used
+what do you make this with
+is this handmade
+is this natural
+is this sustainable
+tell me more about this finish
+what kind of texture is this
+does this come in other finishes
+what collections do you have in this material
+what products do you have in cork
+what do you make in cement
+show me banana fibre work
+do you have cork lighting
+do you have lantana products
+what is faux cement
+can I see material options
+what are your signature materials
+what are your speciality materials
+what materials are available
+material options
+available finishes
+custom finishes
+handcrafted finish
+rustic finish
+wabi sabi finish
+earthy texture
+matte texture
+natural texture
+woven texture
+The bot can then respond with a concise material overview such as:
+
+“We work with materials such as Banana Fibre, Faux Cement, Cork, and Lantana.”
+
+Important contextual note:
+Many users incorrectly type “Banana Fabric” when they actually mean Banana Fibre. The model should semantically map those together.
+
+Catalogue Routing by Material Intent
+
+If the user expresses interest in Cement / Faux Cement:
+Share:
+
+Wabi Sabi Catalogue ( Has been shared Earlier ) 
+
+Oxide Catalogue ( Has been Shared Earlier ) 
+
+Fibre Fables Catalogue ( Has been Shared Earlier ) 
+
+If the user asks about Cork:
+Share:
+
+Cork Catalogue
+
+If the user asks about Lantana:
+Share:
+
+Lantana Catalogue
+
+The idea is to make the catalogue delivery conditional and context-aware instead of broad-spectrum dumping.
+
+Behavioural Direction of the Bot
+
+The interaction style should feel closer to:
+“Design consultant with memory and contextual understanding”
+
+and less like:
+“Automated catalogue retrieval system”
+
+So ideally:
+
+understand intent first
+
+identify aesthetic/material direction
+
+then progressively reveal relevant references and catalogues
+
+I think this will significantly improve conversation quality and increase higher-intent lead engagement.

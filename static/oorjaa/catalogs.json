@@ -1,0 +1,512 @@
+{
+  "catalogs": [
+    {
+      "id": "shades-of-green-by-oorjaa-product-catalog",
+      "title": "Shades of Green Catalog",
+      "drive_file_id": "1NEyXYrmOIqFtM3i2sIiF-ja8mRAI_UL5",
+      "tags": [
+        "banana-bark",
+        "biophilic",
+        "earthy",
+        "eco-friendly",
+        "green",
+        "lantana",
+        "natural",
+        "organic",
+        "sustainable",
+        "water-hyacinth"
+      ],
+      "description": "Collection celebrating organic, sustainable lighting crafted from natural materials like banana bark, lantana weed, and water hyacinth. Earth-toned pieces that bring the outside in.",
+      "materials": [
+        "banana bark",
+        "lantana weed",
+        "water hyacinth",
+        "natural fibre",
+        "preserved moss"
+      ],
+      "styles": [
+        "organic",
+        "sustainable",
+        "natural",
+        "earthy",
+        "biophilic"
+      ],
+      "lighting_types": [
+        "pendant",
+        "chandelier",
+        "wall sconce",
+        "floor lamp"
+      ],
+      "mood": [
+        "calm",
+        "grounded",
+        "warm",
+        "earthy"
+      ],
+      "colors": [
+        "natural green",
+        "earth brown",
+        "warm amber",
+        "sage"
+      ]
+    },
+    {
+      "id": "wild-catalogue-2024",
+      "title": "Wild Catalog",
+      "drive_file_id": "11tsmaTE6Zj1FC4PGpe0Jv8fZDWxUH1s9",
+      "tags": [
+        "asymmetrical",
+        "branch",
+        "dramatic",
+        "flowing",
+        "freeform",
+        "natural",
+        "naturalistic",
+        "organic",
+        "untamed",
+        "vine",
+        "wild"
+      ],
+      "description": "Organic, freeform lighting inspired by nature's untamed beauty. Flowing, asymmetrical shapes that echo vines, branches, and natural growth patterns.",
+      "materials": [
+        "natural vine",
+        "twisted branch",
+        "handmade paper",
+        "natural fibre",
+        "metal wire"
+      ],
+      "styles": [
+        "wild",
+        "organic",
+        "freeform",
+        "asymmetrical",
+        "naturalistic"
+      ],
+      "lighting_types": [
+        "chandelier",
+        "pendant",
+        "installation",
+        "cluster"
+      ],
+      "mood": [
+        "dramatic",
+        "organic",
+        "bold",
+        "natural"
+      ],
+      "colors": [
+        "natural brown",
+        "warm amber",
+        "earth tone",
+        "deep green"
+      ]
+    },
+    {
+      "id": "uncork-catalogue-feb-2023",
+      "title": "Uncork Catalog",
+      "drive_file_id": "1YMiDFqy68MFy8SWrTG38blCcE6DjCnGH",
+      "tags": [
+        "cork",
+        "cozy",
+        "grain",
+        "inviting",
+        "lightweight",
+        "natural",
+        "organic",
+        "rustic",
+        "sustainable",
+        "textured",
+        "warm"
+      ],
+      "description": "Warm, textured lighting crafted from cork — sustainable, lightweight, and full of character. Each piece showcases cork's natural grain and warmth.",
+      "materials": [
+        "cork",
+        "natural cork",
+        "wine cork",
+        "cork sheet",
+        "wood"
+      ],
+      "styles": [
+        "warm",
+        "textured",
+        "organic",
+        "sustainable",
+        "rustic"
+      ],
+      "lighting_types": [
+        "pendant",
+        "table lamp",
+        "wall sconce"
+      ],
+      "mood": [
+        "warm",
+        "cozy",
+        "textured",
+        "inviting"
+      ],
+      "colors": [
+        "cork brown",
+        "warm honey",
+        "natural tan",
+        "golden amber"
+      ]
+    },
+    {
+      "id": "fibre-fables-catalogue-feb-2023",
+      "title": "Fibre Fables Catalog",
+      "drive_file_id": "1zLiq6KfWWK3aVKl2WR4A7pLkz6XzOONU",
+      "tags": [
+        "artisanal",
+        "fabric",
+        "fibre",
+        "hemp",
+        "layered",
+        "natural",
+        "shibori",
+        "soft",
+        "textile",
+        "woven"
+      ],
+      "description": "Textile and woven lighting exploring fibre craft traditions — shibori-dyed fabrics, woven grasses, and textile membranes that filter light beautifully.",
+      "materials": [
+        "shibori-dyed fibre",
+        "woven textile",
+        "natural grass",
+        "hemp",
+        "cotton",
+        "silk"
+      ],
+      "styles": [
+        "textile",
+        "woven",
+        "artisanal",
+        "soft",
+        "layered"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster",
+        "installation",
+        "screen"
+      ],
+      "mood": [
+        "soft",
+        "diffused",
+        "intimate",
+        "textural"
+      ],
+      "colors": [
+        "indigo",
+        "natural white",
+        "earth tone",
+        "dyed pattern"
+      ]
+    },
+    {
+      "id": "wabi-sabi-catalogue-feb-23",
+      "title": "Wabi Sabi Catalog",
+      "drive_file_id": "1Go6t3QBn1TmpzEfxuK3Oex_-xz3RFdoc",
+      "tags": [
+        "aged",
+        "asymmetrical",
+        "contemplative",
+        "imperfect",
+        "japanese",
+        "minimal",
+        "quiet",
+        "serene",
+        "transient",
+        "wabi sabi",
+        "wabi-sabi",
+        "weathered"
+      ],
+      "description": "Imperfect, minimal lighting inspired by Japanese wabi-sabi philosophy. Asymmetrical forms, weathered surfaces, and quiet elegance that celebrates transience.",
+      "materials": [
+        "weathered metal",
+        "aged wood",
+        "handmade paper",
+        "ceramic",
+        "stone"
+      ],
+      "styles": [
+        "wabi sabi",
+        "imperfect",
+        "japanese",
+        "minimal",
+        "asymmetrical"
+      ],
+      "lighting_types": [
+        "pendant",
+        "table lamp",
+        "floor lamp",
+        "wall sconce"
+      ],
+      "mood": [
+        "serene",
+        "contemplative",
+        "quiet",
+        "intimate"
+      ],
+      "colors": [
+        "aged bronze",
+        "weathered grey",
+        "natural white",
+        "earth tone",
+        "patina"
+      ]
+    },
+    {
+      "id": "paper-updated-on-feb-23-2",
+      "title": "Paper Catalog",
+      "drive_file_id": "1_yUoeRFofqW1m_nVoJnmCxHSgCEqnehz",
+      "tags": [
+        "delicate",
+        "ethereal",
+        "handmade-paper",
+        "japanese-inspired",
+        "lokta",
+        "minimal",
+        "paper",
+        "serene",
+        "shibori",
+        "soft",
+        "translucent"
+      ],
+      "description": "Delicate lighting from lokta paper, handmade paper, and shibori-dyed paper. Light filters through translucent layers creating soft, ethereal glows.",
+      "materials": [
+        "lokta paper",
+        "handmade paper",
+        "shibori paper",
+        "rice paper",
+        "translucent membrane"
+      ],
+      "styles": [
+        "delicate",
+        "ethereal",
+        "organic",
+        "minimal",
+        "japanese-inspired"
+      ],
+      "lighting_types": [
+        "pendant",
+        "table lamp",
+        "floor lamp",
+        "lantern"
+      ],
+      "mood": [
+        "soft",
+        "ethereal",
+        "intimate",
+        "serene"
+      ],
+      "colors": [
+        "warm white",
+        "cream",
+        "natural beige",
+        "soft amber",
+        "indigo pattern"
+      ]
+    },
+    {
+      "id": "oxide-catalogue-feb-23",
+      "title": "Oxide Catalog",
+      "drive_file_id": "1JPRgAD8nPcGNlD2IInJEMAoIWfL2FN5n",
+      "tags": [
+        "brutalist",
+        "concrete",
+        "contemporary",
+        "copper",
+        "dramatic",
+        "industrial",
+        "metal",
+        "minimal",
+        "oxide",
+        "raw",
+        "steel"
+      ],
+      "description": "Industrial and raw aesthetic lighting using concrete dust, oxidized metals, and unfinished surfaces. Bold pieces for contemporary architectural spaces.",
+      "materials": [
+        "concrete dust",
+        "oxidized metal",
+        "raw steel",
+        "copper",
+        "cast concrete"
+      ],
+      "styles": [
+        "industrial",
+        "raw",
+        "minimal",
+        "brutalist",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "pendant",
+        "wall sconce",
+        "track",
+        "flush mount"
+      ],
+      "mood": [
+        "dramatic",
+        "bold",
+        "raw",
+        "edgy"
+      ],
+      "colors": [
+        "concrete grey",
+        "rust",
+        "patina green",
+        "blackened steel",
+        "raw copper"
+      ]
+    },
+    {
+      "id": "lantana-catalogue-updated-on-feb-23-3",
+      "title": "Lantana Catalog",
+      "drive_file_id": "1slaj11he9ifUVSXseFSELhll5tT4kVjM",
+      "tags": [
+        "earthy",
+        "eco-conscious",
+        "invasive-species",
+        "lantana",
+        "natural",
+        "organic",
+        "restoration",
+        "rustic",
+        "sustainable",
+        "weed"
+      ],
+      "description": "Lighting crafted from lantana camara, an invasive weed transformed into beautiful craft material. Each piece tells a story of ecological restoration.",
+      "materials": [
+        "lantana weed",
+        "invasive weed",
+        "natural fibre",
+        "wood"
+      ],
+      "styles": [
+        "organic",
+        "rustic",
+        "eco-conscious",
+        "transformative"
+      ],
+      "lighting_types": [
+        "pendant",
+        "table lamp",
+        "floor lamp"
+      ],
+      "mood": [
+        "warm",
+        "conscious",
+        "natural",
+        "earthy"
+      ],
+      "colors": [
+        "natural brown",
+        "wood tone",
+        "warm amber"
+      ]
+    },
+    {
+      "id": "raw-catalogue",
+      "title": "RAW Catalog",
+      "drive_file_id": "1GauNW9Y_8laiWSvEgH-6bS5sYeRKUUOn",
+      "tags": [
+        "authentic",
+        "clay",
+        "earthy",
+        "grounded",
+        "honest",
+        "natural",
+        "organic",
+        "raw",
+        "stone",
+        "unfinished",
+        "wabi-sabi",
+        "wood"
+      ],
+      "description": "Earthy, unrefined lighting celebrating raw natural materials in their most honest state. Unfinished wood, stone, and natural fibres left beautifully imperfect.",
+      "materials": [
+        "raw wood",
+        "stone",
+        "natural fibre",
+        "clay",
+        "unbleached cotton"
+      ],
+      "styles": [
+        "raw",
+        "earthy",
+        "natural",
+        "wabi-sabi",
+        "honest"
+      ],
+      "lighting_types": [
+        "pendant",
+        "wall sconce",
+        "table lamp"
+      ],
+      "mood": [
+        "grounded",
+        "honest",
+        "warm",
+        "authentic"
+      ],
+      "colors": [
+        "raw wood",
+        "stone grey",
+        "natural beige",
+        "earth brown"
+      ]
+    },
+    {
+      "id": "latest-catalogue",
+      "title": "Latest Catalog",
+      "drive_file_id": "1T7tZ26vXGhFTd6h7w4OulHuhhQL4zhsG",
+      "tags": [
+        "contemporary",
+        "current",
+        "dynamic",
+        "experimental",
+        "fresh",
+        "innovative",
+        "mixed-media",
+        "modern",
+        "new",
+        "sophisticated"
+      ],
+      "description": "Contemporary, current lighting designs showcasing Oorjaa's latest innovations and directions. Fresh takes on material exploration and form.",
+      "materials": [
+        "mixed media",
+        "experimental material",
+        "metal",
+        "glass",
+        "composite"
+      ],
+      "styles": [
+        "contemporary",
+        "current",
+        "modern",
+        "experimental",
+        "innovative"
+      ],
+      "lighting_types": [
+        "pendant",
+        "chandelier",
+        "floor lamp",
+        "wall sconce",
+        "installation"
+      ],
+      "mood": [
+        "fresh",
+        "modern",
+        "dynamic",
+        "sophisticated"
+      ],
+      "colors": [
+        "chrome",
+        "matte black",
+        "warm white",
+        "clear glass",
+        "metallic"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5107 @@
+{
+  "projects": [
+    {
+      "id": "ardoran-residence-mulshi",
+      "title": "Ardoran Residence, Mulshi",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "Mulshi",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2022-03-03_at_3.43.12_PM.jpg?v=1648471160&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "arc-floor-lamp",
+        "brass",
+        "fibre-fables",
+        "floor-lamp",
+        "handmade-paper",
+        "india",
+        "intimate",
+        "metal",
+        "natural-beige",
+        "organic",
+        "paper",
+        "residence",
+        "residential",
+        "sculptural",
+        "wabi-sabi",
+        "wall-sconce",
+        "warm",
+        "warm-white",
+        "wood",
+        "woven-fibre"
+      ],
+      "materials": [
+        "handmade paper",
+        "metal",
+        "wood",
+        "woven fibre"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "wabi-sabi"
+      ],
+      "lighting_types": [
+        "arc floor lamp",
+        "wall sconce",
+        "floor lamp"
+      ],
+      "mood": [
+        "warm",
+        "intimate",
+        "ambient"
+      ],
+      "colors": [
+        "warm white",
+        "amber",
+        "natural beige",
+        "brass"
+      ],
+      "catalogs": [
+        "Paper",
+        "Wabi Sabi",
+        "Fibre Fables"
+      ],
+      "description": "A voluminous handmade paper shade billows like a gathered cloud from a sweeping black arc, casting a soft, diffused warmth that anchors the room in quiet, organic serenity.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/ardoran-residence-mulshi",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2022-03-03_at_3.43.12_PM.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2022-03-03_at_3.43.12_PM.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2022-03-03_at_3.43.35_PM.jpg"
+      ],
+      "_match_score": 0.65,
+      "_matched_to": "Azlan Residence"
+    },
+    {
+      "id": "azlan-residence",
+      "title": "Azlan Residence",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/IMG_5738.jpg?v=1632900944&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "arc-floor-lamp",
+        "brass",
+        "fibre-fables",
+        "floor-lamp",
+        "handmade-paper",
+        "india",
+        "intimate",
+        "metal",
+        "natural-beige",
+        "organic",
+        "paper",
+        "residence",
+        "residential",
+        "sculptural",
+        "wabi-sabi",
+        "wall-sconce",
+        "warm",
+        "warm-white",
+        "wood",
+        "woven-fibre"
+      ],
+      "materials": [
+        "handmade paper",
+        "metal",
+        "wood",
+        "woven fibre"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "wabi-sabi"
+      ],
+      "lighting_types": [
+        "arc floor lamp",
+        "wall sconce",
+        "floor lamp"
+      ],
+      "mood": [
+        "warm",
+        "intimate",
+        "ambient"
+      ],
+      "colors": [
+        "warm white",
+        "amber",
+        "natural beige",
+        "brass"
+      ],
+      "catalogs": [
+        "Paper",
+        "Wabi Sabi",
+        "Fibre Fables"
+      ],
+      "description": "A voluminous handmade paper shade billows like a gathered cloud from a sweeping black arc, casting a soft, diffused warmth that anchors the room in quiet, organic serenity.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/azlan-residence",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/IMG_5738.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG_6104_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG_6077_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG_5808_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG_5803_480x480.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Azlan Residence"
+    },
+    {
+      "id": "bloni-flagship-boutique-new-delhi",
+      "title": "Bloni Flagship Boutique - New Delhi",
+      "type": "",
+      "space": "",
+      "location": "New Delhi",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Bloni-Flagship-Boutique---New-Delhi.jpg?v=1554883777&width=2048",
+      "tags": [],
+      "materials": [],
+      "styles": [],
+      "lighting_types": [],
+      "mood": [],
+      "colors": [],
+      "catalogs": [],
+      "description": "",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/bloni-flagship-boutique-new-delhi",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Bloni-Flagship-Boutique---New-Delhi.jpg"
+      ],
+      "_match_score": 0.407,
+      "_matched_to": "Fatty Bao - Andheri"
+    },
+    {
+      "id": "bombay-brasserie",
+      "title": "Bombay Brasserie",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Bombay-Brasserie.jpg?v=1554883847&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "brass",
+        "clear-glass",
+        "contemporary",
+        "eclectic",
+        "glass",
+        "handmade-paper",
+        "hospitality",
+        "india",
+        "industrial",
+        "intimate",
+        "latest",
+        "metal",
+        "oxide",
+        "pendant",
+        "raw",
+        "restaurant",
+        "suspended-cluster",
+        "under-counter-led-strip",
+        "warm",
+        "warm-white"
+      ],
+      "materials": [
+        "glass",
+        "metal",
+        "brass",
+        "handmade paper"
+      ],
+      "styles": [
+        "contemporary",
+        "industrial",
+        "eclectic"
+      ],
+      "lighting_types": [
+        "pendant",
+        "suspended cluster",
+        "under-counter LED strip"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "intimate"
+      ],
+      "colors": [
+        "warm white",
+        "amber",
+        "brass",
+        "clear glass"
+      ],
+      "catalogs": [
+        "Oxide",
+        "RAW",
+        "Latest"
+      ],
+      "description": "Inverted glass pendants cascade above a marble bar counter, their warm amber glow pooling softly over teal stools and hand-painted mosaic floors, weaving industrial structure with artisanal warmth.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/bombay-brasserie",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Bombay-Brasserie.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/bombay1.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/bombay5.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/bombay3.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/bombay4.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Bombay Brasserie"
+    },
+    {
+      "id": "bounce-omr-salon",
+      "title": "Bounce OMR Salon",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "Chennai",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/06.Bounce_OMR.jpg?v=1632823593&width=2048",
+      "tags": [
+        "ambient",
+        "bold",
+        "ceiling-flush",
+        "chennai",
+        "concrete-dust",
+        "contemporary",
+        "dramatic",
+        "forest-green",
+        "handmade-paper",
+        "hospitality",
+        "industrial",
+        "installation",
+        "matte-black",
+        "metal",
+        "natural-beige",
+        "oxide",
+        "playful",
+        "raw",
+        "restaurant",
+        "sculptural",
+        "shades-of-green",
+        "track",
+        "warm-bronze",
+        "whimsical",
+        "wood"
+      ],
+      "materials": [
+        "concrete dust",
+        "metal",
+        "wood",
+        "handmade paper"
+      ],
+      "styles": [
+        "sculptural",
+        "industrial",
+        "playful",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "installation",
+        "ceiling flush",
+        "track"
+      ],
+      "mood": [
+        "bold",
+        "dramatic",
+        "whimsical",
+        "ambient"
+      ],
+      "colors": [
+        "matte black",
+        "forest green",
+        "warm bronze",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Oxide",
+        "Shades of Green",
+        "RAW"
+      ],
+      "description": "A ceiling installation of salon tools — hair dryers, scissors, combs, and bottles — cast in matte concrete and earthy pigments, suspended mid-air in playful choreography against a warm blush ceiling, blurring the line between functional object and sculptural art.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/bounce-omr-salon",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/06.Bounce_OMR.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/09.Bounce_OMR_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/02.Bounce_OMR_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/04.Bounce_OMR_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/10.Bounce_OMR_1024x1024.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Bounce OMR Salon"
+    },
+    {
+      "id": "burma-burma",
+      "title": "Burma Burma",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Burma-Burma.jpg?v=1554883905&width=2048",
+      "tags": [
+        "aged-silver",
+        "bold",
+        "brass",
+        "charcoal-grey",
+        "cluster",
+        "dramatic",
+        "fibre-fables",
+        "handmade-paper",
+        "hospitality",
+        "india",
+        "industrial",
+        "metal",
+        "oxide",
+        "pendant",
+        "raw",
+        "restaurant",
+        "rustic",
+        "sculptural",
+        "track",
+        "warm",
+        "warm-amber",
+        "woven-mesh"
+      ],
+      "materials": [
+        "metal",
+        "woven mesh",
+        "brass",
+        "handmade paper"
+      ],
+      "styles": [
+        "industrial",
+        "rustic",
+        "sculptural"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster",
+        "track"
+      ],
+      "mood": [
+        "warm",
+        "dramatic",
+        "bold"
+      ],
+      "colors": [
+        "aged silver",
+        "warm amber",
+        "charcoal grey",
+        "brass"
+      ],
+      "catalogs": [
+        "Oxide",
+        "RAW",
+        "Fibre Fables"
+      ],
+      "description": "Monumental hand-etched metal pendants with woven mesh bodies hang in a dramatic cluster, casting warm amber pools across the restaurant's eclectic interior, their oxidized patina and artisanal detailing evoking ancient ceremonial vessels reborn as light.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/burma-burma",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Burma-Burma.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/IMG-20180401-WA0017.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/IMG-20180401-WA0016.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/IMG-20180401-WA0015.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/IMG-20180401-WA0014.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Burma Burma"
+    },
+    {
+      "id": "cowrks-rmz-infinity-bangalore-1",
+      "title": "Cowrks, RMZ Infinity, Bangalore",
+      "type": "Commercial",
+      "space": "Office",
+      "location": "Bangalore",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Cowrks_-RMZ-Infinity_-Bangalore.jpg?v=1554884144&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "brass",
+        "cage-pendant",
+        "cluster-chandelier",
+        "commercial",
+        "contemporary",
+        "glass",
+        "india",
+        "industrial",
+        "inviting",
+        "latest",
+        "metal",
+        "office",
+        "oxide",
+        "pendant",
+        "raw",
+        "rustic",
+        "warm",
+        "warm-white",
+        "wire"
+      ],
+      "materials": [
+        "brass",
+        "metal",
+        "glass",
+        "wire"
+      ],
+      "styles": [
+        "industrial",
+        "contemporary",
+        "rustic"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster chandelier",
+        "cage pendant"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "inviting"
+      ],
+      "colors": [
+        "brass",
+        "amber",
+        "warm white"
+      ],
+      "catalogs": [
+        "Oxide",
+        "RAW",
+        "Latest"
+      ],
+      "description": "A curated interplay of antique brass dome pendants and open wire-cage cluster chandeliers casts a honeyed amber glow across this collaborative workspace, marrying raw industrial character with warm, convivial light.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/cowrks-rmz-infinity-bangalore-1",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Cowrks_-RMZ-Infinity_-Bangalore.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/DSC_2450-min.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/DSC_2212-min.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/DSC_2526-min.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/DSC_2183-min.jpg"
+      ],
+      "_match_score": 0.588,
+      "_matched_to": "RMZ Coworks Infinity"
+    },
+    {
+      "id": "cummins",
+      "title": "Cummins",
+      "type": "Commercial",
+      "space": "Office",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/DSCN1747.jpg?v=1632821549&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "chandelier",
+        "cluster-installation",
+        "commercial",
+        "contemporary",
+        "dramatic",
+        "fibre-fables",
+        "golden-yellow",
+        "handmade-paper",
+        "india",
+        "lokta-paper",
+        "metal-armature",
+        "natural-beige",
+        "office",
+        "organic",
+        "paper",
+        "pendant",
+        "sculptural",
+        "warm",
+        "warm-white",
+        "wild",
+        "woven-fibre"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "metal armature",
+        "woven fibre"
+      ],
+      "styles": [
+        "sculptural",
+        "organic",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "chandelier",
+        "cluster installation",
+        "pendant"
+      ],
+      "mood": [
+        "warm",
+        "dramatic",
+        "ambient"
+      ],
+      "colors": [
+        "warm white",
+        "amber",
+        "natural beige",
+        "golden yellow"
+      ],
+      "catalogs": [
+        "Fibre Fables",
+        "Paper",
+        "Wild"
+      ],
+      "description": "A sweeping, cloud-like cluster of geometric paper lanterns cascades from the double-height ceiling, their translucent faceted forms glowing with warm amber light that transforms the corporate lobby into an intimate, almost ceremonial space.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/cummins",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/DSCN1747.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/DSCN1747_540x_e02471c0-aabc-4a3a-9637-19fb3e426817_480x480.webp"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Cummins"
+    },
+    {
+      "id": "discovery-nandi",
+      "title": "Discovery- Nandi",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "Nandi Hills",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Bedroom_5.jpg?v=1632824363&width=2048",
+      "tags": [
+        "ambient",
+        "ceiling-flush",
+        "contemporary",
+        "cool-blue",
+        "glass",
+        "handmade-paper",
+        "hospitality",
+        "metal",
+        "minimal",
+        "nandi hills",
+        "natural-beige",
+        "organic",
+        "paper",
+        "pendant",
+        "restaurant",
+        "serene",
+        "soft",
+        "wabi-sabi",
+        "warm-white"
+      ],
+      "materials": [
+        "handmade paper",
+        "metal",
+        "glass"
+      ],
+      "styles": [
+        "minimal",
+        "contemporary",
+        "organic"
+      ],
+      "lighting_types": [
+        "ceiling flush",
+        "pendant"
+      ],
+      "mood": [
+        "serene",
+        "ambient",
+        "soft"
+      ],
+      "colors": [
+        "warm white",
+        "natural beige",
+        "cool blue"
+      ],
+      "catalogs": [
+        "Wabi Sabi",
+        "Paper"
+      ],
+      "description": "A softly diffused circular ceiling fixture casts a gentle, moon-like glow through handmade paper, washing the rustic stone and aged wood interior in a serene, understated luminescence.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/discovery-nandi",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Bedroom_5.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Conference_2_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Reception_INT_3_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Dining_new_1024x1024.jpg"
+      ],
+      "_match_score": 0.97,
+      "_matched_to": "Discovery - Nandi"
+    },
+    {
+      "id": "en-harmonie-residency",
+      "title": "En Harmonie Residency",
+      "type": "Commercial",
+      "space": "Office",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2022-01-28_at_4.08.40_PM.jpg?v=1648471802&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "botanical",
+        "cluster",
+        "commercial",
+        "handmade-paper",
+        "india",
+        "intimate",
+        "lokta-paper",
+        "metal-wire-frame",
+        "natural-beige",
+        "office",
+        "organic",
+        "paper",
+        "pendant",
+        "sculptural",
+        "shades-of-green",
+        "warm",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "metal wire frame"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "botanical"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster"
+      ],
+      "mood": [
+        "warm",
+        "intimate",
+        "ambient"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Paper",
+        "Wild",
+        "Shades of Green"
+      ],
+      "description": "Layered petal-form pendants crafted from translucent handmade paper bloom like luminous flowers against a deep navy wall, casting a honeyed amber glow that softens the industrial rawness of the exposed mesh ceiling above.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/en-harmonie-residency",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2022-01-28_at_4.08.40_PM.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2022-01-28_at_4.08.39_PM.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2022-01-28_at_4.08.40_PM.jpg"
+      ],
+      "_match_score": 0.632,
+      "_matched_to": "Ashwith residency"
+    },
+    {
+      "id": "fatty-bao-kolkata",
+      "title": "Fatty Bao Kolkata",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "Kolkata",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/The_Fatty_Bao_Kolkata__Photo_Sanjay_Ramchandran_64W4608_015.jpg?v=1632824628&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "bamboo",
+        "cluster",
+        "eclectic",
+        "fabric",
+        "festive",
+        "fibre-fables",
+        "handmade-paper",
+        "hospitality",
+        "installation",
+        "kolkata",
+        "metal",
+        "natural-beige",
+        "organic",
+        "paper",
+        "pendant",
+        "red",
+        "restaurant",
+        "rustic",
+        "warm",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "bamboo",
+        "metal",
+        "fabric"
+      ],
+      "styles": [
+        "organic",
+        "eclectic",
+        "rustic"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster",
+        "installation"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "festive"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "red",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Paper",
+        "Fibre Fables",
+        "Wild"
+      ],
+      "description": "A cascading canopy of handmade paper lanterns glows with amber warmth, transforming the industrial ceiling into a luminous, festive sky that anchors the restaurant's pan-Asian soul.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/fatty-bao-kolkata",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/The_Fatty_Bao_Kolkata__Photo_Sanjay_Ramchandran_64W4608_015.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/The_Fatty_Bao_Kolkata__Photo_Sanjay_Ramchandran_64W4586_1_013_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/The_Fatty_Bao_Kolkata__Photo_Sanjay_Ramchandran__64W4548_011_1024x1024.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Fatty Bao Kolkata"
+    },
+    {
+      "id": "fatty-bao-mumbai",
+      "title": "Fatty Bao Mumbai",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "Mumbai",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/The-Fatty-Bao-Bandra-Mumbai-2.jpg?v=1632824816&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "bar-pendant",
+        "brass",
+        "ceiling-flush",
+        "contemporary",
+        "eclectic",
+        "fibre-fables",
+        "glass",
+        "handmade-paper",
+        "hospitality",
+        "metal",
+        "mumbai",
+        "natural-beige",
+        "paper",
+        "pendant",
+        "playful",
+        "restaurant",
+        "sculptural",
+        "warm",
+        "warm-white",
+        "wild",
+        "woven-fibre"
+      ],
+      "materials": [
+        "handmade paper",
+        "metal",
+        "glass",
+        "woven fibre"
+      ],
+      "styles": [
+        "eclectic",
+        "contemporary",
+        "sculptural"
+      ],
+      "lighting_types": [
+        "pendant",
+        "ceiling flush",
+        "bar pendant"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "playful"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "brass",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Paper",
+        "Fibre Fables",
+        "Wild"
+      ],
+      "description": "Softly glowing pendants in handmade paper and woven fibre cast a warm amber wash over the bar alcove, their organic forms echoing the restaurant's vibrant mural-clad walls with quiet, artisanal intimacy.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/fatty-bao-mumbai",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/The-Fatty-Bao-Bandra-Mumbai-2.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/11539011_917110594978360_569795237291820242_o_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG_3158_1024x1024.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Fatty Bao mumbai"
+    },
+    {
+      "id": "fias-lounge-bangalore",
+      "title": "Fias Lounge - Bangalore",
+      "type": "Hospitality",
+      "space": "Lounge",
+      "location": "Bangalore",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/IMG-20220817-WA0006.jpg?v=1671542058&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "banana-bark",
+        "bangalore",
+        "brass",
+        "cluster",
+        "contemporary",
+        "fibre-fables",
+        "gold",
+        "handmade-paper",
+        "hospitality",
+        "installation",
+        "intimate",
+        "lounge",
+        "metal",
+        "natural-beige",
+        "organic",
+        "pendant",
+        "sculptural",
+        "shades-of-green",
+        "warm",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "banana bark",
+        "handmade paper",
+        "metal",
+        "brass"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster",
+        "installation"
+      ],
+      "mood": [
+        "warm",
+        "intimate",
+        "ambient"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "gold",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Wild",
+        "Fibre Fables",
+        "Shades of Green"
+      ],
+      "description": "Voluminous banana bark or handmade paper pendants bloom like gilded florals above the entrance, casting a honeyed amber glow that transforms Fia's lounge threshold into an intimate, nature-infused welcome.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/fias-lounge-bangalore",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/IMG-20220817-WA0006.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG-20220817-WA0006.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG-20220817-WA0005.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG-20220817-WA0007_1.jpg"
+      ],
+      "_match_score": 0.955,
+      "_matched_to": "Fias Lounge Bangalore"
+    },
+    {
+      "id": "fire-side",
+      "title": "Fire Side",
+      "type": "Commercial",
+      "space": "Office",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Fire-Side.jpg?v=1554892478&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "botanical",
+        "cluster",
+        "commercial",
+        "handmade-paper",
+        "india",
+        "intimate",
+        "lokta-paper",
+        "metal-wire-frame",
+        "natural-beige",
+        "office",
+        "organic",
+        "paper",
+        "pendant",
+        "sculptural",
+        "shades-of-green",
+        "warm",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "metal wire frame"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "botanical"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster"
+      ],
+      "mood": [
+        "warm",
+        "intimate",
+        "ambient"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Paper",
+        "Wild",
+        "Shades of Green"
+      ],
+      "description": "Layered petal-form pendants crafted from translucent handmade paper bloom like luminous flowers against a deep navy wall, casting a honeyed amber glow that softens the industrial rawness of the exposed mesh ceiling above.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/fire-side",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Fire-Side.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/Image-5.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/Image-3.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/Image-2_ac117d72-cd7e-4c4b-a991-da4f3dba6654.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/Image-1_65af1a42-d270-44db-92c0-6cf9372eadda.jpg"
+      ],
+      "_match_score": 0.538,
+      "_matched_to": "Ashwith residency"
+    },
+    {
+      "id": "foo-at-jio-world-drive-mumbai",
+      "title": "Foo at Jio World Drive, Mumbai",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "Mumbai",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2022-03-03_at_4.53.26_PM.jpg?v=1648471277&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "bar-pendant",
+        "brass",
+        "ceiling-flush",
+        "contemporary",
+        "eclectic",
+        "fibre-fables",
+        "glass",
+        "handmade-paper",
+        "hospitality",
+        "metal",
+        "mumbai",
+        "natural-beige",
+        "paper",
+        "pendant",
+        "playful",
+        "restaurant",
+        "sculptural",
+        "warm",
+        "warm-white",
+        "wild",
+        "woven-fibre"
+      ],
+      "materials": [
+        "handmade paper",
+        "metal",
+        "glass",
+        "woven fibre"
+      ],
+      "styles": [
+        "eclectic",
+        "contemporary",
+        "sculptural"
+      ],
+      "lighting_types": [
+        "pendant",
+        "ceiling flush",
+        "bar pendant"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "playful"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "brass",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Paper",
+        "Fibre Fables",
+        "Wild"
+      ],
+      "description": "Softly glowing pendants in handmade paper and woven fibre cast a warm amber wash over the bar alcove, their organic forms echoing the restaurant's vibrant mural-clad walls with quiet, artisanal intimacy.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/foo-at-jio-world-drive-mumbai",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2022-03-03_at_4.53.26_PM.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2022-03-03_at_4.53.26_PM.jpg"
+      ],
+      "_match_score": 0.522,
+      "_matched_to": "Fatty Bao mumbai"
+    },
+    {
+      "id": "foo-mumbai",
+      "title": "Foo Mumbai",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "Mumbai",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/185A9947-Edit.jpg?v=1632826204&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "asian-inspired",
+        "bamboo",
+        "chandelier",
+        "cluster-installation",
+        "dark-bronze",
+        "dramatic",
+        "fibre-fables",
+        "handmade-paper",
+        "hospitality",
+        "metal",
+        "mumbai",
+        "natural-beige",
+        "natural-fibre",
+        "organic",
+        "pendant",
+        "raw",
+        "restaurant",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-white"
+      ],
+      "materials": [
+        "handmade paper",
+        "natural fibre",
+        "metal",
+        "bamboo"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "Asian-inspired"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster installation",
+        "chandelier"
+      ],
+      "mood": [
+        "warm",
+        "dramatic",
+        "ambient"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "natural beige",
+        "dark bronze"
+      ],
+      "catalogs": [
+        "Fibre Fables",
+        "RAW",
+        "Wabi Sabi"
+      ],
+      "description": "A cascading vertical cluster of conical handmade-paper pendants suspended at staggered heights bathes the double-height restaurant atrium in a honeyed amber glow, evoking the quiet ceremony of traditional Asian lanterns reimagined through a contemporary craft lens.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/foo-mumbai",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/185A9947-Edit.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Foo-Restaurant-Interior-Images-6-963x580_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2018-08-30_at_4.41.49_PM_600x600.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Foo Mumbai"
+    },
+    {
+      "id": "gayathri-residence",
+      "title": "Private Residence, Bangalore",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "Bangalore",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Picture1_copy.jpg?v=1499864653&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "artisanal",
+        "bamboo",
+        "black",
+        "chandelier",
+        "cluster-installation",
+        "dramatic",
+        "fibre-fables",
+        "handmade-paper",
+        "indore",
+        "metal-wire",
+        "natural-beige",
+        "natural-fibre",
+        "organic",
+        "pendant",
+        "residence",
+        "residential",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-yellow",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "natural fibre",
+        "metal wire",
+        "bamboo"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "artisanal"
+      ],
+      "lighting_types": [
+        "chandelier",
+        "cluster installation",
+        "pendant"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "dramatic"
+      ],
+      "colors": [
+        "amber",
+        "warm yellow",
+        "natural beige",
+        "black"
+      ],
+      "catalogs": [
+        "Fibre Fables",
+        "Wild",
+        "Wabi Sabi"
+      ],
+      "description": "A cascading cluster of handmade paper and woven fibre disc pendants glows in deep amber warmth, their jellyfish-like forms suspended in organic freefall beneath a geometric skylight, transforming natural light and inner illumination into a single breathing sculpture.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/gayathri-residence",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Picture1_copy.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Picture1_copy_540x_84d966e7-418e-4d95-91dd-016caadc4c56_480x480.jpg"
+      ],
+      "_match_score": 0.846,
+      "_matched_to": "Private Residence Indore"
+    },
+    {
+      "id": "gayathri-residence-1",
+      "title": "Gayathri Residence",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Gayathri-Residence.jpg?v=1554897860&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "biomorphic",
+        "chandelier",
+        "cluster-pendant",
+        "dramatic",
+        "glass-bulb",
+        "handmade-paper",
+        "india",
+        "installation",
+        "lokta-paper",
+        "metal-wire",
+        "natural-beige",
+        "organic",
+        "paper",
+        "residence",
+        "residential",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "metal wire",
+        "glass bulb"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "biomorphic"
+      ],
+      "lighting_types": [
+        "chandelier",
+        "installation",
+        "cluster pendant"
+      ],
+      "mood": [
+        "warm",
+        "dramatic",
+        "ambient"
+      ],
+      "colors": [
+        "warm white",
+        "amber",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Wild",
+        "Paper",
+        "Wabi Sabi"
+      ],
+      "description": "Cascading cloud-like forms of hand-textured paper unfurl across a double-height atrium, their rippled surfaces catching warm amber light that drips downward through suspended filament bulbs like luminous rainfall.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/gayathri-residence-1",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Gayathri-Residence.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/gayatri.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/Picture3.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/Picture1.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/Picture2.jpg"
+      ],
+      "_match_score": 0.857,
+      "_matched_to": "Gayathri residence - new"
+    },
+    {
+      "id": "gensler",
+      "title": "Gensler (Hyderabad)",
+      "type": "Commercial",
+      "space": "Office",
+      "location": "Hyderabad",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/IMG-20220907-WA0019.jpg?v=1671542281&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "cluster",
+        "commercial",
+        "contemporary",
+        "dramatic",
+        "fibre-fables",
+        "golden-yellow",
+        "handmade-paper",
+        "hyderabad",
+        "installation",
+        "lokta-paper",
+        "metal-armature",
+        "natural-beige",
+        "natural-fibre",
+        "office",
+        "organic",
+        "paper",
+        "pendant",
+        "sculptural",
+        "warm",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "metal armature",
+        "natural fibre"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster",
+        "installation"
+      ],
+      "mood": [
+        "warm",
+        "dramatic",
+        "ambient"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "golden yellow",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Wild",
+        "Paper",
+        "Fibre Fables"
+      ],
+      "description": "Voluminous cloud-like pendants of layered handmade paper and natural fibre billow from the ceiling, casting a warm amber glow that softens the corporate atrium into an organic, almost forest-canopy atmosphere.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/gensler",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/IMG-20220907-WA0019.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG-20220907-WA0019_f38582ac-04a5-45e3-a579-be4a4ed82885.jpg"
+      ],
+      "_match_score": 0.792,
+      "_matched_to": "Gensler (corporate Hyderabad)"
+    },
+    {
+      "id": "go-native",
+      "title": "Go Native",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "Bangalore",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Go-Native.jpg?v=1554892556&width=2048",
+      "tags": [
+        "ambient",
+        "bangalore",
+        "contemporary",
+        "handmade-paper",
+        "honey-amber",
+        "hospitality",
+        "installation",
+        "lokta-paper",
+        "metal-armature",
+        "natural-beige",
+        "organic",
+        "paper",
+        "pendant",
+        "restaurant",
+        "sculptural",
+        "serene",
+        "suspended-sculpture",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wild",
+        "wood"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "wood",
+        "metal armature"
+      ],
+      "styles": [
+        "sculptural",
+        "organic",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "pendant",
+        "installation",
+        "suspended sculpture"
+      ],
+      "mood": [
+        "warm",
+        "serene",
+        "ambient"
+      ],
+      "colors": [
+        "natural beige",
+        "warm white",
+        "honey amber"
+      ],
+      "catalogs": [
+        "Paper",
+        "Wild",
+        "Wabi Sabi"
+      ],
+      "description": "A large-scale suspended paper sculpture mimicking the fluid, layered forms of tropical leaves or seed pods, casting a soft diffused warmth that anchors the airy restaurant space in quiet, organic grandeur.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/go-native",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Go-Native.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/Image-21.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/Image-23.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/Image-22.jpg"
+      ],
+      "_match_score": 0.818,
+      "_matched_to": "Go Native HSR"
+    },
+    {
+      "id": "go-native-hsr-bangalore",
+      "title": "Go Native - HSR, Bangalore",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "Bangalore",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Go-Native---HSR_-Bangalore.jpg?v=1554895660&width=2048",
+      "tags": [
+        "ambient",
+        "bangalore",
+        "contemporary",
+        "handmade-paper",
+        "honey-amber",
+        "hospitality",
+        "installation",
+        "lokta-paper",
+        "metal-armature",
+        "natural-beige",
+        "organic",
+        "paper",
+        "pendant",
+        "restaurant",
+        "sculptural",
+        "serene",
+        "suspended-sculpture",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wild",
+        "wood"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "wood",
+        "metal armature"
+      ],
+      "styles": [
+        "sculptural",
+        "organic",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "pendant",
+        "installation",
+        "suspended sculpture"
+      ],
+      "mood": [
+        "warm",
+        "serene",
+        "ambient"
+      ],
+      "colors": [
+        "natural beige",
+        "warm white",
+        "honey amber"
+      ],
+      "catalogs": [
+        "Paper",
+        "Wild",
+        "Wabi Sabi"
+      ],
+      "description": "A large-scale suspended paper sculpture mimicking the fluid, layered forms of tropical leaves or seed pods, casting a soft diffused warmth that anchors the airy restaurant space in quiet, organic grandeur.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/go-native-hsr-bangalore",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Go-Native---HSR_-Bangalore.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/DSC0081.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/DSC0101.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/DSC9944.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/DSC0061.jpg"
+      ],
+      "_match_score": 0.667,
+      "_matched_to": "Go Native HSR"
+    },
+    {
+      "id": "go-native-sadhashivanagar",
+      "title": "Go Native Sadhashivanagar",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "Bangalore",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/IMG_1631.jpg?v=1632826417&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "banana-bark",
+        "bangalore",
+        "chandelier",
+        "cluster-installation",
+        "fibre-fables",
+        "handmade-paper",
+        "hospitality",
+        "intimate",
+        "lokta-paper",
+        "metal-wire",
+        "natural-beige",
+        "organic",
+        "paper",
+        "pendant",
+        "raw-tan",
+        "restaurant",
+        "rustic",
+        "sculptural",
+        "wall-sconce",
+        "warm",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "banana bark",
+        "lokta paper",
+        "metal wire"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "rustic"
+      ],
+      "lighting_types": [
+        "pendant",
+        "chandelier",
+        "cluster installation",
+        "wall sconce"
+      ],
+      "mood": [
+        "warm",
+        "intimate",
+        "ambient"
+      ],
+      "colors": [
+        "warm white",
+        "natural beige",
+        "amber",
+        "raw tan"
+      ],
+      "catalogs": [
+        "Paper",
+        "Wild",
+        "Fibre Fables"
+      ],
+      "description": "A cascading forest of handmade paper and banana bark shades — some billowing like monsoon clouds, others unfurling like lily pads — bathes the restaurant in a honeyed, organic glow that feels grown rather than designed.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/go-native-sadhashivanagar",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/IMG_1631.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG_1641_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG_1663_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG_1645_1024x1024.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Go Native Sadhashivanagar"
+    },
+    {
+      "id": "golden-residence",
+      "title": "Golden Residence",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/villa_musings4.jpg?v=1632906789&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "brass",
+        "ceramic",
+        "glass",
+        "handmade-paper",
+        "india",
+        "intimate",
+        "ivory",
+        "metal",
+        "ornate",
+        "paper",
+        "raw",
+        "residence",
+        "residential",
+        "table-lamp",
+        "traditional",
+        "wabi-sabi",
+        "warm",
+        "warm-white"
+      ],
+      "materials": [
+        "metal",
+        "glass",
+        "ceramic",
+        "handmade paper"
+      ],
+      "styles": [
+        "traditional",
+        "ornate",
+        "warm"
+      ],
+      "lighting_types": [
+        "table lamp",
+        "table lamp"
+      ],
+      "mood": [
+        "intimate",
+        "warm",
+        "ambient"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "brass",
+        "ivory"
+      ],
+      "catalogs": [
+        "Paper",
+        "RAW",
+        "Wabi Sabi"
+      ],
+      "description": "Paired bedside table lamps cast a honeyed amber glow through translucent shades, wrapping this canopied four-poster sanctuary in layers of intimate warmth and quiet opulence.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/golden-residence",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/villa_musings4.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/img9_1024x1024.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Golden Residence"
+    },
+    {
+      "id": "green-bells",
+      "title": "Airport Green Bells",
+      "type": "Commercial",
+      "space": "Airport",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/IMG_20221111_091316_1.jpg?v=1697444219&width=2048",
+      "tags": [
+        "airport",
+        "amber-brass",
+        "biophilic",
+        "bold",
+        "brass",
+        "burgundy-red",
+        "commercial",
+        "deep-green",
+        "dramatic",
+        "dried-lichen",
+        "floor-installation",
+        "immersive",
+        "india",
+        "installation",
+        "metal",
+        "organic",
+        "preserved-moss",
+        "raw",
+        "sculptural",
+        "shades-of-green",
+        "uplighting",
+        "warm-amber",
+        "wild"
+      ],
+      "materials": [
+        "preserved moss",
+        "dried lichen",
+        "metal",
+        "brass"
+      ],
+      "styles": [
+        "sculptural",
+        "organic",
+        "biophilic"
+      ],
+      "lighting_types": [
+        "installation",
+        "floor installation",
+        "uplighting"
+      ],
+      "mood": [
+        "dramatic",
+        "bold",
+        "immersive"
+      ],
+      "colors": [
+        "deep green",
+        "burgundy red",
+        "amber brass",
+        "warm amber"
+      ],
+      "catalogs": [
+        "Shades of Green",
+        "Wild",
+        "RAW"
+      ],
+      "description": "Towering moss-clad cones spiral with bands of crimson and forest green, rising from burnished brass pedestals as warm uplighting transforms preserved organic matter into a dramatic living sculpture for the airport threshold.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/green-bells",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/IMG_20221111_091316_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG_20221111_091316_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG20221110184453_1.jpg"
+      ],
+      "_match_score": 0.844,
+      "_matched_to": "Airport Green Bells Edited"
+    },
+    {
+      "id": "hangover-hsr-layout",
+      "title": "Hangover HSR Layout",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "Bangalore",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/5_07338dfa-9a48-439c-826c-fe14bcd34407.jpg?v=1632985067&width=2048",
+      "tags": [
+        "amber",
+        "bangalore",
+        "bold",
+        "concrete",
+        "contemporary",
+        "cool-blue-accent",
+        "deep-red",
+        "dramatic",
+        "energetic",
+        "facade-installation",
+        "geometric",
+        "glass",
+        "hospitality",
+        "industrial",
+        "latest",
+        "metal",
+        "oxide",
+        "perforated-steel",
+        "restaurant",
+        "sculptural",
+        "signage-backlit",
+        "uplighting",
+        "vibrant",
+        "wall-sconce",
+        "warm-orange",
+        "wild"
+      ],
+      "materials": [
+        "metal",
+        "perforated steel",
+        "glass",
+        "concrete"
+      ],
+      "styles": [
+        "sculptural",
+        "industrial",
+        "contemporary",
+        "geometric"
+      ],
+      "lighting_types": [
+        "wall sconce",
+        "facade installation",
+        "uplighting",
+        "signage backlit"
+      ],
+      "mood": [
+        "bold",
+        "dramatic",
+        "energetic",
+        "vibrant"
+      ],
+      "colors": [
+        "deep red",
+        "amber",
+        "warm orange",
+        "cool blue accent"
+      ],
+      "catalogs": [
+        "Oxide",
+        "Wild",
+        "Latest"
+      ],
+      "description": "A dramatic geometric facade of folded red steel panels catches warm amber uplighting, creating a bold origami-like skin that pulses with industrial energy against the twilight sky.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/hangover-hsr-layout",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/5_07338dfa-9a48-439c-826c-fe14bcd34407.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/5_540x_355b5da1-786a-4530-a75f-b3df814de6ff_480x480.webp"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Hangover HSR Layout"
+    },
+    {
+      "id": "informatica",
+      "title": "Informatica",
+      "type": "Commercial",
+      "space": "Office",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/IMG_7926_1.jpg?v=1701252450&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "banana-bark",
+        "ceiling-flush",
+        "cluster",
+        "commercial",
+        "contemporary",
+        "fibre-fables",
+        "india",
+        "inviting",
+        "metal",
+        "natural-beige",
+        "office",
+        "organic",
+        "pendant",
+        "raw",
+        "shades-of-green",
+        "warm",
+        "warm-brown",
+        "wood"
+      ],
+      "materials": [
+        "banana bark",
+        "wood",
+        "metal"
+      ],
+      "styles": [
+        "organic",
+        "contemporary",
+        "warm"
+      ],
+      "lighting_types": [
+        "pendant",
+        "ceiling flush",
+        "cluster"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "inviting"
+      ],
+      "colors": [
+        "amber",
+        "warm brown",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Shades of Green",
+        "RAW",
+        "Fibre Fables"
+      ],
+      "description": "Three cylindrical drum pendants wrapped in striated banana bark cast a honeyed amber wash across a leaf-patterned wall, transforming a corporate lounge into a grounded, nature-infused sanctuary.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/informatica",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/IMG_7926_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG_7959_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG_7926_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/informatica_-_Pantry.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Informatica"
+    },
+    {
+      "id": "kabini",
+      "title": "Kabini Partition",
+      "type": "",
+      "space": "",
+      "location": "",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/2.png?v=1756727368&width=2048",
+      "tags": [
+        "corporate"
+      ],
+      "materials": [],
+      "styles": [],
+      "lighting_types": [],
+      "mood": [],
+      "colors": [],
+      "catalogs": [],
+      "description": "",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/kabini",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/2.png",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/1_a888b974-bde9-48dc-baba-6b4ef8cae058.png",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/2_ac0579df-e927-44de-b847-014600fa5b9f.png",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/3_7eebddcc-75f5-4f6c-bc87-e149cb3197bc.png",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/4_16faaefc-8767-40f4-91fe-7dd777c2f63a.png"
+      ],
+      "_match_score": 0.457,
+      "_matched_to": "Stella installation"
+    },
+    {
+      "id": "kara-mekong-pune",
+      "title": "Kara Mekong (Pune)",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "Pune",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/DSC4210_1.jpg?v=1701242582&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "artisanal",
+        "chandelier",
+        "cluster",
+        "fibre-fables",
+        "handmade-paper",
+        "hospitality",
+        "intimate",
+        "matte-black",
+        "metal",
+        "natural-beige",
+        "natural-fibre",
+        "organic",
+        "pendant",
+        "pune",
+        "raw",
+        "restaurant",
+        "sculptural",
+        "warm",
+        "warm-white",
+        "wild",
+        "woven-textile"
+      ],
+      "materials": [
+        "handmade paper",
+        "natural fibre",
+        "metal",
+        "woven textile"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "artisanal"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster",
+        "chandelier"
+      ],
+      "mood": [
+        "warm",
+        "intimate",
+        "ambient"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "natural beige",
+        "matte black"
+      ],
+      "catalogs": [
+        "Fibre Fables",
+        "Wild",
+        "RAW"
+      ],
+      "description": "Clusters of disc-shaped shades woven with radiating natural fibre converge into luminous cloud-like pendants, casting a honeyed amber glow that transforms the restaurant into a cave of organic warmth.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/kara-mekong-pune",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/DSC4210_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/DSC4205_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/DSC4214-2.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/DSC4209-2.jpg"
+      ],
+      "_match_score": 0.941,
+      "_matched_to": "Kara Mekong Pune"
+    },
+    {
+      "id": "koko-2-0",
+      "title": "Koko 2.0",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Koko-2.0.jpg?v=1554896412&width=2048",
+      "tags": [
+        "amber",
+        "banana-bark",
+        "cluster",
+        "deep-brown",
+        "dramatic",
+        "fibre-fables",
+        "golden-yellow",
+        "handmade-paper",
+        "hospitality",
+        "india",
+        "installation",
+        "intimate",
+        "metal-rod",
+        "natural-fibre",
+        "organic",
+        "pendant",
+        "raw",
+        "restaurant",
+        "rustic",
+        "sculptural",
+        "warm",
+        "wild"
+      ],
+      "materials": [
+        "banana bark",
+        "handmade paper",
+        "metal rod",
+        "natural fibre"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "rustic"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster",
+        "installation"
+      ],
+      "mood": [
+        "warm",
+        "dramatic",
+        "intimate"
+      ],
+      "colors": [
+        "amber",
+        "golden yellow",
+        "deep brown"
+      ],
+      "catalogs": [
+        "Fibre Fables",
+        "RAW",
+        "Wild"
+      ],
+      "description": "A row of luminous cocoon-like pendants, wrapped in layered banana bark or natural fibre, suspended along a single metal rod to cast a warm amber glow that animates the dark, richly textured restaurant interior.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/koko-2-0",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Koko-2.0.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/WhatsApp_Image_2019-01-16_at_6.32.37_PM-2.jpeg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/WhatsApp_Image_2019-01-16_at_6.32.37_PM.jpeg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/WhatsApp_Image_2019-01-16_at_6.32.36_PM.jpeg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Koko 2.0"
+    },
+    {
+      "id": "matinee-entertainment",
+      "title": "Matinee Entertainment",
+      "type": "Commercial",
+      "space": "Office",
+      "location": "Hyderabad",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Matinee-Entertainment.jpg?v=1554896475&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "ceramic",
+        "cluster",
+        "commercial",
+        "concrete-dust",
+        "hyderabad",
+        "industrial",
+        "intimate",
+        "metal",
+        "minimal",
+        "office",
+        "oxide",
+        "pendant",
+        "raw-grey",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-beige"
+      ],
+      "materials": [
+        "concrete dust",
+        "metal",
+        "ceramic"
+      ],
+      "styles": [
+        "industrial",
+        "sculptural",
+        "minimal"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster"
+      ],
+      "mood": [
+        "warm",
+        "intimate",
+        "ambient"
+      ],
+      "colors": [
+        "warm beige",
+        "raw grey",
+        "amber"
+      ],
+      "catalogs": [
+        "Oxide",
+        "Wabi Sabi"
+      ],
+      "description": "Twin dome pendants cast in concrete dust hang in quiet symmetry, their raw hemispherical forms diffusing a warm amber glow that softens the industrial gravity of the dark panelled wall beneath.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/matinee-entertainment",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Matinee-Entertainment.jpg"
+      ],
+      "_match_score": 0.792,
+      "_matched_to": "Matinee Entertainment, Hyderabad"
+    },
+    {
+      "id": "mizu",
+      "title": "Mizu",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Mizu.jpg?v=1632897047&width=2048",
+      "tags": [
+        "blush-pink",
+        "cluster",
+        "dark-charcoal",
+        "geometric",
+        "handmade-paper",
+        "hospitality",
+        "india",
+        "intimate",
+        "japanese",
+        "lokta-paper",
+        "metal",
+        "natural-beige",
+        "paper",
+        "pendant",
+        "restaurant",
+        "sculptural",
+        "serene",
+        "wabi-sabi",
+        "warm",
+        "warm-amber",
+        "wood"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "wood",
+        "metal"
+      ],
+      "styles": [
+        "sculptural",
+        "Japanese",
+        "geometric"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster"
+      ],
+      "mood": [
+        "warm",
+        "intimate",
+        "serene"
+      ],
+      "colors": [
+        "warm amber",
+        "natural beige",
+        "blush pink",
+        "dark charcoal"
+      ],
+      "catalogs": [
+        "Wabi Sabi",
+        "Paper"
+      ],
+      "description": "A sculptural cluster pendant of handmade paper panels — printed with delicate cherry blossom motifs — glows with warm amber light, evoking the quiet poetry of a Japanese lantern suspended in a darkened restaurant space.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/mizu",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Mizu.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2019-01-16_at_6.41.08_PM_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2019-01-16_at_6.42.22_PM_480x480.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Mizu"
+    },
+    {
+      "id": "nandos-chennai",
+      "title": "Nando's - Chennai",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "Chennai",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Nando_s---Chennai.jpg?v=1554896529&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "ceiling-flush",
+        "chennai",
+        "cluster",
+        "contemporary",
+        "dark-charcoal",
+        "handmade-paper",
+        "hospitality",
+        "intimate",
+        "lokta-paper",
+        "metal",
+        "natural-beige",
+        "paper",
+        "pendant",
+        "raw",
+        "restaurant",
+        "rustic",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wood"
+      ],
+      "materials": [
+        "handmade paper",
+        "wood",
+        "metal",
+        "lokta paper"
+      ],
+      "styles": [
+        "contemporary",
+        "rustic",
+        "sculptural"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster",
+        "ceiling flush"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "intimate"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "natural beige",
+        "dark charcoal"
+      ],
+      "catalogs": [
+        "Paper",
+        "Wabi Sabi",
+        "RAW"
+      ],
+      "description": "Boxy handmade paper lanterns suspended in a warm cluster cast a honeyed amber glow through their translucent skins, softening the raw industrial framework of dark metal and pale timber slats that define this vibrant restaurant entrance.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/nandos-chennai",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Nando_s---Chennai.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/dsc_0077.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/403007-nandos.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/403004-nandos.JPG",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/IMG_4971_copy.jpg"
+      ],
+      "_match_score": 0.938,
+      "_matched_to": "Nando's Chennai"
+    },
+    {
+      "id": "nandos-delhi",
+      "title": "Nando's Delhi",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "New Delhi",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/470755_464739716894402_86513565_o.jpg?v=1632896899&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "ceiling-flush",
+        "chandelier",
+        "delhi",
+        "eclectic",
+        "fibre-fables",
+        "glass",
+        "golden-yellow",
+        "handmade-paper",
+        "hospitality",
+        "inviting",
+        "metal",
+        "pendant",
+        "raw",
+        "restaurant",
+        "rustic",
+        "wabi-sabi",
+        "warm",
+        "warm-contemporary",
+        "warm-white",
+        "wood"
+      ],
+      "materials": [
+        "handmade paper",
+        "metal",
+        "glass",
+        "wood"
+      ],
+      "styles": [
+        "rustic",
+        "warm contemporary",
+        "eclectic"
+      ],
+      "lighting_types": [
+        "pendant",
+        "chandelier",
+        "ceiling flush"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "inviting"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "golden yellow"
+      ],
+      "catalogs": [
+        "RAW",
+        "Wabi Sabi",
+        "Fibre Fables"
+      ],
+      "description": "Clustered pendant and chandelier forms cast a honeyed amber glow across warm timber surfaces, wrapping Nando's Delhi in an earthy, convivial warmth that feels both handcrafted and effortlessly alive.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/nandos-delhi",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/470755_464739716894402_86513565_o.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/737639_469479126420461_862512619_o_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/820761_484366981598342_1047093877_o_1024x1024.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Nando's Delhi"
+    },
+    {
+      "id": "nandos-park-square",
+      "title": "Nandos Park Square",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Nandos-Park-Square.jpg?v=1554896635&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "cluster",
+        "contemporary",
+        "dark-brown",
+        "fibre-fables",
+        "glass",
+        "handmade-paper",
+        "hospitality",
+        "india",
+        "intimate",
+        "lokta-paper",
+        "metal",
+        "natural-beige",
+        "organic",
+        "paper",
+        "pendant",
+        "restaurant",
+        "rustic",
+        "wabi-sabi",
+        "warm",
+        "warm-white"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "metal",
+        "glass"
+      ],
+      "styles": [
+        "organic",
+        "rustic",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster"
+      ],
+      "mood": [
+        "warm",
+        "intimate",
+        "ambient"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "natural beige",
+        "dark brown"
+      ],
+      "catalogs": [
+        "Paper",
+        "Wabi Sabi",
+        "Fibre Fables"
+      ],
+      "description": "A warm cluster of teardrop-shaped handmade paper pendants casts a honeyed amber glow across the timber-lined interior, their translucent skins glowing like lanterns suspended in a forest dusk.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/nandos-park-square",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Nandos-Park-Square.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/470027_446989935320500_1207826663_o.jpeg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/177831_446989721987188_1786550_o.jpeg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/182344_446990215320472_629903442_n.jpeg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/292561_446989131987247_927224942_n.jpeg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Nandos PArk Square"
+    },
+    {
+      "id": "nbl-atrium-andhra-pradesh",
+      "title": "NBL Atrium Andhra Pradesh",
+      "type": "Commercial",
+      "space": "Lobby",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/IMG20221103191559_edited.jpg?v=1701257367&width=2048",
+      "tags": [
+        "ceramic",
+        "cluster-installation",
+        "commercial",
+        "cork",
+        "dramatic",
+        "handmade-paper",
+        "india",
+        "intimate",
+        "lobby",
+        "metal-wire",
+        "natural-beige",
+        "organic",
+        "pendant",
+        "raw",
+        "rustic",
+        "sculptural",
+        "suspended",
+        "terracotta",
+        "uncork",
+        "warm",
+        "warm-amber",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "cork",
+        "ceramic",
+        "metal wire",
+        "handmade paper"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "rustic"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster installation",
+        "suspended"
+      ],
+      "mood": [
+        "warm",
+        "dramatic",
+        "intimate"
+      ],
+      "colors": [
+        "warm amber",
+        "terracotta",
+        "natural beige",
+        "warm white"
+      ],
+      "catalogs": [
+        "Uncork",
+        "RAW",
+        "Wild"
+      ],
+      "description": "A cascading constellation of gourd-shaped pendants in warm terracotta tones spill downward like suspended breath, each vessel cradling a glowing bulb that casts amber warmth across the darkened atrium.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/nbl-atrium-andhra-pradesh",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/IMG20221103191559_edited.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG20221103191559_edited.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG20221103192006_edited.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "NBL Atrium Andhra Pradesh"
+    },
+    {
+      "id": "netherlands-restaurant",
+      "title": "Netherlands Restaurant",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "Netherlands",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/DSC03854_1.jpg?v=1701251665&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "banana-bark",
+        "cluster",
+        "copper-gold",
+        "fibre-fables",
+        "freeform",
+        "hospitality",
+        "installation",
+        "intimate",
+        "metal-armature",
+        "natural-beige",
+        "netherlands",
+        "organic",
+        "pendant",
+        "restaurant",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-brown",
+        "water-hyacinth",
+        "wild",
+        "woven-fibre"
+      ],
+      "materials": [
+        "water hyacinth",
+        "banana bark",
+        "woven fibre",
+        "metal armature"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "freeform"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster",
+        "installation"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "intimate"
+      ],
+      "colors": [
+        "amber",
+        "warm brown",
+        "copper-gold",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Wild",
+        "Fibre Fables",
+        "Wabi Sabi"
+      ],
+      "description": "A cascading cluster of hand-woven organic pendants in warm amber and copper tones, their irregular freeform silhouettes catching and diffusing light through densely layered natural fibre, casting a soft, honeyed glow that feels both primal and poetic.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/netherlands-restaurant",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/DSC03854_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/DSC03854_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/DSC03894.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/DSC03897.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Netherlands Restaurant"
+    },
+    {
+      "id": "nimi-dental-clinic-bangalore",
+      "title": "NIMI Dental Clinic Bangalore",
+      "type": "Commercial",
+      "space": "Office",
+      "location": "Bangalore",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/NimiDental-0002.jpg?v=1645698776&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "bangalore",
+        "cluster",
+        "commercial",
+        "contemporary",
+        "fibre-fables",
+        "handmade-paper",
+        "honey-gold",
+        "intimate",
+        "lokta-paper",
+        "metal",
+        "office",
+        "organic",
+        "paper",
+        "pendant",
+        "sculptural",
+        "warm",
+        "warm-white",
+        "wild",
+        "wood"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "metal",
+        "wood"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "intimate"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "honey gold"
+      ],
+      "catalogs": [
+        "Paper",
+        "Fibre Fables",
+        "Wild"
+      ],
+      "description": "Three cascading pendants wrapped in layered handmade paper emit a honeyed amber glow, their organic, cocoon-like forms softening the clinical precision of the dental reception with warmth and artisanal texture.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/nimi-dental-clinic-bangalore",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/NimiDental-0002.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/NimiDental-0005_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/NimiDental-0002_1024x1024.jpg"
+      ],
+      "_match_score": 0.893,
+      "_matched_to": "NIMI Dental Clinic Bengaluru"
+    },
+    {
+      "id": "palms-residence",
+      "title": "Palms Residence",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/DiningHR2.jpg?v=1632907036&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "cluster",
+        "contemporary",
+        "handmade-paper",
+        "india",
+        "metal",
+        "natural-beige",
+        "natural-fibre",
+        "organic",
+        "paper",
+        "pendant",
+        "residence",
+        "residential",
+        "sculptural",
+        "serene",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "natural fibre",
+        "metal"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "serene"
+      ],
+      "colors": [
+        "natural beige",
+        "warm white",
+        "amber"
+      ],
+      "catalogs": [
+        "Paper",
+        "Wild",
+        "Wabi Sabi"
+      ],
+      "description": "Two voluminous cloud-like pendants of layered handmade paper cascade softly over the dining space, diffusing a warm amber glow that echoes the organic grain of the timber below.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/palms-residence",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/DiningHR2.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/BathroomHR_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG-20160428-WA0021_1024x1024.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Palms Residence"
+    },
+    {
+      "id": "peony-residence",
+      "title": "Peony Residence",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/IMG-20220805-WA0017.jpg?v=1671541233&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "brass",
+        "ceramic",
+        "glass",
+        "handmade-paper",
+        "india",
+        "intimate",
+        "ivory",
+        "metal",
+        "ornate",
+        "paper",
+        "raw",
+        "residence",
+        "residential",
+        "table-lamp",
+        "traditional",
+        "wabi-sabi",
+        "warm",
+        "warm-white"
+      ],
+      "materials": [
+        "metal",
+        "glass",
+        "ceramic",
+        "handmade paper"
+      ],
+      "styles": [
+        "traditional",
+        "ornate",
+        "warm"
+      ],
+      "lighting_types": [
+        "table lamp",
+        "table lamp"
+      ],
+      "mood": [
+        "intimate",
+        "warm",
+        "ambient"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "brass",
+        "ivory"
+      ],
+      "catalogs": [
+        "Paper",
+        "RAW",
+        "Wabi Sabi"
+      ],
+      "description": "Paired bedside table lamps cast a honeyed amber glow through translucent shades, wrapping this canopied four-poster sanctuary in layers of intimate warmth and quiet opulence.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/peony-residence",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/IMG-20220805-WA0017.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/IMG-20220805-WA0022.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/IMG-20220805-WA0021.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/IMG-20220805-WA0020.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/IMG-20220805-WA0011.jpg"
+      ],
+      "_match_score": 0.774,
+      "_matched_to": "Golden Residence"
+    },
+    {
+      "id": "portuguese-villa-goa-1",
+      "title": "Portuguese Villa Goa",
+      "type": "Residential",
+      "space": "Villa",
+      "location": "Goa",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/EmptyName_17.jpg?v=1632899872&width=2048",
+      "tags": [
+        "ambient",
+        "dramatic",
+        "fibre-fables",
+        "freeform",
+        "goa",
+        "golden-ivory",
+        "handmade-paper",
+        "installation",
+        "lokta-paper",
+        "metal-armature",
+        "natural-beige",
+        "natural-fibre",
+        "organic",
+        "paper",
+        "residential",
+        "sculptural",
+        "serene",
+        "suspended-ceiling-installation",
+        "villa",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "natural fibre",
+        "metal armature"
+      ],
+      "styles": [
+        "sculptural",
+        "organic",
+        "freeform"
+      ],
+      "lighting_types": [
+        "installation",
+        "suspended ceiling installation"
+      ],
+      "mood": [
+        "dramatic",
+        "ambient",
+        "serene"
+      ],
+      "colors": [
+        "natural beige",
+        "warm white",
+        "golden ivory"
+      ],
+      "catalogs": [
+        "Wild",
+        "Fibre Fables",
+        "Paper"
+      ],
+      "description": "A monumental cloud-like suspension of layered handmade paper and natural fibre billows across the ceiling of a Portuguese villa, its undulating folds casting soft, diffused warmth that breathes life into the raw brick interior.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/portuguese-villa-goa-1",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/EmptyName_17.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/EmptyName_17_540x_99100b39-e43c-4326-ac96-4d041297a644_480x480.webp"
+      ],
+      "_match_score": 0.976,
+      "_matched_to": "Portuguese Villa, Goa"
+    },
+    {
+      "id": "prestige-lakeside-habitat-residence",
+      "title": "Prestige Lakeside Habitat Residence",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Photo_from_Pratyaksh_Ahuja_3.jpg?v=1648472994&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "brass",
+        "ceramic",
+        "glass",
+        "handmade-paper",
+        "india",
+        "intimate",
+        "ivory",
+        "metal",
+        "ornate",
+        "paper",
+        "raw",
+        "residence",
+        "residential",
+        "table-lamp",
+        "traditional",
+        "wabi-sabi",
+        "warm",
+        "warm-white"
+      ],
+      "materials": [
+        "metal",
+        "glass",
+        "ceramic",
+        "handmade paper"
+      ],
+      "styles": [
+        "traditional",
+        "ornate",
+        "warm"
+      ],
+      "lighting_types": [
+        "table lamp",
+        "table lamp"
+      ],
+      "mood": [
+        "intimate",
+        "warm",
+        "ambient"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "brass",
+        "ivory"
+      ],
+      "catalogs": [
+        "Paper",
+        "RAW",
+        "Wabi Sabi"
+      ],
+      "description": "Paired bedside table lamps cast a honeyed amber glow through translucent shades, wrapping this canopied four-poster sanctuary in layers of intimate warmth and quiet opulence.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/prestige-lakeside-habitat-residence",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Photo_from_Pratyaksh_Ahuja_3.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Photo_from_Pratyaksh_Ahuja_3_54e81464-43a9-455e-b843-5ca39b1f7455.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Photo_from_Pratyaksh_Ahuja_2.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Photo_from_Pratyaksh_Ahuja_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Photo_from_Pratyaksh_Ahuja_9ab09583-d291-4fa9-8f78-40cfb51df766.jpg"
+      ],
+      "_match_score": 0.549,
+      "_matched_to": "Golden Residence"
+    },
+    {
+      "id": "primrose",
+      "title": "Primrose Residence",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2021-11-17_at_6.08.51_PM_1.jpg?v=1648472547&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "cluster",
+        "contemporary",
+        "handmade-paper",
+        "india",
+        "metal",
+        "natural-beige",
+        "natural-fibre",
+        "organic",
+        "paper",
+        "pendant",
+        "residence",
+        "residential",
+        "sculptural",
+        "serene",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "natural fibre",
+        "metal"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "serene"
+      ],
+      "colors": [
+        "natural beige",
+        "warm white",
+        "amber"
+      ],
+      "catalogs": [
+        "Paper",
+        "Wild",
+        "Wabi Sabi"
+      ],
+      "description": "Two voluminous cloud-like pendants of layered handmade paper cascade softly over the dining space, diffusing a warm amber glow that echoes the organic grain of the timber below.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/primrose",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2021-11-17_at_6.08.51_PM_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2021-11-17_at_6.08.51_PM_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2021-11-17_at_6.08.52_PM.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2021-11-17_at_6.08.50_PM.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2021-11-17_at_6.08.51_PM.jpg"
+      ],
+      "_match_score": 0.788,
+      "_matched_to": "Palms Residence"
+    },
+    {
+      "id": "private-residence",
+      "title": "Private Residence",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "Indore",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Private-Residence3_out_of_box.jpg?v=1554899573&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "artisanal",
+        "bamboo",
+        "black",
+        "chandelier",
+        "cluster-installation",
+        "dramatic",
+        "fibre-fables",
+        "handmade-paper",
+        "indore",
+        "metal-wire",
+        "natural-beige",
+        "natural-fibre",
+        "organic",
+        "pendant",
+        "residence",
+        "residential",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-yellow",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "natural fibre",
+        "metal wire",
+        "bamboo"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "artisanal"
+      ],
+      "lighting_types": [
+        "chandelier",
+        "cluster installation",
+        "pendant"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "dramatic"
+      ],
+      "colors": [
+        "amber",
+        "warm yellow",
+        "natural beige",
+        "black"
+      ],
+      "catalogs": [
+        "Fibre Fables",
+        "Wild",
+        "Wabi Sabi"
+      ],
+      "description": "A cascading cluster of handmade paper and woven fibre disc pendants glows in deep amber warmth, their jellyfish-like forms suspended in organic freefall beneath a geometric skylight, transforming natural light and inner illumination into a single breathing sculpture.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/private-residence",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Private-Residence3_out_of_box.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/dining_lamp2.JPG"
+      ],
+      "_match_score": 0.829,
+      "_matched_to": "Private Residence Indore"
+    },
+    {
+      "id": "private-residence-1",
+      "title": "Private Residence",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "Indore",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Private-Residence2.jpg?v=1554897247&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "artisanal",
+        "bamboo",
+        "black",
+        "chandelier",
+        "cluster-installation",
+        "dramatic",
+        "fibre-fables",
+        "handmade-paper",
+        "indore",
+        "metal-wire",
+        "natural-beige",
+        "natural-fibre",
+        "organic",
+        "pendant",
+        "residence",
+        "residential",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-yellow",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "natural fibre",
+        "metal wire",
+        "bamboo"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "artisanal"
+      ],
+      "lighting_types": [
+        "chandelier",
+        "cluster installation",
+        "pendant"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "dramatic"
+      ],
+      "colors": [
+        "amber",
+        "warm yellow",
+        "natural beige",
+        "black"
+      ],
+      "catalogs": [
+        "Fibre Fables",
+        "Wild",
+        "Wabi Sabi"
+      ],
+      "description": "A cascading cluster of handmade paper and woven fibre disc pendants glows in deep amber warmth, their jellyfish-like forms suspended in organic freefall beneath a geometric skylight, transforming natural light and inner illumination into a single breathing sculpture.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/private-residence-1",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Private-Residence2.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/CHANDLIER.jpg"
+      ],
+      "_match_score": 0.829,
+      "_matched_to": "Private Residence Indore"
+    },
+    {
+      "id": "private-residence-2",
+      "title": "Private Residence",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "Indore",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Private-Residence.jpg?v=1554897191&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "artisanal",
+        "bamboo",
+        "black",
+        "chandelier",
+        "cluster-installation",
+        "dramatic",
+        "fibre-fables",
+        "handmade-paper",
+        "indore",
+        "metal-wire",
+        "natural-beige",
+        "natural-fibre",
+        "organic",
+        "pendant",
+        "residence",
+        "residential",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-yellow",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "natural fibre",
+        "metal wire",
+        "bamboo"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "artisanal"
+      ],
+      "lighting_types": [
+        "chandelier",
+        "cluster installation",
+        "pendant"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "dramatic"
+      ],
+      "colors": [
+        "amber",
+        "warm yellow",
+        "natural beige",
+        "black"
+      ],
+      "catalogs": [
+        "Fibre Fables",
+        "Wild",
+        "Wabi Sabi"
+      ],
+      "description": "A cascading cluster of handmade paper and woven fibre disc pendants glows in deep amber warmth, their jellyfish-like forms suspended in organic freefall beneath a geometric skylight, transforming natural light and inner illumination into a single breathing sculpture.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/private-residence-2",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Private-Residence.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/project-IMG_1670.jpg"
+      ],
+      "_match_score": 0.829,
+      "_matched_to": "Private Residence Indore"
+    },
+    {
+      "id": "private-residence-3",
+      "title": "Private Residence",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "Indore",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/IMG_2154.jpg?v=1632906580&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "artisanal",
+        "bamboo",
+        "black",
+        "chandelier",
+        "cluster-installation",
+        "dramatic",
+        "fibre-fables",
+        "handmade-paper",
+        "indore",
+        "metal-wire",
+        "natural-beige",
+        "natural-fibre",
+        "organic",
+        "pendant",
+        "residence",
+        "residential",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-yellow",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "natural fibre",
+        "metal wire",
+        "bamboo"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "artisanal"
+      ],
+      "lighting_types": [
+        "chandelier",
+        "cluster installation",
+        "pendant"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "dramatic"
+      ],
+      "colors": [
+        "amber",
+        "warm yellow",
+        "natural beige",
+        "black"
+      ],
+      "catalogs": [
+        "Fibre Fables",
+        "Wild",
+        "Wabi Sabi"
+      ],
+      "description": "A cascading cluster of handmade paper and woven fibre disc pendants glows in deep amber warmth, their jellyfish-like forms suspended in organic freefall beneath a geometric skylight, transforming natural light and inner illumination into a single breathing sculpture.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/private-residence-3",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/IMG_2154.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG_2267_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG_2148_480x480.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG_2294_1024x1024.jpg"
+      ],
+      "_match_score": 0.829,
+      "_matched_to": "Private Residence Indore"
+    },
+    {
+      "id": "private-residence-ahmedabad",
+      "title": "Sunset Villa, Ahmedabad",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "Ahmedabad",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2020-02-17_at_12.57.33_PM_1.jpg?v=1632907615&width=2048",
+      "tags": [
+        "ahmedabad",
+        "amber",
+        "ambient",
+        "brass",
+        "chandelier",
+        "cluster",
+        "contemporary",
+        "glass",
+        "handmade-paper",
+        "latest",
+        "metal",
+        "natural-beige",
+        "organic",
+        "raw",
+        "recessed",
+        "residence",
+        "residential",
+        "sculptural",
+        "serene",
+        "track",
+        "wabi-sabi",
+        "warm",
+        "warm-white"
+      ],
+      "materials": [
+        "metal",
+        "glass",
+        "handmade paper",
+        "brass"
+      ],
+      "styles": [
+        "contemporary",
+        "sculptural",
+        "organic"
+      ],
+      "lighting_types": [
+        "chandelier",
+        "cluster",
+        "track",
+        "recessed"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "serene"
+      ],
+      "colors": [
+        "warm white",
+        "amber",
+        "brass",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Wabi Sabi",
+        "RAW",
+        "Latest"
+      ],
+      "description": "A delicate cluster chandelier of softly glowing organic forms casts warm amber light across polished marble, its sculptural silhouette bridging earthy materiality with contemporary grace in this luminous Ahmedabad residence.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/private-residence-ahmedabad",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2020-02-17_at_12.57.33_PM_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2020-02-17_at_12.57.33_PM_1_540x_9274a702-948c-4f1f-9af5-485a650ceb15_480x480.webp"
+      ],
+      "_match_score": 0.549,
+      "_matched_to": "Private Residence, Ahmedabad"
+    },
+    {
+      "id": "private-residence-indore",
+      "title": "Private Residence Indore",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "Indore",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2020-02-01_at_4.58.01_PM.jpg?v=1632903369&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "artisanal",
+        "bamboo",
+        "black",
+        "chandelier",
+        "cluster-installation",
+        "dramatic",
+        "fibre-fables",
+        "handmade-paper",
+        "indore",
+        "metal-wire",
+        "natural-beige",
+        "natural-fibre",
+        "organic",
+        "pendant",
+        "residence",
+        "residential",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-yellow",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "natural fibre",
+        "metal wire",
+        "bamboo"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "artisanal"
+      ],
+      "lighting_types": [
+        "chandelier",
+        "cluster installation",
+        "pendant"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "dramatic"
+      ],
+      "colors": [
+        "amber",
+        "warm yellow",
+        "natural beige",
+        "black"
+      ],
+      "catalogs": [
+        "Fibre Fables",
+        "Wild",
+        "Wabi Sabi"
+      ],
+      "description": "A cascading cluster of handmade paper and woven fibre disc pendants glows in deep amber warmth, their jellyfish-like forms suspended in organic freefall beneath a geometric skylight, transforming natural light and inner illumination into a single breathing sculpture.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/private-residence-indore",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2020-02-01_at_4.58.01_PM.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2020-02-01_at_4.58.01_PM_540x_89f6be68-4628-420e-a102-31c025df76b6_480x480.webp"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Private Residence Indore"
+    },
+    {
+      "id": "private-residence-mumbai",
+      "title": "Private Residence Mumbai",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "Mumbai",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2025-01-27_at_3.03.19_PM.jpg?v=1737974036&width=2048",
+      "tags": [
+        "ahmedabad",
+        "amber",
+        "ambient",
+        "brass",
+        "chandelier",
+        "cluster",
+        "contemporary",
+        "glass",
+        "handmade-paper",
+        "latest",
+        "metal",
+        "natural-beige",
+        "organic",
+        "raw",
+        "recessed",
+        "residence",
+        "residential",
+        "sculptural",
+        "serene",
+        "track",
+        "wabi-sabi",
+        "warm",
+        "warm-white"
+      ],
+      "materials": [
+        "metal",
+        "glass",
+        "handmade paper",
+        "brass"
+      ],
+      "styles": [
+        "contemporary",
+        "sculptural",
+        "organic"
+      ],
+      "lighting_types": [
+        "chandelier",
+        "cluster",
+        "track",
+        "recessed"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "serene"
+      ],
+      "colors": [
+        "warm white",
+        "amber",
+        "brass",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Wabi Sabi",
+        "RAW",
+        "Latest"
+      ],
+      "description": "A delicate cluster chandelier of softly glowing organic forms casts warm amber light across polished marble, its sculptural silhouette bridging earthy materiality with contemporary grace in this luminous Ahmedabad residence.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/private-residence-mumbai",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2025-01-27_at_3.03.19_PM.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2025-01-27_at_3.03.19_PM.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2025-01-27_at_3.03.20_PM.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2025-01-27_at_3.03.20_PM_1.jpg"
+      ],
+      "_match_score": 0.808,
+      "_matched_to": "Private Residence, Ahmedabad"
+    },
+    {
+      "id": "rafflesia-villa",
+      "title": "Rafflesia Villa",
+      "type": "Residential",
+      "space": "Villa",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/image_1.jpg?v=1632902361&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "biomorphic",
+        "cluster",
+        "dramatic",
+        "fibre-fables",
+        "handmade-paper",
+        "india",
+        "installation",
+        "lokta-paper",
+        "metal-wire",
+        "natural-beige",
+        "organic",
+        "paper",
+        "pendant",
+        "residential",
+        "sculptural",
+        "textile-fibre",
+        "villa",
+        "warm",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "metal wire",
+        "textile fibre"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "biomorphic"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster",
+        "installation"
+      ],
+      "mood": [
+        "warm",
+        "dramatic",
+        "ambient"
+      ],
+      "colors": [
+        "warm white",
+        "amber",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Wild",
+        "Paper",
+        "Fibre Fables"
+      ],
+      "description": "Voluminous cloud-like forms of layered handmade paper cascade from the double-height ceiling, their ruffled organic edges glowing with cascading bare-bulb drops that scatter warm amber light like bioluminescent blooms suspended in still air.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/rafflesia-villa",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/image_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/photo_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Picture2_480x480.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Picture3_1024x1024.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Rafflesia Villa"
+    },
+    {
+      "id": "rajesh-techno-architecture",
+      "title": "Techno Architecture",
+      "type": "Commercial",
+      "space": "Office",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/SPJ5243-Edited.jpg?v=1632907358&width=2048",
+      "tags": [
+        "ambient",
+        "commercial",
+        "concrete-dust",
+        "contemporary",
+        "dark-walnut-brown",
+        "floor-lamp",
+        "glass",
+        "india",
+        "metal",
+        "minimal",
+        "natural-beige",
+        "office",
+        "oxide",
+        "picture-light",
+        "raw",
+        "sculptural",
+        "serene",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wood"
+      ],
+      "materials": [
+        "metal",
+        "wood",
+        "glass",
+        "concrete dust"
+      ],
+      "styles": [
+        "sculptural",
+        "contemporary",
+        "minimal"
+      ],
+      "lighting_types": [
+        "floor lamp",
+        "picture light"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "serene"
+      ],
+      "colors": [
+        "warm white",
+        "natural beige",
+        "dark walnut brown"
+      ],
+      "catalogs": [
+        "Wabi Sabi",
+        "RAW",
+        "Oxide"
+      ],
+      "description": "A slender walnut-toned floor lamp with a smooth spherical diffuser casts a soft, grounded warmth across the living space, its restrained sculptural form echoing the raw, imperfect beauty of earth-toned materials.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/rajesh-techno-architecture",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/SPJ5243-Edited.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Living_-_stairs_view_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/SPJ7019-Edited_480x480.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/SPJ5321-Edited_1024x1024.jpg"
+      ],
+      "_match_score": 0.844,
+      "_matched_to": "Rajesh Techno Architecture"
+    },
+    {
+      "id": "reliance",
+      "title": "Reliance",
+      "type": "Commercial",
+      "space": "Office",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/IMG-20150327-WA0034.jpg?v=1632822194&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "black",
+        "ceiling-flush",
+        "chandelier",
+        "classic",
+        "commercial",
+        "contemporary",
+        "cream",
+        "glass",
+        "handmade-paper",
+        "india",
+        "intimate",
+        "latest",
+        "metal",
+        "minimal",
+        "office",
+        "paper",
+        "recessed-downlight",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wire"
+      ],
+      "materials": [
+        "metal",
+        "glass",
+        "handmade paper",
+        "wire"
+      ],
+      "styles": [
+        "contemporary",
+        "classic",
+        "minimal"
+      ],
+      "lighting_types": [
+        "chandelier",
+        "ceiling flush",
+        "recessed downlight"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "intimate"
+      ],
+      "colors": [
+        "warm white",
+        "black",
+        "amber",
+        "cream"
+      ],
+      "catalogs": [
+        "Wabi Sabi",
+        "Paper",
+        "Latest"
+      ],
+      "description": "A slender black metal chandelier with candelabra arms suspends beneath a glowing oval ceiling cove, casting a warm, intimate amber light over a freshly installed office lounge still wrapped in protective plastic.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/reliance",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/IMG-20150327-WA0034.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG-20150327-WA0029_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG-20150327-WA0028_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG-20150327-WA0033_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG-20150327-WA0030_1024x1024.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Reliance"
+    },
+    {
+      "id": "reliance-jio",
+      "title": "Reliance Jio",
+      "type": "Commercial",
+      "space": "Office",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/10.jpg?v=1632822541&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "ceiling-flush",
+        "commercial",
+        "contemporary",
+        "fibre-fables",
+        "handmade-paper",
+        "honey-gold",
+        "india",
+        "metal",
+        "minimal",
+        "natural-beige",
+        "natural-fibre",
+        "office",
+        "organic",
+        "paper",
+        "pendant",
+        "serene",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wood"
+      ],
+      "materials": [
+        "handmade paper",
+        "natural fibre",
+        "metal",
+        "wood"
+      ],
+      "styles": [
+        "organic",
+        "contemporary",
+        "minimal"
+      ],
+      "lighting_types": [
+        "pendant",
+        "ceiling flush"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "serene"
+      ],
+      "colors": [
+        "warm white",
+        "natural beige",
+        "amber",
+        "honey gold"
+      ],
+      "catalogs": [
+        "Paper",
+        "Fibre Fables",
+        "Wabi Sabi"
+      ],
+      "description": "Softly glowing handmade paper pendants diffuse a honeyed warmth across the corporate dining space, their organic forms offering a quiet counterpoint to the clean architectural lines of wood screens and white surfaces.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/reliance-jio",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/10.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/4_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/16_480x480.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/15_480x480.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/14_1024x1024.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Reliance Jio"
+    },
+    {
+      "id": "reservoire",
+      "title": "Reservoire",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Reservoire.jpg?v=1554897424&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "brass",
+        "chandelier",
+        "cluster-pendant",
+        "contemporary",
+        "deep-charcoal",
+        "dramatic",
+        "glass",
+        "handmade-paper",
+        "hospitality",
+        "india",
+        "industrial",
+        "latest",
+        "metal",
+        "oxide",
+        "raw",
+        "restaurant",
+        "sculptural",
+        "wall-sconce",
+        "warm",
+        "warm-white"
+      ],
+      "materials": [
+        "metal",
+        "glass",
+        "handmade paper",
+        "brass"
+      ],
+      "styles": [
+        "industrial",
+        "sculptural",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "cluster pendant",
+        "chandelier",
+        "wall sconce"
+      ],
+      "mood": [
+        "warm",
+        "dramatic",
+        "ambient"
+      ],
+      "colors": [
+        "warm white",
+        "amber",
+        "brass",
+        "deep charcoal"
+      ],
+      "catalogs": [
+        "RAW",
+        "Oxide",
+        "Latest"
+      ],
+      "description": "A bold cluster of globe-form pendants suspended in sculptural formation casts warm amber pools across exposed brick and steel, evoking the raw energy of an industrial loft reimagined as a festive gathering space.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/reservoire",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Reservoire.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/5_d266bf3e-4901-4755-9345-b7f26e51eff5.JPG",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/7_75b0be67-8619-4f24-92c8-dac6986eeacd.JPG",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/2_7c122b23-07f2-4d59-99ff-ad8cfa08a53b.JPG",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/6_1ffb0e2f-c8fe-4225-bbe5-4b7f0754749e.JPG"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Reservoire"
+    },
+    {
+      "id": "sandeep-atmarams-installation",
+      "title": "Dandelions at a Residence",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/image3.jpg?v=1632907528&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "cluster",
+        "contemporary",
+        "handmade-paper",
+        "india",
+        "metal",
+        "natural-beige",
+        "natural-fibre",
+        "organic",
+        "paper",
+        "pendant",
+        "residence",
+        "residential",
+        "sculptural",
+        "serene",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "natural fibre",
+        "metal"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "serene"
+      ],
+      "colors": [
+        "natural beige",
+        "warm white",
+        "amber"
+      ],
+      "catalogs": [
+        "Paper",
+        "Wild",
+        "Wabi Sabi"
+      ],
+      "description": "Two voluminous cloud-like pendants of layered handmade paper cascade softly over the dining space, diffusing a warm amber glow that echoes the organic grain of the timber below.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/sandeep-atmarams-installation",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/image3.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/image4_1024x1024.jpg"
+      ],
+      "_match_score": 0.65,
+      "_matched_to": "Palms Residence"
+    },
+    {
+      "id": "sea-facing-residence-at-bandra-mumbai",
+      "title": "Sea Facing Residence at Bandra, Mumbai",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "Mumbai",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Photo_from_Pratyaksh_Ahuja.jpg?v=1648469105&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "biomorphic",
+        "chandelier",
+        "cluster-pendant",
+        "dramatic",
+        "glass-bulb",
+        "handmade-paper",
+        "india",
+        "installation",
+        "lokta-paper",
+        "metal-wire",
+        "natural-beige",
+        "organic",
+        "paper",
+        "residence",
+        "residential",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "metal wire",
+        "glass bulb"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "biomorphic"
+      ],
+      "lighting_types": [
+        "chandelier",
+        "installation",
+        "cluster pendant"
+      ],
+      "mood": [
+        "warm",
+        "dramatic",
+        "ambient"
+      ],
+      "colors": [
+        "warm white",
+        "amber",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Wild",
+        "Paper",
+        "Wabi Sabi"
+      ],
+      "description": "Cascading cloud-like forms of hand-textured paper unfurl across a double-height atrium, their rippled surfaces catching warm amber light that drips downward through suspended filament bulbs like luminous rainfall.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/sea-facing-residence-at-bandra-mumbai",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Photo_from_Pratyaksh_Ahuja.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Photo_from_Pratyaksh_Ahuja.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Photo_from_Pratyaksh_Ahuja_3.jpg"
+      ],
+      "_match_score": 0.516,
+      "_matched_to": "Gayathri residence - new"
+    },
+    {
+      "id": "sitar-lumina-studio-infinity-pune",
+      "title": "Sitar Lumina (Studio Infinity Pune)",
+      "type": "Commercial",
+      "space": "Office",
+      "location": "Pune",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/DSC4053_1.jpg?v=1701249941&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "commercial",
+        "contemporary",
+        "dramatic",
+        "handmade-paper",
+        "installation",
+        "linear",
+        "lokta-paper",
+        "metal",
+        "natural-beige",
+        "office",
+        "organic",
+        "paper",
+        "pendant",
+        "pune",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wild",
+        "wood"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "metal",
+        "wood"
+      ],
+      "styles": [
+        "sculptural",
+        "organic",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "pendant",
+        "installation",
+        "linear"
+      ],
+      "mood": [
+        "warm",
+        "dramatic",
+        "ambient"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Paper",
+        "Wild",
+        "Wabi Sabi"
+      ],
+      "description": "A sweeping sitar-inspired linear pendant unfurls across the space like a luminous instrument, its handmade paper body diffusing amber warmth into a single elongated stroke of organic light.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/sitar-lumina-studio-infinity-pune",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/DSC4053_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/DSC4053.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/DSC4040.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Studio Inifinity Pune (Sitar Lumina)"
+    },
+    {
+      "id": "skylight-homes",
+      "title": "Skylight Homes",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/reddy_s.jpg?v=1632902131&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "backlit-panel",
+        "ceiling-installation",
+        "contemporary",
+        "dark-espresso",
+        "fibre-fables",
+        "handmade-paper",
+        "india",
+        "metal",
+        "natural-beige",
+        "organic",
+        "recessed",
+        "residence",
+        "residential",
+        "sculptural",
+        "serene",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wild",
+        "wood",
+        "woven-fibre"
+      ],
+      "materials": [
+        "handmade paper",
+        "woven fibre",
+        "wood",
+        "metal"
+      ],
+      "styles": [
+        "sculptural",
+        "organic",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "ceiling installation",
+        "backlit panel",
+        "recessed"
+      ],
+      "mood": [
+        "warm",
+        "serene",
+        "ambient"
+      ],
+      "colors": [
+        "warm white",
+        "natural beige",
+        "dark espresso",
+        "amber"
+      ],
+      "catalogs": [
+        "Fibre Fables",
+        "Wabi Sabi",
+        "Wild"
+      ],
+      "description": "Undulating waves of translucent handmade paper or woven fibre cascade within a dark wooden frame, backlit to cast a warm, golden glow that transforms the ceiling into a living, breathing landscape of light and shadow.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/skylight-homes",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/reddy_s.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/reddy_s.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Skylight homes"
+    },
+    {
+      "id": "smoor",
+      "title": "Smoor",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/5_9640541e-c066-4180-a478-65554293a773.jpg?v=1632896619&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "brass",
+        "ceiling-flush",
+        "contemporary",
+        "glass",
+        "hospitality",
+        "india",
+        "intimate",
+        "latest",
+        "metal",
+        "minimal",
+        "oxide",
+        "pendant",
+        "recessed-downlight",
+        "restaurant",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wood"
+      ],
+      "materials": [
+        "metal",
+        "brass",
+        "wood",
+        "glass"
+      ],
+      "styles": [
+        "contemporary",
+        "minimal",
+        "sculptural"
+      ],
+      "lighting_types": [
+        "pendant",
+        "ceiling flush",
+        "recessed downlight"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "intimate"
+      ],
+      "colors": [
+        "brass",
+        "amber",
+        "warm white"
+      ],
+      "catalogs": [
+        "Latest",
+        "Wabi Sabi",
+        "Oxide"
+      ],
+      "description": "A sleek brass geometric pendant suspends above the retail floor, casting a warm amber glow that echoes the honey-toned wood ceiling and elevates the artisanal chocolate displays below with quiet, considered elegance.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/smoor",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/5_9640541e-c066-4180-a478-65554293a773.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/5_540x_012d14fa-fe35-4e64-a1d5-905fea6fab31_480x480.webp"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Smoor"
+    },
+    {
+      "id": "soch",
+      "title": "Soch",
+      "type": "",
+      "space": "",
+      "location": "",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Soch.jpg?v=1554897648&width=2048",
+      "tags": [],
+      "materials": [],
+      "styles": [],
+      "lighting_types": [],
+      "mood": [],
+      "colors": [],
+      "catalogs": [],
+      "description": "",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/soch",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Soch.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/project-soch-comm3.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/project-Soch.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/project-IMG-20120503-00623.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/project-soch-comm.jpg"
+      ],
+      "_match_score": 0.444,
+      "_matched_to": "Smoor"
+    },
+    {
+      "id": "sotally-tobber",
+      "title": "Sotally Tobber",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/12697281_1001627716570939_8794082933041505477_o.jpg?v=1632896536&width=2048",
+      "tags": [
+        "amber",
+        "bare-bulb",
+        "cluster",
+        "cork",
+        "dramatic",
+        "eclectic",
+        "glass",
+        "green",
+        "handmade-paper",
+        "hospitality",
+        "india",
+        "industrial",
+        "intimate",
+        "metal",
+        "oxide",
+        "pendant",
+        "raw",
+        "red",
+        "restaurant",
+        "rustic",
+        "warm",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "glass",
+        "metal",
+        "handmade paper",
+        "cork"
+      ],
+      "styles": [
+        "industrial",
+        "eclectic",
+        "rustic"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster",
+        "bare bulb"
+      ],
+      "mood": [
+        "warm",
+        "dramatic",
+        "intimate"
+      ],
+      "colors": [
+        "amber",
+        "red",
+        "green",
+        "warm white"
+      ],
+      "catalogs": [
+        "RAW",
+        "Wild",
+        "Oxide"
+      ],
+      "description": "A raucous cluster of coloured glass jar pendants and bare Edison bulbs suspended from raw industrial rigging casts a warm, carnival-like glow across distressed marble-textured walls, turning the bar into a den of earthy, unfiltered energy.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/sotally-tobber",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/12697281_1001627716570939_8794082933041505477_o.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/12698144_1001627923237585_4963046867313990678_o_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/12711096_1001627873237590_2860167700239763606_o_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/12672203_1001627393237638_6959836364903382756_o_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/12671946_1001627833237594_8210582260450633890_o_480x480.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Sotally tobber"
+    },
+    {
+      "id": "space-spa",
+      "title": "Space Spa",
+      "type": "Hospitality",
+      "space": "Spa",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/space-spa.jpg?v=1554897686&width=2048",
+      "tags": [
+        "amber",
+        "ambient-overhead",
+        "black",
+        "contemporary",
+        "fabric-canopy",
+        "glass",
+        "hospitality",
+        "india",
+        "intimate",
+        "metal",
+        "natural-white",
+        "organic",
+        "pendant",
+        "raw",
+        "rustic",
+        "serene",
+        "shades-of-green",
+        "spa",
+        "wabi-sabi",
+        "warm",
+        "warm-beige",
+        "wrought-iron"
+      ],
+      "materials": [
+        "wrought iron",
+        "fabric canopy",
+        "glass",
+        "metal"
+      ],
+      "styles": [
+        "rustic",
+        "organic",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "pendant",
+        "ambient overhead"
+      ],
+      "mood": [
+        "serene",
+        "warm",
+        "intimate"
+      ],
+      "colors": [
+        "warm beige",
+        "black",
+        "natural white",
+        "amber"
+      ],
+      "catalogs": [
+        "Shades of Green",
+        "Wabi Sabi",
+        "RAW"
+      ],
+      "description": "A rooftop gazebo draped in warm fabric diffuses soft ambient light over a glass bar counter, where wrought iron scrollwork frames a serene urban garden retreat in natural beige and shadow.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/space-spa",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/space-spa.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/spacae_4.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/space_3.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/space_spa.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/space_1.jpg"
+      ],
+      "_match_score": 0.818,
+      "_matched_to": "Space the Spa"
+    },
+    {
+      "id": "stella-installation",
+      "title": "Stella Installation",
+      "type": "Commercial",
+      "space": "Office",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/KB_80358_FinalFile_JPG.jpg?v=1632902072&width=2048",
+      "tags": [
+        "amber",
+        "brass",
+        "chandelier",
+        "cluster",
+        "commercial",
+        "contemporary",
+        "dramatic",
+        "handmade-paper",
+        "india",
+        "installation",
+        "latest",
+        "lokta-paper",
+        "metal",
+        "office",
+        "organic",
+        "paper",
+        "sculptural",
+        "serene",
+        "wabi-sabi",
+        "warm",
+        "warm-gold",
+        "warm-white"
+      ],
+      "materials": [
+        "metal",
+        "brass",
+        "handmade paper",
+        "lokta paper"
+      ],
+      "styles": [
+        "sculptural",
+        "organic",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "chandelier",
+        "installation",
+        "cluster"
+      ],
+      "mood": [
+        "dramatic",
+        "warm",
+        "serene"
+      ],
+      "colors": [
+        "warm gold",
+        "amber",
+        "brass",
+        "warm white"
+      ],
+      "catalogs": [
+        "Wabi Sabi",
+        "Paper",
+        "Latest"
+      ],
+      "description": "A cascading cluster of gilded origami-star forms descends like a constellation frozen mid-flight, their perforated brass surfaces casting warm amber constellations into the tranquil atrium below.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/stella-installation",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/KB_80358_FinalFile_JPG.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/KB_80313_FinalFile_JPG_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/KB_80294_FinalFile_JPG_480x480.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Stella installation"
+    },
+    {
+      "id": "stunning-homes",
+      "title": "Stunning Homes",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/SNN_Dining.jpg?v=1632901916&width=2048",
+      "tags": [
+        "ambient",
+        "bold",
+        "ceramic",
+        "cluster",
+        "cobalt-blue",
+        "concrete-dust",
+        "concrete-grey",
+        "contemporary",
+        "dramatic",
+        "india",
+        "industrial",
+        "metal",
+        "oxide",
+        "pendant",
+        "residence",
+        "residential",
+        "sculptural",
+        "warm-white"
+      ],
+      "materials": [
+        "concrete dust",
+        "metal",
+        "ceramic"
+      ],
+      "styles": [
+        "industrial",
+        "sculptural",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster"
+      ],
+      "mood": [
+        "bold",
+        "ambient",
+        "dramatic"
+      ],
+      "colors": [
+        "concrete grey",
+        "cobalt blue",
+        "warm white"
+      ],
+      "catalogs": [
+        "Oxide"
+      ],
+      "description": "Dome-shaped concrete-dust pendants with cobalt blue rims cast a warm, diffused glow over the dining table, their raw industrial mass beautifully contrasting the vibrant blue-patterned upholstery below.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/stunning-homes",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/SNN_Dining.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/DSC6300-Edit_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/DSC6344_480x480.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Stunning Homes"
+    },
+    {
+      "id": "t2-mumbai-airport",
+      "title": "T2 Mumbai Airport",
+      "type": "Commercial",
+      "space": "Airport",
+      "location": "Mumbai",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/IMG_20160113_155004.jpg?v=1632899759&width=2048",
+      "tags": [
+        "airport",
+        "amber",
+        "ambient",
+        "cluster",
+        "commercial",
+        "contemporary",
+        "dramatic",
+        "fibre-fables",
+        "geometric",
+        "handmade-paper",
+        "installation",
+        "lokta-paper",
+        "matte-black",
+        "metal-wire-frame",
+        "mumbai",
+        "natural-beige",
+        "natural-fibre",
+        "organic",
+        "paper",
+        "pendant",
+        "sculptural",
+        "serene",
+        "warm",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "metal wire frame",
+        "natural fibre"
+      ],
+      "styles": [
+        "sculptural",
+        "geometric",
+        "organic",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "installation",
+        "cluster",
+        "pendant"
+      ],
+      "mood": [
+        "warm",
+        "dramatic",
+        "ambient",
+        "serene"
+      ],
+      "colors": [
+        "warm white",
+        "amber",
+        "natural beige",
+        "matte black"
+      ],
+      "catalogs": [
+        "Fibre Fables",
+        "Paper",
+        "Wild"
+      ],
+      "description": "A sweeping constellation of geometric lantern forms — their translucent handmade paper panels stretched over angular wire armatures — cascades across the airport ceiling, casting a warm, honeyed glow that transforms a transient space into a moment of quiet wonder.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/t2-mumbai-airport",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/IMG_20160113_155004.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/FullSizeRender_1024x1024.jpg"
+      ],
+      "_match_score": 0.81,
+      "_matched_to": "t2 mumbai airport fixture"
+    },
+    {
+      "id": "taftoon-bkc-project",
+      "title": "Taftoon, BKC Project",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "Bangalore",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Taftoon-Interior-Image-5_3af9d5e5-1e98-4d43-b995-e6257ccbbbec.jpg?v=1767352543&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "bangalore",
+        "brass",
+        "cluster",
+        "contemporary",
+        "fibre-fables",
+        "handmade-paper",
+        "hospitality",
+        "installation",
+        "intimate",
+        "latest",
+        "metal",
+        "natural-beige",
+        "organic",
+        "paper",
+        "pendant",
+        "restaurant",
+        "sculptural",
+        "warm",
+        "warm-white",
+        "wood",
+        "woven-fibre"
+      ],
+      "materials": [
+        "handmade paper",
+        "metal",
+        "wood",
+        "woven fibre"
+      ],
+      "styles": [
+        "contemporary",
+        "sculptural",
+        "organic"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster",
+        "installation"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "intimate"
+      ],
+      "colors": [
+        "warm white",
+        "amber",
+        "brass",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Fibre Fables",
+        "Paper",
+        "Latest"
+      ],
+      "description": "A cascading cluster of geometric handmade-paper pendants suspended from a bold brass grid framework bathes the bar counter in a honeyed, diffused glow that feels both artisanal and architecturally intentional.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/taftoon-bkc-project",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Taftoon-Interior-Image-5_3af9d5e5-1e98-4d43-b995-e6257ccbbbec.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Taftoon-Mumbai-BKC-Restaurant-interiors_9a677ac1-2241-4cb9-9cf7-34e050103e15.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Taftoon-BKC-interiors.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Taftoon-Interior-Image-5_d3233dd8-0457-4746-901f-ca99ef33cbdf.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Taftoon, BKC Project"
+    },
+    {
+      "id": "taftoon-mumbai",
+      "title": "Taftoon Mumbai",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "Mumbai",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/taftoon-bar-and-kitchen-bandra-kurla-complex-mumbai-restaurants-lanas.jpg?v=1632896249&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "asian-inspired",
+        "bamboo",
+        "chandelier",
+        "cluster-installation",
+        "dark-bronze",
+        "dramatic",
+        "fibre-fables",
+        "handmade-paper",
+        "hospitality",
+        "metal",
+        "mumbai",
+        "natural-beige",
+        "natural-fibre",
+        "organic",
+        "pendant",
+        "raw",
+        "restaurant",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-white"
+      ],
+      "materials": [
+        "handmade paper",
+        "natural fibre",
+        "metal",
+        "bamboo"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "Asian-inspired"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster installation",
+        "chandelier"
+      ],
+      "mood": [
+        "warm",
+        "dramatic",
+        "ambient"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "natural beige",
+        "dark bronze"
+      ],
+      "catalogs": [
+        "Fibre Fables",
+        "RAW",
+        "Wabi Sabi"
+      ],
+      "description": "A cascading vertical cluster of conical handmade-paper pendants suspended at staggered heights bathes the double-height restaurant atrium in a honeyed amber glow, evoking the quiet ceremony of traditional Asian lanterns reimagined through a contemporary craft lens.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/taftoon-mumbai",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/taftoon-bar-and-kitchen-bandra-kurla-complex-mumbai-restaurants-lanas.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Taftoon-Interior-Image-5_1024x1024.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Taftoon-Mumbai-BKC-Restaurant-interiors_1024x1024.jpg"
+      ],
+      "_match_score": 0.833,
+      "_matched_to": "Foo Mumbai"
+    },
+    {
+      "id": "the-haven-residence-hyderabad",
+      "title": "The Haven Residence, Hyderabad",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "Hyderabad",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2022-03-09_at_6.54.13_PM.jpg?v=1648470405&width=2048",
+      "tags": [
+        "ahmedabad",
+        "amber",
+        "ambient",
+        "brass",
+        "chandelier",
+        "cluster",
+        "contemporary",
+        "glass",
+        "handmade-paper",
+        "latest",
+        "metal",
+        "natural-beige",
+        "organic",
+        "raw",
+        "recessed",
+        "residence",
+        "residential",
+        "sculptural",
+        "serene",
+        "track",
+        "wabi-sabi",
+        "warm",
+        "warm-white"
+      ],
+      "materials": [
+        "metal",
+        "glass",
+        "handmade paper",
+        "brass"
+      ],
+      "styles": [
+        "contemporary",
+        "sculptural",
+        "organic"
+      ],
+      "lighting_types": [
+        "chandelier",
+        "cluster",
+        "track",
+        "recessed"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "serene"
+      ],
+      "colors": [
+        "warm white",
+        "amber",
+        "brass",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Wabi Sabi",
+        "RAW",
+        "Latest"
+      ],
+      "description": "A delicate cluster chandelier of softly glowing organic forms casts warm amber light across polished marble, its sculptural silhouette bridging earthy materiality with contemporary grace in this luminous Ahmedabad residence.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/the-haven-residence-hyderabad",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/WhatsApp_Image_2022-03-09_at_6.54.13_PM.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2022-03-09_at_6.48.33_PM_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2022-03-09_at_6.48.30_PM_1.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2022-03-09_at_6.54.13_PM.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/WhatsApp_Image_2022-03-09_at_6.48.32_PM_1.jpg"
+      ],
+      "_match_score": 0.69,
+      "_matched_to": "Private Residence, Ahmedabad"
+    },
+    {
+      "id": "veneer-store-necklace-light",
+      "title": "Veneer Store Necklace Light",
+      "type": "Retail",
+      "space": "Retail Floor",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/DSC5265_1_edited.jpg?v=1701249529&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "biomorphic",
+        "cluster",
+        "ethereal",
+        "fibre-fables",
+        "golden-yellow",
+        "handmade-paper",
+        "india",
+        "installation",
+        "intimate",
+        "lokta-paper",
+        "metal-wire-armature",
+        "natural-beige",
+        "organic",
+        "paper",
+        "pendant",
+        "retail",
+        "retail floor",
+        "sculptural",
+        "warm",
+        "warm-white",
+        "wild"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "metal wire armature"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "biomorphic"
+      ],
+      "lighting_types": [
+        "installation",
+        "pendant",
+        "cluster"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "intimate",
+        "ethereal"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "natural beige",
+        "golden yellow"
+      ],
+      "catalogs": [
+        "Paper",
+        "Wild",
+        "Fibre Fables"
+      ],
+      "description": "A sinuous necklace of glowing paper pods suspended in mid-air, their translucent handmade skins diffusing warm amber light into cascading organic forms that evoke vertebrae, seeds, and breath.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/veneer-store-necklace-light",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/DSC5265_1_edited.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/DSC5262_1_edited.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/DSC5265_1_edited.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Veneer Store Necklace light"
+    },
+    {
+      "id": "vidro-house",
+      "title": "Vidro House",
+      "type": "Residential",
+      "space": "Residence",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/IMG_1650.jpg?v=1632901811&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "brass",
+        "cluster",
+        "dark-bronze",
+        "fibre-fables",
+        "hammered-metal",
+        "handmade-paper",
+        "india",
+        "industrial",
+        "intimate",
+        "organic",
+        "oxide",
+        "pendant",
+        "raw",
+        "residence",
+        "residential",
+        "rustic",
+        "warm",
+        "warm-gold",
+        "woven-fibre"
+      ],
+      "materials": [
+        "hammered metal",
+        "brass",
+        "handmade paper",
+        "woven fibre"
+      ],
+      "styles": [
+        "industrial",
+        "organic",
+        "rustic"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "intimate"
+      ],
+      "colors": [
+        "amber",
+        "brass",
+        "warm gold",
+        "dark bronze"
+      ],
+      "catalogs": [
+        "RAW",
+        "Oxide",
+        "Fibre Fables"
+      ],
+      "description": "Hammered brass and woven-fibre pendants cascade at varying heights, casting pools of amber warmth that dissolve into the lush green canopy pressing against the glass walls of this forest-embraced residence.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/vidro-house",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/IMG_1650.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/IMG_1670_1024x1024.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Vidro house"
+    },
+    {
+      "id": "waterline-fireside-investment",
+      "title": "Waterline/Fireside Investment",
+      "type": "Commercial",
+      "space": "Office",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Image-3.jpg?v=1632822795&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "backlit-panel",
+        "ceiling-installation",
+        "commercial",
+        "contemporary",
+        "dramatic",
+        "fibre-fables",
+        "flush-mount",
+        "handmade-paper",
+        "honey-gold",
+        "india",
+        "lokta-paper",
+        "metal",
+        "natural-beige",
+        "office",
+        "organic",
+        "paper",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wood"
+      ],
+      "materials": [
+        "handmade paper",
+        "lokta paper",
+        "wood",
+        "metal"
+      ],
+      "styles": [
+        "sculptural",
+        "organic",
+        "contemporary"
+      ],
+      "lighting_types": [
+        "ceiling installation",
+        "backlit panel",
+        "flush mount"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "dramatic"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "honey gold",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Paper",
+        "Fibre Fables",
+        "Wabi Sabi"
+      ],
+      "description": "A large-format ceiling installation of undulating handmade paper waves glows with warm amber light, casting a rippling, water-like luminescence across the boardroom's live-edge table below.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/waterline-fireside-investment",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Image-3.jpg",
+        "https://cdn.shopify.com/s/files/1/1934/5651/files/Image-5_1024x1024.jpg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Waterline/Fireside Investment"
+    },
+    {
+      "id": "yazu",
+      "title": "Yazu",
+      "type": "Hospitality",
+      "space": "Restaurant",
+      "location": "India",
+      "image_url": "https://www.oorjaa.in/cdn/shop/articles/Yazu.jpg?v=1554897823&width=2048",
+      "tags": [
+        "amber",
+        "ambient",
+        "biomorphic",
+        "cluster",
+        "fibre-fables",
+        "handmade-paper",
+        "hospitality",
+        "india",
+        "intimate",
+        "metal",
+        "natural-beige",
+        "natural-fibre",
+        "organic",
+        "pendant",
+        "restaurant",
+        "sculptural",
+        "wabi-sabi",
+        "warm",
+        "warm-white",
+        "wild",
+        "wood"
+      ],
+      "materials": [
+        "handmade paper",
+        "natural fibre",
+        "metal",
+        "wood"
+      ],
+      "styles": [
+        "organic",
+        "sculptural",
+        "biomorphic"
+      ],
+      "lighting_types": [
+        "pendant",
+        "cluster"
+      ],
+      "mood": [
+        "warm",
+        "ambient",
+        "intimate"
+      ],
+      "colors": [
+        "amber",
+        "warm white",
+        "natural beige"
+      ],
+      "catalogs": [
+        "Fibre Fables",
+        "Wild",
+        "Wabi Sabi"
+      ],
+      "description": "Large leaf-shaped pendants of stretched handmade paper and natural fibre diffuse a honeyed amber glow across the restaurant, their organic silhouettes evoking floating lotus petals suspended in still water.",
+      "blog_url": "https://www.oorjaa.in/blogs/projects/yazu",
+      "all_images": [
+        "https://www.oorjaa.in/cdn/shop/articles/Yazu.jpg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/WhatsApp_Image_2019-01-16_at_6.46.47_PM_da13e238-a2c9-4433-910a-d62568e31e09.jpeg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/WhatsApp_Image_2019-01-16_at_6.43.26_PM_a59069d7-938a-49b2-84b1-bf31585fdca2.jpeg",
+        "https://cdn.shopify.com/s/files/1/0118/6771/7690/files/WhatsApp_Image_2019-01-16_at_6.43.25_PM_5b5c7aa3-0206-4a76-a963-bb098cee7bd5.jpeg"
+      ],
+      "_match_score": 1.0,
+      "_matched_to": "Yazu"
+    }
+  ]
+}

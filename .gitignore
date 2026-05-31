@@ -1,0 +1,54 @@
+# Environment & secrets
+.env
+.env.local
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Databases
+*.db
+*.sqlite3
+*.db-journal
+
+# Logs
+logs/
+*.log
+nohup.out
+ngrok.log
+
+# Runtime files
+*.pid
+*.sock
+cloudflared.pid
+
+# OS
+.DS_Store
+
+# Data dumps & backups
+*_conversation.txt
+all_conversations_dump.txt
+*.bak
+*.old
+*_old.json
+
+# Client data
+store_locations.txt
+
+# Competitor & client research docs
+competitor_pricing_landscape.md
+genuine_custom_builds_costs.md
+client_pitch_*.md
+design_consultant_scope.md
+
+# Runtime / checkpoint data
+scripts/.enrich_*.json
+scripts/.enrich_spatial_*.json
+
+# Client documents
+docs/*.docx
+paul_george_conversations.txt
