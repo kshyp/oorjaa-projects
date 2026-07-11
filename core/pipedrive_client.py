@@ -6,7 +6,6 @@ the state machine — failures are logged but never block the user response.
 
 import logging
 import os
-import sqlite3
 import tempfile
 from typing import Any
 
@@ -33,33 +32,54 @@ CF_CALL_READINESS = "7086eb86caff26a66f9b0a9b264c1e4cb17a2e41"
 
 
 def _compute_lead_label(profile: dict, context: dict, trigger: str) -> str:
-    """Hybrid scoring: stage + engagement + trigger → Hot/Warm/Cold label ID."""
+    """Hybrid scoring: stage + engagement + trigger → Hot/Warm/Cold label ID.
+
+    Hot is gated: requires genuine engagement (call_score >= 50, outbound_turns >= 3,
+    filled >= 3) to prevent false positives from out-of-scope or early-turn inquiries.
+    """
     stage = context.get("stage", "welcomed")
     contact_count = context.get("contact_count", 0)
     trigger_lower = trigger.lower()
 
-    # HOT conditions
+    # Out-of-scope inquiries are always Cold
+    if stage == "out_of_scope":
+        return LEAD_LABEL_COLD
+
+    # Compute readiness metrics for gating
+    try:
+        from core.lead_scoring import compute_call_readiness, get_template_progress
+        call_score = compute_call_readiness(profile, context)
+        filled, _ = get_template_progress(profile, context)
+    except Exception:
+        call_score = 0
+        filled = 0
+
+    outbound_turns = context.get("outbound_turn_count", 0)
+
+    # HOT conditions — gated to prevent false positives
     hot_stages = {"human_handoff", "proposal_requested", "site_visit_scheduled", "budget_discussed"}
     hot_triggers = {"pricing", "visit", "project", "budget", "reescalation"}
 
     if stage in hot_stages:
-        return LEAD_LABEL_HOT
-    if any(ht in trigger_lower for ht in hot_triggers):
+        # All human handoffs are Hot — if the team is taking over, it's a real lead
+        if stage == "human_handoff":
+            return LEAD_LABEL_HOT
         return LEAD_LABEL_HOT
 
-    # Compute call readiness for score-based decisions
-    try:
-        from core.lead_scoring import compute_call_readiness
-        call_score = compute_call_readiness(profile, context)
-    except Exception:
-        call_score = 0
+    if any(ht in trigger_lower for ht in hot_triggers):
+        if call_score >= 50 and outbound_turns >= 3 and filled >= 3:
+            return LEAD_LABEL_HOT
+        elif call_score >= 40:
+            return LEAD_LABEL_WARM
+        else:
+            return LEAD_LABEL_COLD
 
     if call_score >= 60:
         return LEAD_LABEL_HOT
 
-    # WARM conditions
+    # WARM conditions — only if there's actual engagement (not just inferred stage from turn 1)
     warm_stages = {"portfolio_shown", "catalog_shown", "design_exploration"}
-    if stage in warm_stages:
+    if stage in warm_stages and contact_count >= 3:
         return LEAD_LABEL_WARM
     if contact_count >= 5:
         return LEAD_LABEL_WARM
@@ -132,6 +152,7 @@ def create_person(phone: str, profile: dict) -> dict | None:
     data: dict[str, Any] = {
         "name": name,
         "phone": [{"value": phone, "primary": True, "label": "WhatsApp"}],
+        "visible_to": "3",  # Entire company so any team member can convert leads
     }
     email = profile.get("email")
     if email:
@@ -250,6 +271,7 @@ def create_lead(person_id: int, phone: str, profile: dict, context: dict, trigge
         "owner_id": owner_id,
         "channel": CTWA_BOT_CHANNEL_ID,
         "label_ids": [label_id],
+        "visible_to": "3",  # Entire company — so non-owner users can convert to deal
     }
 
     # Expected close date from timeline
@@ -321,10 +343,8 @@ def update_lead(lead_id: str, phone: str, profile: dict, context: dict, trigger:
     if call_score:
         data[CF_CALL_READINESS] = call_score
 
-    # Update email if available
-    email = profile.get("email") or context.get("customer_email")
-    if email:
-        data["person_email"] = email
+    # NOTE: person_email is only valid on lead CREATE, not UPDATE.
+    # Email is already stored on the linked person record.
 
     result = _api_patch(f"/leads/{lead_id}", data)
     if result.get("success"):
@@ -399,16 +419,15 @@ def build_conversation_note(profile: dict, context: dict, trigger: str) -> str:
 # ---------------------------------------------------------------------------
 def _export_conversation_to_file(conversation_id: int, phone: str, name: str) -> str:
     """Export conversation messages to a temp file. Returns file path."""
-    conn = sqlite3.connect("oorjaa-projects.db")
-    conn.row_factory = sqlite3.Row
-    cursor = conn.cursor()
+    import db.connection as db_conn
+    cursor = db_conn.get_db().cursor()
     cursor.execute(
         "SELECT direction, content, timestamp, media_url FROM messages "
-        "WHERE conversation_id = ? ORDER BY timestamp",
+        "WHERE conversation_id = %s ORDER BY timestamp",
         (conversation_id,),
     )
     messages = cursor.fetchall()
-    conn.close()
+    cursor.connection.close()
 
     fd, path = tempfile.mkstemp(suffix=".txt", prefix=f"conversation_{phone}_")
     with os.fdopen(fd, "w", encoding="utf-8") as f:

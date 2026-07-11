@@ -91,7 +91,7 @@ This document defines the scope, architecture, and success criteria for the **Oo
 - **Deal update on re-engagement**: If an existing lead messages again, update the deal instead of creating duplicate
 
 #### F. Reporting & Analytics Dashboard (Lightweight)
-- SQLite read-only dashboard (Flask route `/dashboard`)
+- PostgreSQL-backed admin dashboard (Flask route `/admin`)
 - Key metrics:
   - Conversations initiated (by day, by campaign)
   - Stage distribution funnel
@@ -123,7 +123,7 @@ This document defines the scope, architecture, and success criteria for the **Oo
          │                                                │
          ▼                                                ▼
 ┌─────────────────┐                              ┌─────────────────┐
-│  Meta Events    │                              │   SQLite DB     │
+│  Meta Events    │                              │   PostgreSQL DB │
 │  Manager        │                              │  (conversations,│
 │  (attribution)  │                              │   messages,     │
 │                 │                              │   events,       │
@@ -147,7 +147,7 @@ This document defines the scope, architecture, and success criteria for the **Oo
 | Component | Technology | Status |
 |-----------|-----------|--------|
 | Web server | Flask + Gunicorn | Existing — needs production config |
-| Database | SQLite | Existing — may need migration to PostgreSQL if scale >1K convos/month |
+| Database | PostgreSQL | Required for production |
 | LLM | Moonshot API (moonshot-v1-32k) | Existing |
 | Vision enrichment | Claude Sonnet 4-6 | Complete (94 projects) |
 | Semantic search | TF-IDF + hybrid ranking | Existing |
@@ -380,7 +380,7 @@ The pilot is considered successful if:
 2. ✅ **≥30% handoff rate** with average call-readiness score ≥60
 3. ✅ **Pipedrive deals auto-created** with all 6 standard fields populated
 4. ✅ **<5% opt-out rate** across all conversations
-5. ✅ **Zero data loss**: all conversations, messages, and events persisted in SQLite
+5. ✅ **Zero data loss**: all conversations, messages, and events persisted in PostgreSQL
 6. ✅ **Uptime ≥99%**: bot responds to webhooks within 30 seconds
 
 ---

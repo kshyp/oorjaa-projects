@@ -75,6 +75,12 @@ CREATE TABLE IF NOT EXISTS project_interactions (
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS processed_messages (
+    meta_msg_id TEXT PRIMARY KEY,
+    processed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_processed_messages_time ON processed_messages(processed_at);
+
 CREATE INDEX IF NOT EXISTS idx_messages_conversation ON messages(conversation_id);
 CREATE INDEX IF NOT EXISTS idx_events_conversation ON events(conversation_id);
 CREATE INDEX IF NOT EXISTS idx_conversations_stage ON conversations(stage);

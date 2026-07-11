@@ -19,6 +19,7 @@ STAGES = [
     "site_visit_scheduled",
     "budget_discussed",
     "human_handoff",
+    "out_of_scope",
     "resting",
     "cold_nurture",
     "closed_won",
@@ -40,9 +41,40 @@ BUY_KEYWORDS = [
 ]
 STOP_KEYWORDS = ["stop", "unsubscribe", "dont message", "do not message", "don't message"]
 LATER_KEYWORDS = ["not now", "later", "maybe later", "some other time", "not today"]
-CATALOG_KEYWORDS = ["catalog", "catalogs", "catalogue", "catalogues", "collection", "collections", "brochure", "brochures", "lookbook", "lookbooks"]
-MORE_CATALOG_KEYWORDS = ["different", "another", "more", "next", "other catalog", "other catalogs", "something else", "send others", "show others"]
+# Expanded to catch misspellings, shorthand, and alternative phrasing
+CATALOG_KEYWORDS = [
+    "catalog", "catalogs", "catalogue", "catalogues", "collection", "collections",
+    "brochure", "brochures", "lookbook", "lookbooks",
+    "pdf", "e brochure", "e-brochure",
+    "album", "details", "articles", "product list", "menu", "link",
+    "price list", "pricelist", "price-list",
+    "catelog", "cataloge", "catlogue", "catlog",  # common misspellings
+]
+MORE_CATALOG_KEYWORDS = [
+    "different", "another", "more", "next", "other catalog", "other catalogs",
+    "something else", "send others", "show others",
+    "complete catalogue", "complete catalog", "all catalog", "all catalogs",
+    "all catalogue", "all catalogues", "full catalog", "full catalogue",
+]
 CUSTOM_OPPORTUNITY_KEYWORDS = ["architect", "designer", "20 lights", "30 lights", "50 lights", "hotel", "restaurant", "hospitality project", "commercial project", "bulk", "project lighting"]
+
+# Out-of-scope inquiries that should not be treated as sales leads
+OUT_OF_SCOPE_KEYWORDS = [
+    "internship", "intern", "job", "career", "hiring", "position", "vacancy", "employment",
+    "collaboration", "partnership", "partner with you", "collab",
+    "influencer", "influencer marketing", "ugc", "content creator", "brand ambassador",
+    "exhibition", "exhibit", "showcase", "display my work", "rent space", "rent your space",
+    "sell my", "distributor", "franchise", "wholesale", "reseller", "dealer",
+    "vendor", "supplier", "supply", "sourcing", "procurement",
+    "media enquiry", "press", "interview", "feature", "magazine", "blog post",
+    "donation", "sponsor", "csr", "social responsibility",
+]
+
+OUT_OF_SCOPE_RESPONSE = (
+    "Thank you for reaching out. This channel is specifically for bespoke lighting design inquiries. "
+    "For careers, internships, or partnerships, please write to hello@oorjaa.com. "
+    "If you're looking for lighting for a project, I'd be happy to help — just let me know about your space."
+)
 
 # Explicit image request keywords — images ONLY send when user uses these
 EXPLICIT_IMAGE_REQUEST_KEYWORDS = [
@@ -64,6 +96,10 @@ EXPLICIT_IMAGE_REQUEST_KEYWORDS = [
     "lighting reference", "installation reference", "handcrafted reference",
     "artisanal reference", "earthy look", "wabi sabi style", "rustic reference",
     "contemporary reference", "minimal reference",
+    # Suggestion requests — user wants design direction / recommendations
+    "suggest", "suggestions", "recommend", "recommendations",
+    "what would work", "what do you suggest", "what would you recommend",
+    "give me ideas", "some ideas", "design ideas", "lighting ideas",
     # Project inquiries — user asks for projects/work/examples
     "projects you have done", "projects you have worked on", "projects you have",
     "show me your work", "tell me about your projects", "what projects have you done",
@@ -136,6 +172,35 @@ HANDOFF_MESSAGES = {
 def _contains_any(text: str, keywords: list[str]) -> bool:
     lowered = text.lower()
     return any(kw in lowered for kw in keywords)
+
+
+def _is_out_of_scope(text: str) -> bool:
+    """Detect out-of-scope inquiries (internships, partnerships, exhibitions, etc.)."""
+    return _contains_any(text, OUT_OF_SCOPE_KEYWORDS)
+
+
+def _is_opt_out_request(text: str) -> bool:
+    """Detect genuine opt-out requests without false positives.
+
+    'stop' is a common English verb, so we only treat it as an opt-out
+    when it's the sole word or followed by messaging-related words.
+    Phrases like 'dont message' trigger via substring match.
+    """
+    import re
+    lowered = text.lower().strip()
+    # Phrases that clearly indicate opt-out intent
+    phrases = ["unsubscribe", "dont message", "do not message", "don't message"]
+    if any(ph in lowered for ph in phrases):
+        return True
+    # 'stop' only when it's the only word, or followed by messaging/contact words
+    stop_contexts = ["messaging", "contacting", "sending", "texting", "calling", "emailing"]
+    # Sole word: just "stop" or "stop."
+    if re.fullmatch(r"\bstop\b[.!]?", lowered):
+        return True
+    # 'stop' followed by messaging context
+    if re.search(r"\bstop\s+(" + "|".join(stop_contexts) + r")", lowered):
+        return True
+    return False
 
 
 def _has_new_template_field(context: dict, detected_type, detected_space, detected_location, detected_styles, detected_materials, detected_fixture=None) -> bool:
@@ -405,7 +470,7 @@ def _route_catalogs_by_material(user_text: str) -> list[dict]:
     return []
 
 
-def process_message(state: dict, user_text: str, base_url: str = "") -> dict:
+def process_message(state: dict, user_text: str, base_url: str = "", image_path: str | None = None) -> dict:
     """Process an inbound message and return response + action."""
     now = _utcnow()
     conversation_id = state["id"]
@@ -418,7 +483,7 @@ def process_message(state: dict, user_text: str, base_url: str = "") -> dict:
 
     # 1. Check opt-out — auto-clear if user re-engages with a non-opt-out message
     if state.get("opt_out"):
-        if _contains_any(user_text, STOP_KEYWORDS):
+        if _is_opt_out_request(user_text):
             return {"response": None, "action": "ignored"}
         # User messaged again after opting out — treat as re-engagement
         state["opt_out"] = 0
@@ -434,6 +499,33 @@ def process_message(state: dict, user_text: str, base_url: str = "") -> dict:
                 return {"response": None, "action": "deferred"}
         except Exception:
             pass
+
+    # 2b. Out-of-scope filter — internships, partnerships, exhibitions, etc.
+    # If already out_of_scope and user sends another out-of-scope message, stay there.
+    # If already out_of_scope and user sends a real inquiry, allow normal processing.
+    is_ooo = _is_out_of_scope(user_text)
+    if is_ooo and state["stage"] != "out_of_scope":
+        old_stage = state["stage"]
+        new_stage = "out_of_scope"
+        context["out_of_scope"] = True
+        context["out_of_scope_reason"] = user_text[:200]
+        db.update_conversation(state["phone"], stage=new_stage, context=context)
+        db.log_event(conversation_id, "stage_change", old_stage, new_stage, {"reason": "out_of_scope", "message": user_text[:200]})
+        # Sync to Pipedrive as Cold lead so the team can see it but isn't alerted
+        sync_to_pipedrive(conversation_id, state["phone"], db.get_customer_profile(conversation_id) or {}, context, "out_of_scope")
+        return {
+            "response": OUT_OF_SCOPE_RESPONSE,
+            "action": "out_of_scope",
+        }
+    if is_ooo and state["stage"] == "out_of_scope":
+        # Already out_of_scope — send decline again but don't create duplicate events
+        return {
+            "response": OUT_OF_SCOPE_RESPONSE,
+            "action": "out_of_scope",
+        }
+
+    # Track if this is the first bot response for early Pipedrive sync
+    is_first_contact = context.get("outbound_turn_count", 0) == 0
 
     # Detect/update persona
     current_persona = context.get("client_persona")
@@ -516,6 +608,8 @@ def process_message(state: dict, user_text: str, base_url: str = "") -> dict:
             "Lead temperature for %s: %s (filled=%s, turns=%s, materials=%s, pricing=%s)",
             state["phone"], lead_temperature, filled, outbound_turn_count, is_materials_question, has_pricing_timeline
         )
+        # Sync to Pipedrive whenever temperature changes
+        sync_to_pipedrive(conversation_id, state["phone"], db.get_customer_profile(conversation_id) or {}, context, "temperature_change")
     # ------------------------------------------------------------------
 
     # If conversation was in human_handoff, stay there unless user explicitly
@@ -545,17 +639,17 @@ def process_message(state: dict, user_text: str, base_url: str = "") -> dict:
     outbound_turn_count = context.get("outbound_turn_count", 0)
 
     # Gate 1: 4+ template fields filled AND 4+ outbound turns → firm handoff
-    if filled >= 4 and outbound_turn_count >= 4 and state["stage"] not in ("human_handoff", "site_visit_scheduled", "resting"):
+    if filled >= 4 and outbound_turn_count >= 4 and state["stage"] not in ("human_handoff", "site_visit_scheduled", "resting", "out_of_scope"):
         logger.info("Hard handoff (4+ fields) for %s — filled=%s", state["phone"], filled)
         return _do_hard_handoff(state, context, conversation_id, now, "template_complete", new_persona)
 
     # Gate 2: 5+ outbound turns → firm handoff
-    if outbound_turn_count >= 5 and state["stage"] not in ("human_handoff", "site_visit_scheduled", "resting"):
+    if outbound_turn_count >= 5 and state["stage"] not in ("human_handoff", "site_visit_scheduled", "resting", "out_of_scope"):
         logger.info("Hard handoff (max turns) for %s — turns=%s", state["phone"], outbound_turn_count)
         return _do_hard_handoff(state, context, conversation_id, now, "max_turns", new_persona)
 
     # Gate 3: 4+ fields + pricing/installation/timeline → firm handoff
-    if filled >= 4 and state["stage"] not in ("human_handoff", "site_visit_scheduled", "resting"):
+    if filled >= 4 and state["stage"] not in ("human_handoff", "site_visit_scheduled", "resting", "out_of_scope"):
         if _contains_any(user_text, PRICING_KEYWORDS) or _contains_any(user_text, INSTALLATION_TIMELINE_KEYWORDS):
             logger.info("Hard handoff (4+ fields + pricing/timeline) for %s", state["phone"])
             return _do_hard_handoff(state, context, conversation_id, now, "pricing_or_timeline", new_persona)
@@ -592,7 +686,7 @@ def process_message(state: dict, user_text: str, base_url: str = "") -> dict:
         context["custom_opportunity"] = True
         context["high_intent_signals"] = context.get("high_intent_signals", []) + ["custom_opportunity_keyword"]
 
-    if _contains_any(user_text, STOP_KEYWORDS):
+    if _is_opt_out_request(user_text):
         db.update_conversation(state["phone"], opt_out=True)
         db.log_event(conversation_id, "opt_out", str(state.get("opt_out")), "True", {})
         return {
@@ -675,15 +769,17 @@ def process_message(state: dict, user_text: str, base_url: str = "") -> dict:
 
             if len(catalogs_to_send) == 2:
                 text = (
-                    f"Here are our {catalogs_to_send[0]['title']} and {catalogs_to_send[1]['title']} catalogs. "
-                    "Take your time looking through them — if any direction speaks to you, "
-                    "I can have our Oorjaa Design Concierge connect and guide you further."
+                    f"Here are our {catalogs_to_send[0]['title']} and {catalogs_to_send[1]['title']}. "
+                    "If you'd like to see specific projects or have questions, just ask."
                 )
             else:
                 text = (
-                    f"Here's our {catalogs_to_send[0]['title']}. Take your time looking through it — "
-                    "if any direction speaks to you, I can have our Oorjaa Design Concierge connect and guide you further."
+                    f"Here's our {catalogs_to_send[0]['title']}. "
+                    "If you'd like to see specific projects or have questions, just ask."
                 )
+
+            # Sync to Pipedrive on every turn, including catalog sends
+            sync_to_pipedrive(conversation_id, state["phone"], db.get_customer_profile(conversation_id) or {}, context, "catalog_sent")
 
             if documents:
                 result = {
@@ -709,7 +805,7 @@ def process_message(state: dict, user_text: str, base_url: str = "") -> dict:
     catalog_offered = context.get("catalog_offered", False)
 
     # Route catalogs by material intent ONLY — no broad-spectrum proactive offering
-    if is_materials_question and outbound_turn_count > 0 and state["stage"] not in ("human_handoff", "site_visit_scheduled", "resting"):
+    if is_materials_question and outbound_turn_count > 0 and state["stage"] not in ("human_handoff", "site_visit_scheduled", "resting", "out_of_scope"):
         routed = _route_catalogs_by_material(user_text)
         already_sent = set(context.get("catalogs_sent", []))
         catalogs_to_send = []
@@ -748,10 +844,106 @@ def process_message(state: dict, user_text: str, base_url: str = "") -> dict:
             logger.info("Material-routed catalogs for %s: %s", state["phone"], [c["title"] for c in catalogs_to_send])
     # ------------------------------------------------------------------
 
+    # ------------------------------------------------------------------
+    # FAST-PATH: explicit photo / reference / example requests
+    # Skip LLM entirely and serve matching project images directly.
+    # ------------------------------------------------------------------
+    is_explicit_content_request = (
+        _contains_any(user_text, EXPLICIT_IMAGE_REQUEST_KEYWORDS)
+        and not _contains_any(user_text, VISIT_KEYWORDS)
+        and not _contains_any(user_text, PRICING_KEYWORDS)
+        and state["stage"] not in ("human_handoff", "site_visit_scheduled", "resting", "out_of_scope")
+    )
+
+    if is_explicit_content_request and base_url and not documents:
+        # Build search query from everything we know
+        detected_styles_fp = context.get("detected_styles", [])
+        detected_materials_fp = context.get("detected_materials", [])
+        search_query_fp = " ".join(filter(None, [
+            user_text,
+            context.get("detected_fixture_type", ""),
+            context.get("detected_project_type", ""),
+            context.get("detected_location", ""),
+            context.get("detected_space_type", ""),
+            " ".join(detected_styles_fp),
+            " ".join(detected_materials_fp),
+        ]))
+
+        preferred_type_fp = context.get("detected_project_type") or media_manager.detect_project_type(user_text)
+
+        # Find matching projects
+        matched_projects = media_manager.search_projects(search_query_fp, limit=10, preferred_type=preferred_type_fp) if search_query_fp.strip() else []
+        if not matched_projects and preferred_type_fp:
+            matched_projects = media_manager.get_projects_by_type(preferred_type_fp, limit=10)
+        if not matched_projects:
+            # Zero context fallback: send diverse popular projects
+            matched_projects = media_manager.get_portfolio()
+
+        # Get previously shown images
+        raw_shown_fp = context.get("last_projects_shown", {})
+        if isinstance(raw_shown_fp, list):
+            already_shown_fp = {pid: [] for pid in raw_shown_fp}
+        else:
+            already_shown_fp = raw_shown_fp if raw_shown_fp else {}
+
+        image_data_fp = []
+        to_send_fp = []
+        to_send_ids_fp = set()
+        max_images_fp = 2
+
+        for p in matched_projects:
+            if len(to_send_fp) >= max_images_fp:
+                break
+            if p["id"] in to_send_ids_fp:
+                continue
+            shown = already_shown_fp.get(p["id"], [])
+            next_img = media_manager.get_next_project_image(p["id"], base_url, shown)
+            if next_img:
+                img_url, _ = next_img
+                image_data_fp.append({
+                    "url": img_url,
+                    "caption": f"{p['title']} — {p.get('type', '')} project in {p.get('location', '')}",
+                })
+                to_send_fp.append(p)
+                to_send_ids_fp.add(p["id"])
+                already_shown_fp.setdefault(p["id"], [])
+                if img_url not in already_shown_fp[p["id"]]:
+                    already_shown_fp[p["id"]].append(img_url)
+
+        if image_data_fp:
+            # Build brief, non-qualifying response text
+            space_desc = context.get("detected_space_type", "")
+            style_desc = ", ".join(context.get("detected_styles", [])[:2])
+            if space_desc and style_desc:
+                text_fp = f"Here are a few references for {style_desc} {space_desc.lower()} lighting. Let me know if any direction stands out."
+            elif space_desc:
+                text_fp = f"Here are a few references for {space_desc.lower()} lighting. Let me know if any direction stands out."
+            else:
+                text_fp = "Here are a few references from our portfolio. Let me know if any direction stands out."
+
+            # Update context (mirrors post-LLM updates)
+            context["contact_count"] = context.get("contact_count", 0) + 1
+            context["outbound_turn_count"] = context.get("outbound_turn_count", 0) + 1
+            if not context.get("fep_window_start"):
+                context["fep_window_start"] = now.isoformat()
+            context["last_contact"] = now.isoformat()
+            context["last_projects_shown"] = already_shown_fp
+            if to_send_fp:
+                context["last_mentioned_projects"] = [p["id"] for p in to_send_fp]
+            db.update_conversation(state["phone"], context=context)
+            db.log_event(conversation_id, "image_sent", "", ", ".join([p["id"] for p in to_send_fp]), {"titles": [p["title"] for p in to_send_fp]})
+
+            return {
+                "response": text_fp,
+                "action": "send_images",
+                "images": image_data_fp,
+            }
+    # ------------------------------------------------------------------
+
     # 4. LLM-generated response
     try:
         cleaned_response, actions = llm_engine.generate(
-            conversation_id, user_text, temperature=0.7, stage=state["stage"], nudge=None, catalog_hint=catalog_hint
+            conversation_id, user_text, temperature=0.7, stage=state["stage"], nudge=None, catalog_hint=catalog_hint, image_path=image_path
         )
     except Exception as exc:
         logger.error("LLM generation failed: %s", exc)
@@ -1138,10 +1330,10 @@ def process_message(state: dict, user_text: str, base_url: str = "") -> dict:
         if not image_data:
             result["action"] = "send_document"
 
-    if result.get("action") == "escalate_human":
-        existing_profile = db.get_customer_profile(conversation_id) or {}
-        trigger = actions.get("reason", "llm_escalation")
-        sync_to_pipedrive(conversation_id, state["phone"], existing_profile, context, trigger)
+    # Sync to Pipedrive on EVERY turn: creates lead on first contact, updates on all subsequent turns
+    existing_profile = db.get_customer_profile(conversation_id) or {}
+    trigger = actions.get("reason", "llm_escalation") if result.get("action") == "escalate_human" else ("first_contact" if is_first_contact else "conversation_update")
+    sync_to_pipedrive(conversation_id, state["phone"], existing_profile, context, trigger)
 
     return result
 
@@ -1199,7 +1391,7 @@ def send_window_closing_nudge() -> int:
                 continue
             if ctx.get("lead_temperature") not in ("warm", "nurture"):
                 continue
-            if conv.get("stage") in ("human_handoff", "site_visit_scheduled", "resting", "cold_nurture", "closed_won", "closed_lost"):
+            if conv.get("stage") in ("human_handoff", "site_visit_scheduled", "resting", "cold_nurture", "closed_won", "closed_lost", "out_of_scope"):
                 continue
             if conv.get("opt_out"):
                 continue
@@ -1234,6 +1426,67 @@ def send_window_closing_nudge() -> int:
     return sent
 
 
+def send_email_capture_push() -> int:
+    """Send the curated email capture message to leads at ~24-36h FEP.
+
+    Reads message text from email.txt in cwd. Only sends once per lead.
+    """
+    now = _utcnow()
+    sent = 0
+    try:
+        with open("email.txt", "r", encoding="utf-8") as f:
+            push_text = f.read().strip()
+    except Exception:
+        logger.error("email.txt not found — cannot send email capture push")
+        return 0
+
+    try:
+        candidates = db.get_active_conversations()
+        for conv in candidates:
+            ctx = conv.get("context") or {}
+            fep_start = ctx.get("fep_window_start")
+            if not fep_start:
+                continue
+            try:
+                fep_dt = datetime.fromisoformat(fep_start)
+                hours_elapsed = (now - fep_dt).total_seconds() / 3600
+            except Exception:
+                continue
+            # Trigger between 24 and 36 hours
+            if not (24 <= hours_elapsed < 36):
+                continue
+            if ctx.get("email_push_sent"):
+                continue
+            if conv.get("stage") in ("human_handoff", "site_visit_scheduled", "resting", "cold_nurture", "closed_won", "closed_lost", "out_of_scope"):
+                continue
+            if conv.get("opt_out"):
+                continue
+            profile = db.get_customer_profile(conv["id"]) or {}
+            if profile.get("email"):
+                continue
+
+            phone = conv["phone"]
+            try:
+                whatsapp_api.send_text_message(phone, push_text)
+                db.add_message(conv["id"], "outbound", push_text, content_type="text")
+                ctx["email_push_sent"] = True
+                db.update_conversation(phone, context=ctx)
+                db.log_event(
+                    conv["id"],
+                    "email_capture_push_sent",
+                    "",
+                    "",
+                    {"hours_elapsed": round(hours_elapsed, 2)},
+                )
+                logger.info("Email capture push sent to %s (%.1fh elapsed)", phone, hours_elapsed)
+                sent += 1
+            except Exception as exc:
+                logger.error("Failed to send email push to %s: %s", phone, exc)
+    except Exception as exc:
+        logger.error("Email capture push job failed: %s", exc)
+    return sent
+
+
 def transition_cold_nurture() -> int:
     """Move conversations past 72h FEP + no recent reply to cold_nurture."""
     now = _utcnow()
@@ -1253,7 +1506,7 @@ def transition_cold_nurture() -> int:
             # Only conversations past 72h
             if hours_elapsed < 72:
                 continue
-            if conv.get("stage") in ("cold_nurture", "human_handoff", "site_visit_scheduled", "resting", "closed_won", "closed_lost"):
+            if conv.get("stage") in ("cold_nurture", "human_handoff", "site_visit_scheduled", "resting", "closed_won", "closed_lost", "out_of_scope"):
                 continue
             # Check last inbound message > 24h old
             recent = db.get_recent_messages(conv["id"], limit=5)
@@ -1264,7 +1517,10 @@ def transition_cold_nurture() -> int:
                     break
             if last_inbound:
                 try:
-                    last_dt = datetime.fromisoformat(last_inbound)
+                    if isinstance(last_inbound, str):
+                        last_dt = datetime.fromisoformat(last_inbound)
+                    else:
+                        last_dt = last_inbound
                     if last_dt.tzinfo is None:
                         last_dt = last_dt.replace(tzinfo=timezone.utc)
                     if now - last_dt < timedelta(hours=24):
@@ -1294,8 +1550,21 @@ def transition_cold_nurture() -> int:
 
 def sync_to_pipedrive(conversation_id: int, phone: str, profile: dict, context: dict, trigger: str) -> None:
     """Create or update a Pipedrive deal when a lead is escalated to human."""
+    # Ensure stage is available for label computation (stage lives on the conversation record, not context)
+    conv = db.get_or_create_conversation(phone)
+    context = dict(context)
+    context["stage"] = conv["stage"]
     lead = pipedrive_client.sync_deal(conversation_id, phone, profile, context, trigger)
     if lead and lead.get("id"):
         # Store lead ID in context so future syncs update the same lead instead of creating duplicates
         context["pipedrive_lead_id"] = lead["id"]
+        # Store actual Pipedrive label for dashboard display
+        label_ids = lead.get("label_ids", [])
+        from core.pipedrive_client import LEAD_LABEL_HOT, LEAD_LABEL_WARM, LEAD_LABEL_COLD
+        if LEAD_LABEL_HOT in label_ids:
+            context["pipedrive_label"] = "Hot"
+        elif LEAD_LABEL_WARM in label_ids:
+            context["pipedrive_label"] = "Warm"
+        elif LEAD_LABEL_COLD in label_ids:
+            context["pipedrive_label"] = "Cold"
         db.update_conversation(phone, context=context)

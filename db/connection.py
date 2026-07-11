@@ -1,63 +1,51 @@
 """Database initialization and query helpers for Oorjaa Projects.
 
-Supports both SQLite (development) and PostgreSQL (production).
-Set DATABASE_URL env var to switch to PostgreSQL, e.g.:
+PostgreSQL only. DATABASE_URL must be set.
     postgresql://oorjaa:password@localhost:5433/oorjaa_projects
 """
 
 import json
 import logging
 import os
-import sqlite3
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
 logger = logging.getLogger(__name__)
 
-DB_PATH = "oorjaa-projects.db"
 DATABASE_URL = os.environ.get("DATABASE_URL", "")
+
+if not DATABASE_URL:
+    raise RuntimeError(
+        "DATABASE_URL is not set. PostgreSQL is required. "
+        "Example: postgresql://oorjaa:password@localhost:5433/oorjaa_projects"
+    )
 
 # ---------------------------------------------------------------------------
 # DB adapter helpers
 # ---------------------------------------------------------------------------
 
 
-def _is_postgres() -> bool:
-    return DATABASE_URL.startswith("postgresql://") or DATABASE_URL.startswith("postgres://")
-
-
 def get_db() -> Any:
-    """Return a database connection (SQLite or PostgreSQL)."""
-    if _is_postgres():
-        import psycopg2
-        from psycopg2.extras import RealDictCursor
+    """Return a PostgreSQL database connection."""
+    import psycopg2
+    from psycopg2.extras import RealDictCursor
 
-        conn = psycopg2.connect(DATABASE_URL)
-        conn.cursor_factory = RealDictCursor
-        return conn
-    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
-    conn.row_factory = sqlite3.Row
+    conn = psycopg2.connect(DATABASE_URL)
+    conn.cursor_factory = RealDictCursor
     return conn
 
 
 def _ph(count: int = 1) -> str | list[str]:
-    """Return placeholder(s) for the current DB backend."""
-    if _is_postgres():
-        if count == 1:
-            return "%s"
-        return ["%s"] * count
+    """Return PostgreSQL placeholder(s)."""
     if count == 1:
-        return "?"
-    return ["?"] * count
+        return "%s"
+    return ["%s"] * count
 
 
 def _lastrowid(cursor: Any) -> int:
-    """Return the last inserted row id."""
-    if _is_postgres():
-        # PostgreSQL RETURNING id was used; fetch it
-        row = cursor.fetchone()
-        return row["id"] if row else 0
-    return cursor.lastrowid
+    """Return the last inserted row id (PostgreSQL RETURNING)."""
+    row = cursor.fetchone()
+    return row["id"] if row else 0
 
 
 def _close(conn: Any) -> None:
@@ -66,22 +54,75 @@ def _close(conn: Any) -> None:
 
 
 # ---------------------------------------------------------------------------
+# Cross-process locking (for gunicorn multi-worker safety)
+# ---------------------------------------------------------------------------
+
+def acquire_processing_lock(phone: str) -> bool:
+    """Acquire a per-phone processing lock using PostgreSQL advisory locks.
+    Returns True if lock was acquired, False if another process holds it.
+    """
+    import hashlib
+
+    lock_id = int(hashlib.md5(phone.encode()).hexdigest()[:8], 16)
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT pg_try_advisory_lock(%s) as acquired", (lock_id,))
+    acquired = cursor.fetchone()["acquired"]
+    _close(conn)
+    return acquired
+
+
+def release_processing_lock(phone: str) -> None:
+    """Release the per-phone processing lock."""
+    import hashlib
+
+    lock_id = int(hashlib.md5(phone.encode()).hexdigest()[:8], 16)
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT pg_advisory_unlock(%s) as released", (lock_id,))
+    _close(conn)
+
+
+# ---------------------------------------------------------------------------
+# Meta message deduplication
+# ---------------------------------------------------------------------------
+
+def is_message_processed(meta_msg_id: str) -> bool:
+    """Check if a Meta WhatsApp message ID has already been processed."""
+    if not meta_msg_id:
+        return False
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT 1 FROM processed_messages WHERE meta_msg_id = %s", (meta_msg_id,))
+    exists = cursor.fetchone() is not None
+    _close(conn)
+    return exists
+
+
+def mark_message_processed(meta_msg_id: str) -> None:
+    """Mark a Meta WhatsApp message ID as processed."""
+    if not meta_msg_id:
+        return
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT INTO processed_messages (meta_msg_id) VALUES (%s) ON CONFLICT DO NOTHING",
+        (meta_msg_id,),
+    )
+    conn.commit()
+    _close(conn)
+
+
+# ---------------------------------------------------------------------------
 # Schema init
 # ---------------------------------------------------------------------------
 
 
 def init_db() -> None:
-    if _is_postgres():
-        conn = get_db()
-        cursor = conn.cursor()
-        with open("db/schema_postgres.sql", "r") as f:
-            cursor.execute(f.read())
-        conn.commit()
-        _close(conn)
-        return
     conn = get_db()
-    with open("db/schema.sql", "r") as f:
-        conn.executescript(f.read())
+    cursor = conn.cursor()
+    with open("db/schema_postgres.sql", "r") as f:
+        cursor.execute(f.read())
     conn.commit()
     _close(conn)
 
@@ -91,65 +132,9 @@ def run_migrations() -> None:
     conn = get_db()
     cursor = conn.cursor()
 
-    if _is_postgres():
-        # PostgreSQL schema is created fresh via schema_postgres.sql
-        # Additional migrations can be added here
-        _close(conn)
-        return
+    # PostgreSQL schema is created fresh via schema_postgres.sql
+    # Additional migrations can be added here
 
-    # SQLite migrations
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS customer_profiles (
-            conversation_id INTEGER PRIMARY KEY,
-            email TEXT,
-            style_preferences TEXT DEFAULT '[]',
-            material_preferences TEXT DEFAULT '[]',
-            style_avoids TEXT DEFAULT '[]',
-            material_avoids TEXT DEFAULT '[]',
-            mood TEXT,
-            budget_indication TEXT,
-            timeline TEXT,
-            decision_ecosystem TEXT,
-            objections TEXT DEFAULT '[]',
-            closing_readiness TEXT DEFAULT 'exploring',
-            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (conversation_id) REFERENCES conversations(id)
-        )
-    """)
-    try:
-        cursor.execute("ALTER TABLE customer_profiles ADD COLUMN email TEXT")
-    except Exception:
-        pass
-
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS conversation_summaries (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            conversation_id INTEGER NOT NULL,
-            summary TEXT NOT NULL,
-            key_takeaways TEXT DEFAULT '[]',
-            message_count INTEGER,
-            start_time TIMESTAMP,
-            end_time TIMESTAMP,
-            FOREIGN KEY (conversation_id) REFERENCES conversations(id)
-        )
-    """)
-
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS project_interactions (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            conversation_id INTEGER NOT NULL,
-            project_id TEXT NOT NULL,
-            interaction_type TEXT CHECK(interaction_type IN ('shown', 'liked', 'disliked', 'asked_about', 'shared')),
-            context TEXT,
-            timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (conversation_id) REFERENCES conversations(id)
-        )
-    """)
-
-    cursor.execute("CREATE INDEX IF NOT EXISTS idx_project_interactions_conversation ON project_interactions(conversation_id)")
-    cursor.execute("CREATE INDEX IF NOT EXISTS idx_conversation_summaries_conversation ON conversation_summaries(conversation_id)")
-
-    conn.commit()
     _close(conn)
 
 
@@ -213,26 +198,11 @@ def get_or_create_conversation(phone: str) -> dict:
         _close(conn)
         return conv
 
-    if _is_postgres():
-        cursor.execute(
-            f"INSERT INTO conversations (phone, stage, context) VALUES ({_ph()}, {_ph()}, {_ph()}) RETURNING id",
-            (phone, "welcomed", "{}"),
-        )
-        conversation_id = _lastrowid(cursor)
-    else:
-        cursor.execute(
-            f"INSERT INTO conversations (phone, stage, context) VALUES ({_ph()}, {_ph()}, {_ph()})",
-            (phone, "welcomed", "{}"),
-        )
-        conversation_id = _lastrowid(cursor)
-        conn.commit()
-        cursor.execute(f"SELECT * FROM conversations WHERE id = {_ph()}", (conversation_id,))
-        row = cursor.fetchone()
-        conv = dict(row)
-        conv["context"] = _safe_json_loads(conv.get("context"), {})
-        _close(conn)
-        return conv
-
+    cursor.execute(
+        f"INSERT INTO conversations (phone, stage, context) VALUES ({_ph()}, {_ph()}, {_ph()}) RETURNING id",
+        (phone, "welcomed", "{}"),
+    )
+    conversation_id = _lastrowid(cursor)
     cursor.execute(f"SELECT * FROM conversations WHERE id = {_ph()}", (conversation_id,))
     row = cursor.fetchone()
     conv = dict(row)
@@ -360,7 +330,7 @@ def get_active_conversations() -> list[dict]:
     cursor.execute(
         """
         SELECT * FROM conversations
-        WHERE stage NOT IN ('closed_won', 'closed_lost', 'human_handoff', 'site_visit_scheduled')
+        WHERE stage NOT IN ('closed_won', 'closed_lost', 'human_handoff', 'site_visit_scheduled', 'out_of_scope')
         AND NOT opt_out
         ORDER BY updated_at DESC
         """
@@ -533,9 +503,7 @@ def _fetch_count(cursor) -> int:
     row = cursor.fetchone()
     if row is None:
         return 0
-    if _is_postgres():
-        return row.get("count", 0)
-    return row[0]
+    return row.get("count", 0)
 
 
 def get_conversation_stats() -> dict:
@@ -565,7 +533,7 @@ def get_conversation_stats() -> dict:
 
     from core import lead_scoring
     cursor.execute("SELECT * FROM conversations")
-    pipedrive_labels = {"Hot": 0, "Warm": 0, "Cold": 0}
+    pipedrive_labels = {"Hot": 0, "Warm": 0, "Cold": 0, "Unknown": 0}
     conv_rows = cursor.fetchall()
     recent_conversations = []
     for row in conv_rows:
@@ -574,21 +542,27 @@ def get_conversation_stats() -> dict:
             ctx = _safe_json_loads(conv.get("context"), {})
         except Exception:
             ctx = {}
-        profile = get_customer_profile(conv["id"]) or {}
-        try:
-            score = lead_scoring.compute_call_readiness(profile, ctx)
-        except Exception:
-            score = 0
-        if score >= 60:
-            pipedrive_labels["Hot"] += 1
-            conv["pipedrive_label"] = "Hot"
-        elif score >= 40:
-            pipedrive_labels["Warm"] += 1
-            conv["pipedrive_label"] = "Warm"
+        # Use actual Pipedrive label if available, otherwise fall back to local score
+        actual_label = ctx.get("pipedrive_label")
+        if actual_label:
+            pipedrive_labels[actual_label] += 1
+            conv["pipedrive_label"] = actual_label
         else:
-            pipedrive_labels["Cold"] += 1
-            conv["pipedrive_label"] = "Cold"
-        conv["call_score"] = score
+            profile = get_customer_profile(conv["id"]) or {}
+            try:
+                score = lead_scoring.compute_call_readiness(profile, ctx)
+            except Exception:
+                score = 0
+            if score >= 60:
+                pipedrive_labels["Hot"] += 1
+                conv["pipedrive_label"] = "Hot"
+            elif score >= 40:
+                pipedrive_labels["Warm"] += 1
+                conv["pipedrive_label"] = "Warm"
+            else:
+                pipedrive_labels["Cold"] += 1
+                conv["pipedrive_label"] = "Cold"
+            conv["call_score"] = score
         recent_conversations.append(conv)
     stats["by_pipedrive_label"] = pipedrive_labels
     recent_conversations.sort(key=lambda x: x.get("updated_at") or "", reverse=True)
@@ -599,6 +573,24 @@ def get_conversation_stats() -> dict:
         WHERE stage IN ('human_handoff', 'site_visit_scheduled')
     """)
     stats["handoffs"] = _fetch_count(cursor)
+
+    # Discrepancy counts across ALL conversations (not just recent 50)
+    cursor.execute("""
+        SELECT
+            COUNT(*) FILTER (WHERE context->>'discrepancy' = 'match') as match,
+            COUNT(*) FILTER (WHERE context->>'discrepancy' = 'bot_over') as bot_over,
+            COUNT(*) FILTER (WHERE context->>'discrepancy' = 'bot_under') as bot_under,
+            COUNT(*) FILTER (WHERE context->>'sales_label' IS NULL) as unknown
+        FROM conversations
+        WHERE context->>'pipedrive_lead_id' IS NOT NULL
+    """)
+    row = cursor.fetchone()
+    stats["discrepancy_counts"] = {
+        "match": row["match"] or 0,
+        "bot_over": row["bot_over"] or 0,
+        "bot_under": row["bot_under"] or 0,
+        "unknown": row["unknown"] or 0,
+    }
 
     cursor.execute("""
         SELECT m.*, c.phone, c.name

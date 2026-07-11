@@ -3,7 +3,7 @@
 **Version:** 2.0
 **Date:** 2026-05-09
 **Target:** Kimi Code CLI on Azure VM
-**Stack:** Flask + SQLite + Moonshot API + WhatsApp Cloud API (Meta Sandbox) + Pipedrive
+**Stack:** Flask + PostgreSQL + Claude/Moonshot API + WhatsApp Cloud API (Meta Sandbox) + Pipedrive
 
 ---
 
@@ -30,8 +30,8 @@
 │  │  └─────────────────────────────────────────────────┘   │   │
 │  │                                                        │   │
 │  │  ┌─────────────────────────────────────────────────┐   │   │
-│  │  │           SQLite Database                       │   │   │
-│  │  │  oorjaa-projects.db — conversations, msgs      │   │   │
+│  │  │           PostgreSQL Database                   │   │   │
+│  │  │  PostgreSQL — conversations, msgs              │   │   │
 │  │  └─────────────────────────────────────────────────┘   │   │
 │  └─────────────────────────────────────────────────────┘   │
 │                              │                             │
@@ -75,7 +75,7 @@ oorjaa-projects/
 │
 ├── db/
 │   ├── __init__.py
-│   ├── schema.sql             # SQLite schema
+│   ├── schema_postgres.sql    # PostgreSQL schema
 │   └── connection.py          # DB initialization & queries
 │
 ├── static/
@@ -131,7 +131,7 @@ STUDIO_EMAIL=studio@oorjaa.in
 
 ---
 
-## 4. SQLite Schema (`db/schema.sql`)
+## 4. PostgreSQL Schema (`db/schema_postgres.sql`)
 
 ```sql
 -- Conversations table: one row per project lead
@@ -229,7 +229,7 @@ def send_image_message(phone: str, image_url: str, caption: str = "") -> dict:
 
 **Responsibilities:**
 - Load system prompt from `prompts/oorjaa_system.txt`
-- Build conversation context from SQLite history
+- Build conversation context from PostgreSQL history
 - Call Moonshot API with proper parameters
 - Parse response, extract action triggers
 - Handle API errors gracefully
@@ -573,7 +573,7 @@ cp .env.example .env
 nano .env  # Fill in your keys
 
 # Initialize database
-sqlite3 oorjaa-projects.db < db/schema.sql
+psql $DATABASE_URL < db/schema_postgres.sql
 
 # Run Flask
 flask run --host=0.0.0.0 --port=5000
@@ -783,7 +783,7 @@ Create these files on your VM. Kimi Code can generate each:
 | 2 | `.env` | P0 | Your actual keys (never commit) |
 | 3 | `app.py` | P0 | Flask routes, webhook handlers |
 | 4 | `config.py` | P0 | Environment loader, brand configs |
-| 5 | `db/schema.sql` | P0 | SQLite schema with project fields |
+| 5 | `db/schema_postgres.sql` | P0 | PostgreSQL schema with project fields |
 | 6 | `db/connection.py` | P0 | DB initialization, query helpers |
 | 7 | `core/whatsapp_api.py` | P0 | Meta API send/receive |
 | 8 | `core/llm_engine.py` | P0 | Moonshot API wrapper |

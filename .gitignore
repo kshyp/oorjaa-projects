@@ -52,3 +52,9 @@ scripts/.enrich_spatial_*.json
 # Client documents
 docs/*.docx
 paul_george_conversations.txt
+
+# Analysis outputs (contain customer conversations & lead data)
+analysis_output/
+
+# Database backups
+*.db.backup.*

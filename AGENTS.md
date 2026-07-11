@@ -1,10 +1,10 @@
 # Oorjaa Projects WhatsApp AI Concierge — Agent Notes
 
-**Last updated:** 2026-05-28
-**Recent changes:** Image sending now explicit-request-only (no proactive LLM-mention auto-send). Material-intent catalog routing: Cement/faux cement → Wabi Sabi + Oxide (+ Fibre Fables fallback), Cork → Uncork, Lantana → Lantana. Concise material overview replaces substantive 2–3 paragraph answer. Banana fabric→banana fibre semantic mapping. Project blocks gated behind explicit reference requests. Removed proactive catalog offering at ≥3 fields/turns.
+**Last updated:** 2026-06-06
+**Recent changes:** `human_handoff` now always labeled **Hot** in Pipedrive — studio team taking over means it's a real lead. Race-condition fix: PostgreSQL advisory locks + Meta message ID deduplication replace in-process `threading.Lock()`. Rapid-fire message debounce (3s window) batches multiple inbound messages into single response. Out-of-scope inquiry filter (internships, partnerships, exhibitions) creates Cold Pipedrive entry with polite decline. Image sending now explicit-request-only (no proactive LLM-mention auto-send). Material-intent catalog routing: Cement/faux cement → Wabi Sabi + Oxide (+ Fibre Fables fallback), Cork → Uncork, Lantana → Lantana. Concise material overview replaces substantive 2–3 paragraph answer. Banana fabric→banana fibre semantic mapping. Project blocks gated behind explicit reference requests. Removed proactive catalog offering at ≥3 fields/turns.
 **Status:** Claude-primary, Moonshot-fallback. Pipedrive lead sync. Turn-based qualification with hard handoff gates.
 
-> **Architecture:** Flask webhook → Claude (primary) / Moonshot (fallback) → SQLite → Meta WhatsApp Cloud API → Pipedrive CRM.
+> **Architecture:** Flask webhook → Claude (primary) / Moonshot (fallback) → PostgreSQL → Meta WhatsApp Cloud API → Pipedrive CRM.
 > **Media:** Google Drive direct links for project images. Google Drive for catalog PDFs.
 > **Portfolio:** 92 projects (all Google Drive) + 10 collection catalogs.
 > **Personas:** Luxury / price-sensitive / architect with tailored handoff messages.
@@ -15,7 +15,7 @@
 
 A WhatsApp AI concierge for **Oorjaa Projects** — bespoke lighting design and installation, Bangalore. The bot qualifies leads, gathers project requirements, shares portfolio examples, and escalates warm leads to the studio team via Pipedrive.
 
-**Stack:** Flask + SQLite + Claude Sonnet 4.6 (primary) + Moonshot (fallback) + Meta WhatsApp Cloud API + ngrok (dev)
+**Stack:** Flask + PostgreSQL + Claude Sonnet 4.6 (primary) + Moonshot (fallback) + Meta WhatsApp Cloud API + ngrok (dev)
 
 **Key principle:** This is a *qualification* bot, not a sales bot. It drives clients toward custom commissions, site consultations, and human follow-up — never off-the-shelf products.
 
@@ -25,14 +25,16 @@ A WhatsApp AI concierge for **Oorjaa Projects** — bespoke lighting design and 
 
 ### Core
 - ✅ Flask app (`/health`, `/webhook`, `/media/<filename>`, `/media/pdf/<file_id>`)
-- ✅ SQLite: `conversations`, `messages`, `events`, `customer_profiles`, `conversation_summaries`, `project_interactions`
+- ✅ PostgreSQL: `conversations`, `messages`, `events`, `customer_profiles`, `conversation_summaries`, `project_interactions`, `processed_messages`
 - ✅ Meta WhatsApp Cloud API: text, image, document send with retry
 - ✅ Claude primary / Moonshot fallback / hardcoded last-resort fallback
-- ✅ State machine: 13 stages (+ `cold_nurture`), persona-aware escalations, turn-based hard handoff gates
+- ✅ State machine: 14 stages (+ `cold_nurture`, `out_of_scope`), persona-aware escalations, turn-based hard handoff gates
 - ✅ Project portfolio: 92 projects (Google Drive direct links)
 - ✅ Catalog manager: 10 PDF catalogs (Google Drive)
 - ✅ Image serving: Google Drive direct links for projects, Google Drive for catalog PDFs
 - ✅ Background webhook processing + per-phone locks
+- ✅ **Cross-worker safety:** PostgreSQL advisory locks + Meta message ID deduplication prevent duplicate responses across gunicorn workers
+- ✅ **Rapid-fire debounce:** 3-second batching window collects multiple inbound messages into a single bot response
 - ✅ Moonshot 429 retry (exponential backoff, max 3)
 
 ### Intelligence
@@ -42,7 +44,7 @@ A WhatsApp AI concierge for **Oorjaa Projects** — bespoke lighting design and 
 - ✅ Persona detection: luxury / price-sensitive / architect
 - ✅ Call-readiness scoring (0–100): information completeness + engagement + timeline urgency + persona + stage
 - ✅ **Lead temperature tracking:** `nurture` / `warm` / `hot` computed every turn, stored in context, injected into LLM prompt, logged on change
-- ✅ **Turn-based hard handoff gates:** 4+ fields AND 4+ turns → hot handoff; 5+ outbound turns → hot handoff; 4+ fields + pricing/timeline → hot handoff
+- ✅ **Turn-based hard handoff gates:** 4+ fields AND 4+ turns → hot handoff; 5+ outbound turns → hot handoff; 4+ fields + pricing/timeline → hot handoff. Early pricing (turns 1-2 or < 3 fields) asks budget/scope instead of escalating.
 - ✅ **Material-intent catalog routing:** catalogs sent only after material-intent triggers. Cement/faux cement → Wabi Sabi + Oxide; Cork → Uncork; Lantana → Lantana. Generic material questions fall back to semantic search. No broad-spectrum proactive catalog dumping.
 - ✅ **FEP window management:** `fep_window_start` tracked on first outbound reply; cron `send_window_closing_nudge()` fires at 70h for warm/nurture leads; `transition_cold_nurture()` moves stale leads at 72h
 
@@ -63,12 +65,13 @@ A WhatsApp AI concierge for **Oorjaa Projects** — bespoke lighting design and 
 - ✅ **Pipedrive sync:** auto-creates/updates **Leads** (not Deals) on every `escalate_human`
 - ✅ Lead title: `DC June 2026 | {WhatsApp Name} | {phone}`
 - ✅ Lead label by call score: `>= 60` → Hot (red), `>= 40` → Warm (yellow), `< 40` → Cold (blue)
+- ✅ **Hot label gating:** `human_handoff` is always **Hot** — if the studio team is taking over, it's a real lead. Other stages use score-based gating.
 - ✅ Duplicate prevention: stores `pipedrive_lead_id` in conversation context; paginates through ALL leads (not just first 100) when checking for existing
 - ✅ Re-escalation updates existing lead with full profile and fresh conversation transcript
 - ✅ Notes + conversation transcript file attached to lead on every sync
 
 ### Escalation
-- ✅ Hardcoded keyword triggers (pricing, visit, buy) gated at `call_score >= 45`
+- ✅ Hardcoded keyword triggers (visit, buy) gated at `call_score >= 45`. Pricing handoff is smarter: only escalates when 3+ fields AND 3+ turns known; early pricing asks budget range + project scope first.
 - ✅ Expanded buy signals: "help me out", "want to buy", "interested in buying", "how do I buy", etc.
 - ✅ Statement-style handoffs — the bot *tells* the user someone will reach out, never asks permission
 - ✅ Custom opportunity detection (architect, hotel, bulk) enriches context without auto-handoff
@@ -89,7 +92,7 @@ A WhatsApp AI concierge for **Oorjaa Projects** — bespoke lighting design and 
 |------|---------|
 | `app.py` | Flask entry point, background thread processing, per-phone locks |
 | `config.py` | Environment loader, fail-fast validation |
-| `db/schema.sql` | SQLite schema |
+| `db/schema_postgres.sql` | PostgreSQL schema |
 | `db/connection.py` | DB init, queries, message/event logging |
 | `core/whatsapp_api.py` | Meta Cloud API wrapper |
 | `core/llm_engine.py` | Claude primary + Moonshot fallback. System prompt builder, context injection |
@@ -122,7 +125,7 @@ MOONSHOT_API_KEY=<YOUR_MOONSHOT_KEY>
 MOONSHOT_BASE_URL=https://api.moonshot.ai/v1
 MOONSHOT_MODEL=moonshot-v1-32k
 
-# PostgreSQL (optional — omit to use SQLite)
+# PostgreSQL (required)
 DATABASE_URL=postgresql://<USER>:<PASSWORD>@localhost:<PORT>/<DB_NAME>
 
 # Pipedrive (auto-created by scripts/setup_pipedrive.py)
@@ -150,9 +153,19 @@ curl -s http://localhost:4040/api/tunnels | python3 -c "import sys,json; print(j
 ```bash
 cd ~/oorjaa-projects
 source /home/azureuser/oorjaa-concierge/venv/bin/activate
+# Ensure DATABASE_URL is exported (required)
+export DATABASE_URL=postgresql://oorjaa:oorjaa_db_2026@localhost:5433/oorjaa_projects
 ngrok http 5000
 # Update Meta webhook URL if changed
 python app.py
+```
+
+Production (gunicorn + unix socket):
+```bash
+cd ~/oorjaa-projects
+source /home/azureuser/oorjaa-concierge/venv/bin/activate
+export DATABASE_URL=postgresql://oorjaa:oorjaa_db_2026@localhost:5433/oorjaa_projects
+gunicorn --workers 6 --bind unix:oorjaa.sock -m 007 --timeout 60 --access-logfile logs/gunicorn_access.log --error-logfile logs/gunicorn_error.log app:app
 ```
 
 Background mode:
@@ -205,8 +218,9 @@ python -m pytest tests/ -v
 | `catalog_shown` | Collection catalog shared |
 | `proposal_requested` | Client wants a formal proposal |
 | `site_visit_scheduled` | Site visit or video consultation offered |
-| `budget_discussed` | Pricing/budget questions — escalated to human |
+| `budget_discussed` | Pricing/budget questions after sufficient qualification — escalated to human |
 | `human_handoff` | Studio team takes over |
+| `out_of_scope` | Internship, partnership, exhibition, UGC — politely declined |
 | `resting` | Long-term nurture (30-day DND) |
 | `cold_nurture` | FEP window expired, no recent reply — template-only outreach |
 | `closed_won` | Project commissioned |
@@ -251,12 +265,19 @@ All three use a **single combined system message** — memory, portfolio context
 - Empty/greeting queries return `[]` — no defaulting to high-tag-count projects
 - `build_project_context()` deprecated; replaced by `build_lightweight_catalog()` which returns only a comma-separated list of project names, injected only when user asks for examples or stage is `portfolio_shown`
 
+### Message Processing Pipeline
+1. **Debounce** — inbound webhook returns 200 immediately; message enters a 3-second per-phone buffer. Rapid-fire messages are batched into one combined text.
+2. **Lock** — `_flush_pending_messages()` acquires a PostgreSQL advisory lock per phone. If unavailable, the batch re-queues.
+3. **Deduplication** — each Meta `wamid.*` is checked against `processed_messages`. Already-seen IDs are skipped.
+4. **Process** — `_process_message_async()` runs the state machine and sends the response.
+
 ### Pipedrive Sync
 - Fire-and-forget background thread on `escalate_human`
 - Finds or creates person by phone
 - Creates **Lead** if none exists, updates existing open lead if found
 - **Lead title:** `DC June 2026 | {WhatsApp Name} | {phone}` — name from WhatsApp profile, not "Unknown"
 - Label mapped by call score: Hot (≥60), Warm (≥40), Cold (<40)
+- **Hot gating:** `human_handoff` is always **Hot** — if the studio team is taking over, it's a real lead. Other stages use score-based gating. `out_of_scope` inquiries are always Cold.
 - Source channel hardcoded to `63` (CTWA-Bot)
 - Rich note appended with preferences, liked projects, catalogs sent, conversation summary
 - **Conversation transcript:** full message history attached as `.txt` file on every sync (old file replaced)
@@ -272,11 +293,16 @@ All three use a **single combined system message** — memory, portfolio context
 - ~~Admin dashboard~~ built at `/admin?key=<token>`
 - **Resting-touch scheduler** not implemented
 - **Cold-nurture template drip** not implemented (requires Meta template approval)
+- ~~Image analysis~~ ✅ — Claude Vision analyzes user space photos and suggests relevant projects/collections
 
 ---
 
 ## 11. Next Steps
 
 1. ~~Admin dashboard~~ ✅ — live at `/admin?key=<token>` with conversation table, message feed, stage/temp breakdown, and detail view
-2. **Cold-nurture template drip** — scheduled template messages for leads past 72h FEP
-3. **Production deployment** — nginx, SSL, systemd service
+2. ~~SQLite → PostgreSQL migration~~ ✅ — complete. All SQLite references scrubbed.
+3. ~~Race-condition / duplicate-response fix~~ ✅ — PostgreSQL advisory locks + message dedup + 3s debounce
+4. ~~False-hot classification fix~~ ✅ — Hot label gated behind engagement thresholds
+5. ~~Out-of-scope filtering~~ ✅ — internships/partnerships/exhibitions → Cold Pipedrive entry
+6. **Cold-nurture template drip** — scheduled template messages for leads past 72h FEP (requires Meta template approval)
+7. ~~Image analysis~~ ✅ — Claude Vision analyzes user space photos and suggests relevant projects/collections

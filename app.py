@@ -2,8 +2,10 @@
 
 import json
 import logging
+import os
 import sys
 import threading
+import time
 from datetime import datetime, timezone
 
 from flask import Flask, jsonify, request, send_from_directory
@@ -33,8 +35,12 @@ db.run_migrations()
 app = Flask(__name__)
 app.secret_key = config.SECRET_KEY
 
-# Per-phone locks to prevent concurrent processing / duplicate responses
-_phone_locks: dict[str, threading.Lock] = {}
+# Per-phone debounce buffer for rapid-fire message batching
+_pending_messages: dict[str, dict] = {}
+_pending_timers: dict[str, threading.Timer] = {}
+
+# Debounce window in seconds
+DEBOUNCE_SECONDS = 3
 
 
 @app.route("/health", methods=["GET"])
@@ -63,17 +69,27 @@ def verify():
     return "Forbidden", 403
 
 
-def _process_message_async(phone: str, text: str, base_url: str, customer_name: str = "", form_data: dict | None = None) -> None:
-    """Process a WhatsApp message in a background thread."""
+def _process_message_async(phone: str, text: str, base_url: str, customer_name: str = "", form_data: dict | None = None, media_info: dict | None = None, meta_msg_ids: list[str] | None = None) -> None:
+    """Process a WhatsApp message in a background thread.
+
+    Assumes the caller has already acquired the per-phone processing lock.
+    Deduplicates by Meta message IDs to prevent duplicate processing.
+    """
     import traceback
 
-    lock = _phone_locks.setdefault(phone, threading.Lock())
-    acquired = lock.acquire(blocking=False)
-    if not acquired:
-        logger.info("Skipping duplicate processing for %s (already in progress)", phone)
-        return
+    # Deduplication: skip if ANY Meta message ID was already processed
+    meta_msg_ids = meta_msg_ids or []
+    for mid in meta_msg_ids:
+        if mid and db.is_message_processed(mid):
+            logger.info("Skipping duplicate Meta message %s for %s", mid, phone)
+            return
 
     try:
+        # Mark all message IDs as processed immediately so concurrent workers see them
+        for mid in meta_msg_ids:
+            if mid:
+                db.mark_message_processed(mid)
+
         logger.info("Processing inbound message from %s: %s", phone, text)
 
         # Load or create conversation
@@ -90,11 +106,48 @@ def _process_message_async(phone: str, text: str, base_url: str, customer_name: 
         if form_data:
             _apply_form_data_to_profile(conversation_id, state, form_data)
 
-        # Persist inbound message
-        db.add_message(state["id"], "inbound", text or "(media)", content_type="text")
+        # Persist inbound message (with media metadata if present)
+        image_path = None
+        if media_info:
+            media_type = media_info.get("type", "text")
+            caption = media_info.get("caption") or ""
+            media_id = media_info.get("media_id", "")
+            mime_type = media_info.get("mime_type", "")
+            ext = whatsapp_api._mime_to_extension(mime_type) if mime_type else "bin"
+            filename = f"{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}_{media_id}.{ext}"
+            local_dir = os.path.join("static", "user_media", str(conversation_id))
+            local_path = os.path.join(local_dir, filename)
+            local_url = f"{base_url}/media/user/{conversation_id}/{filename}"
+
+            downloaded_path = None
+            try:
+                downloaded_path = whatsapp_api.download_media(media_id, local_path)
+            except Exception as exc:
+                logger.error("Failed to download media %s for conv %s: %s", media_id, conversation_id, exc)
+
+            if downloaded_path:
+                db.add_message(
+                    state["id"], "inbound", text or "(media)",
+                    content_type=media_type,
+                    caption=caption or None,
+                    media_url=local_url,
+                )
+                logger.info("Stored inbound %s for conv %s: %s", media_type, conversation_id, local_url)
+                # Pass image path to Claude Vision for analysis
+                if media_type == "image":
+                    image_path = downloaded_path
+            else:
+                db.add_message(
+                    state["id"], "inbound", text or "(media)",
+                    content_type=media_type,
+                    caption=caption or None,
+                )
+                logger.warning("Stored inbound %s metadata without download for conv %s", media_type, conversation_id)
+        else:
+            db.add_message(state["id"], "inbound", text or "(media)", content_type="text")
 
         # Process through state machine
-        result = state_machine.process_message(state, text, base_url=base_url)
+        result = state_machine.process_message(state, text, base_url=base_url, image_path=image_path)
         logger.info("State machine result: action=%s stage=%s", result.get("action"), state.get("stage"))
 
         # Send response
@@ -164,8 +217,61 @@ def _process_message_async(phone: str, text: str, base_url: str, customer_name: 
     except Exception as exc:
         logger.error("Unhandled exception in _process_message_async for %s: %s", phone, exc)
         logger.error(traceback.format_exc())
+
+
+def _flush_pending_messages(phone: str) -> None:
+    """Process batched messages after the debounce window expires.
+
+    Acquires the per-phone lock before processing. If the lock is held by
+    another worker, re-queues the batch for retry.
+    """
+    _pending_timers.pop(phone, None)
+
+    pending = _pending_messages.get(phone)
+    if not pending:
+        return
+
+    # Try to acquire lock before popping — if unavailable, re-queue
+    acquired = db.acquire_processing_lock(phone)
+    if not acquired:
+        timer = threading.Timer(DEBOUNCE_SECONDS, _flush_pending_messages, args=(phone,))
+        timer.daemon = True
+        timer.start()
+        _pending_timers[phone] = timer
+        logger.info("Re-queueing batch for %s (lock held by another worker)", phone)
+        return
+
+    try:
+        pending = _pending_messages.pop(phone, None)
+        if not pending:
+            return
+
+        # Combine text from all messages in the batch
+        texts = [m["text"] for m in pending["messages"] if m["text"]]
+        combined_text = " ".join(texts)
+
+        # Use the last media_info if any
+        last_media = None
+        for m in reversed(pending["messages"]):
+            if m.get("media_info"):
+                last_media = m["media_info"]
+                break
+
+        # Collect all Meta message IDs for deduplication
+        all_msg_ids = [m.get("meta_msg_id", "") for m in pending["messages"]]
+
+        # Use the first message's metadata (form_data, customer_name)
+        _process_message_async(
+            phone,
+            combined_text or "(media)",
+            pending["base_url"],
+            pending.get("customer_name", ""),
+            form_data=pending.get("form_data"),
+            media_info=last_media,
+            meta_msg_ids=all_msg_ids,
+        )
     finally:
-        lock.release()
+        db.release_processing_lock(phone)
 
 
 def _apply_form_data_to_profile(conversation_id: int, state: dict, form_data: dict) -> None:
@@ -254,14 +360,36 @@ def receive():
         except Exception:
             pass
 
-    # Spawn background thread to handle the slow LLM + send logic
-    thread = threading.Thread(
-        target=_process_message_async,
-        args=(phone, text, base_url, customer_name),
-        kwargs={"form_data": form_data},
-        daemon=True,
-    )
-    thread.start()
+    media_info = message.get("media_info")
+    meta_msg_id = message.get("id", "")
+
+    # Debounce: if multiple messages arrive from the same phone within DEBOUNCE_SECONDS,
+    # collect them and process as a single batch.
+    now = time.time()
+    if phone in _pending_messages:
+        _pending_messages[phone]["messages"].append({"text": text, "media_info": media_info, "timestamp": now, "meta_msg_id": meta_msg_id})
+        # Cancel old timer and start a new one
+        old_timer = _pending_timers.pop(phone, None)
+        if old_timer:
+            old_timer.cancel()
+        timer = threading.Timer(DEBOUNCE_SECONDS, _flush_pending_messages, args=(phone,))
+        timer.daemon = True
+        timer.start()
+        _pending_timers[phone] = timer
+        logger.info("Debouncing message from %s (total in batch: %s)", phone, len(_pending_messages[phone]["messages"]))
+        return jsonify({"status": "accepted"}), 200
+
+    # New pending entry
+    _pending_messages[phone] = {
+        "messages": [{"text": text, "media_info": media_info, "timestamp": now, "meta_msg_id": meta_msg_id}],
+        "base_url": base_url,
+        "customer_name": customer_name,
+        "form_data": form_data,
+    }
+    timer = threading.Timer(DEBOUNCE_SECONDS, _flush_pending_messages, args=(phone,))
+    timer.daemon = True
+    timer.start()
+    _pending_timers[phone] = timer
 
     return jsonify({"status": "accepted"}), 200
 
@@ -297,6 +425,15 @@ def serve_pdf(file_id):
     except Exception as exc:
         logger.error("Failed to proxy PDF %s: %s", file_id, exc)
         return jsonify({"error": "Failed to fetch PDF"}), 502
+
+
+@app.route("/media/user/<int:conversation_id>/<path:filename>")
+def serve_user_media(conversation_id, filename):
+    """Serve user-uploaded media (images, documents, audio, video) from static/user_media/."""
+    directory = os.path.join("static", "user_media", str(conversation_id))
+    if not os.path.exists(os.path.join(directory, filename)):
+        return jsonify({"error": "File not found"}), 404
+    return send_from_directory(directory, filename)
 
 
 @app.route("/admin", methods=["GET"])
@@ -337,8 +474,161 @@ def admin_dashboard():
         except Exception:
             pass
 
-    html = _render_admin_html(health_status, stats, detail_conv, detail_messages, config.ADMIN_TOKEN)
+    # Hot leads by space type & location
+    hot_leads_by_space = _get_hot_leads_by_space_type()
+    hot_leads_by_location = _get_hot_leads_by_location()
+
+    html = _render_admin_html(health_status, stats, detail_conv, detail_messages, config.ADMIN_TOKEN, hot_leads_by_space, hot_leads_by_location)
     return html
+
+
+def _get_hot_leads_by_space_type() -> dict:
+    """Query hot leads and classify by space type for the admin dashboard."""
+    from collections import defaultdict
+    import json
+
+    SPACE_TYPE_KEYWORDS = {
+        "Home / Residential": [
+            "home", "house", "residence", "residential", "villa", "apartment", "flat",
+            "bungalow", "townhouse", "penthouse", "farmhouse", "living room", "bedroom",
+            "dining room", "kitchen", "hall", "staircase", "foyer", "lobby", "balcony",
+            "my home", "my house", "new house", "own house", "interior", "renovation",
+            "personal", "family", "parents", "in-laws", "guest room", "study room",
+        ],
+        "Restaurant / Cafe / Bar": [
+            "restaurant", "cafe", "coffee shop", "bar", "pub", "lounge", "bistro",
+            "diner", "eatery", "food", "kitchen", "dining", "brewery", "winery",
+            "bakery", "cloud kitchen", "dark kitchen", "qsr", "fast food",
+        ],
+        "Hotel / Resort / Hospitality": [
+            "hotel", "resort", "hospitality", "guest house", "guesthouse", "homestay",
+            "bnb", "airbnb", "boutique hotel", "5 star", "five star", "lodging",
+            "inn", "motel", "hostel", "spa", "wellness center", "retreat",
+            "club house", "clubhouse", "beach resort", "hill resort", "farm stay",
+        ],
+        "Office / Commercial / Retail": [
+            "office", "commercial", "retail", "shop", "store", "showroom", "mall",
+            "workspace", "co-working", "coworking", "corporate", "headquarters",
+            "hq", "studio", "workplace", "it park", "business park", "startup",
+            "salon", "clinic", "pharmacy", "diagnostic", "hospital", "medical",
+            "gym", "fitness", "yoga", "wellness", "sports", "stadium",
+        ],
+        "Wedding / Event / Exhibition": [
+            "wedding", "marriage", "event", "exhibition", "trade show", "fair",
+            "conference", "banquet", "party", "celebration", "function hall",
+            "community hall", "convention", "fest", "festival", "mela",
+        ],
+        "Architect / Designer / Project": [
+            "architect", "architecture", "interior designer", "designer", "interior",
+            "project", "consultant", "contractor", "builder", "developer",
+            "real estate", "realtor", "construction", "civil", "structural",
+            "landscape", "landscaping", "exterior", "facade", "elevation",
+        ],
+        "Bulk / Export / Dealer": [
+            "bulk", "wholesale", "export", "importer", "dealer", "distributor",
+            "reseller", "trader", "trading", "supplier", "vendor", "manufacturer",
+            "factory", "production", "oem", "b2b", "corporate gift", "institutional",
+            "project supplier", "project dealer", "lighting dealer", "lighting supplier",
+            "buy in bulk", "large quantity", "moq", "container", "shipment",
+        ],
+        "Outdoor / Landscape / Garden": [
+            "outdoor", "garden", "landscape", "terrace", "patio", "deck", "courtyard",
+            "lawn", "park", "pathway", "driveway", "entrance", "gate", "boundary",
+            "compound", "perimeter", "street", "public", "municipal",
+        ],
+    }
+
+    def classify(text):
+        if not text:
+            return None
+        lowered = text.lower()
+        scores = defaultdict(int)
+        for category, keywords in SPACE_TYPE_KEYWORDS.items():
+            for kw in keywords:
+                if kw in lowered:
+                    scores[category] += 1
+        return max(scores, key=scores.get) if scores else None
+
+    try:
+        conn = db.get_db()
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT id, context
+            FROM conversations
+            WHERE (context->>'lead_temperature' = 'hot' OR stage = 'human_handoff')
+              AND stage NOT IN ('out_of_scope', 'resting', 'closed_lost')
+            ORDER BY id
+        """)
+        rows = cursor.fetchall()
+
+        categories = defaultdict(list)
+        unclassified = 0
+
+        for row in rows:
+            ctx = row["context"]
+            if isinstance(ctx, str):
+                ctx = json.loads(ctx)
+            texts = [
+                ctx.get("detected_project_type", ""),
+                ctx.get("detected_space_type", ""),
+            ]
+            cursor.execute(
+                "SELECT content, caption FROM messages WHERE conversation_id = %s ORDER BY timestamp DESC LIMIT 15",
+                (row["id"],),
+            )
+            for m in cursor.fetchall():
+                t = m["content"] or m["caption"] or ""
+                if t and t != "(media)":
+                    texts.append(t)
+            combined = " ".join(texts)
+            cat = classify(combined)
+            if cat:
+                categories[cat].append(row["id"])
+            else:
+                unclassified += 1
+        conn.close()
+
+        result = dict(categories)
+        if unclassified:
+            result["Unclassified"] = [""] * unclassified
+        return result
+    except Exception as exc:
+        logger.warning("Hot lead classification failed: %s", exc)
+        return {}
+
+
+def _get_hot_leads_by_location() -> dict:
+    """Query hot leads and group by detected location for the admin dashboard."""
+    from collections import defaultdict
+    import json
+
+    try:
+        conn = db.get_db()
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT context
+            FROM conversations
+            WHERE (context->>'lead_temperature' = 'hot' OR stage = 'human_handoff')
+              AND stage NOT IN ('out_of_scope', 'resting', 'closed_lost')
+            ORDER BY id
+        """)
+        rows = cursor.fetchall()
+        conn.close()
+
+        locations = defaultdict(list)
+        for row in rows:
+            ctx = row["context"]
+            if isinstance(ctx, str):
+                ctx = json.loads(ctx)
+            loc = ctx.get("detected_location", "").strip()
+            if loc:
+                locations[loc].append(row)
+            else:
+                locations["Unknown / Not specified"].append(row)
+        return dict(locations)
+    except Exception as exc:
+        logger.warning("Hot lead location aggregation failed: %s", exc)
+        return {}
 
 
 def _fmt_ts(value):
@@ -350,7 +640,86 @@ def _fmt_ts(value):
     return str(value)[:19]
 
 
-def _render_admin_html(health, stats, detail_conv, detail_messages, token):
+def _build_hot_leads_location_chart(hot_leads_by_location):
+    if not hot_leads_by_location:
+        return ""
+
+    location_colors = [
+        "#ef4444", "#f97316", "#f59e0b", "#84cc16", "#22c55e",
+        "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#8b5cf6",
+        "#a855f7", "#d946ef", "#ec4899", "#f43f5e",
+    ]
+    total = sum(len(v) for v in hot_leads_by_location.values())
+    if total == 0:
+        return ""
+
+    sorted_items = sorted(hot_leads_by_location.items(), key=lambda x: -len(x[1]))
+    bars = ""
+    for i, (location, leads) in enumerate(sorted_items):
+        count = len(leads)
+        pct = (count / total) * 100
+        color = location_colors[i % len(location_colors)]
+        bars += f"""
+        <div class="bar-row">
+            <div class="bar-label">{location}</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:{pct:.1f}%;background:{color};">{pct:.0f}%</div>
+            </div>
+            <div class="bar-count">{count}</div>
+        </div>
+        """
+
+    return f"""
+    <div class="section">
+        <h2>Hot Leads by Location</h2>
+        <p style="font-size:13px;color:#6b7280;margin-bottom:16px;">{total} hot leads grouped by detected city / region.</p>
+        <div class="bar-chart">
+            {bars}
+        </div>
+    </div>
+    """
+
+
+def _build_hot_leads_chart(hot_leads_by_space):
+    if not hot_leads_by_space:
+        return ""
+
+    chart_colors = [
+        "#3b82f6", "#8b5cf6", "#f59e0b", "#ec4899",
+        "#10b981", "#06b6d4", "#22c55e", "#ef4444", "#6366f1",
+    ]
+    total = sum(len(v) for v in hot_leads_by_space.values())
+    if total == 0:
+        return ""
+
+    sorted_items = sorted(hot_leads_by_space.items(), key=lambda x: -len(x[1]))
+    bars = ""
+    for i, (category, leads) in enumerate(sorted_items):
+        count = len(leads)
+        pct = (count / total) * 100
+        color = chart_colors[i % len(chart_colors)]
+        bars += f"""
+        <div class="bar-row">
+            <div class="bar-label">{category}</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:{pct:.1f}%;background:{color};">{pct:.0f}%</div>
+            </div>
+            <div class="bar-count">{count}</div>
+        </div>
+        """
+
+    return f"""
+    <div class="section">
+        <h2>Hot Leads by Space Type</h2>
+        <p style="font-size:13px;color:#6b7280;margin-bottom:16px;">{total} hot leads classified by project type from conversation text.</p>
+        <div class="bar-chart">
+            {bars}
+        </div>
+    </div>
+    """
+
+
+def _render_admin_html(health, stats, detail_conv, detail_messages, token, hot_leads_by_space=None, hot_leads_by_location=None):
     stage_colors = {
         "welcomed": "#9ca3af",
         "discovering_project": "#3b82f6",
@@ -362,6 +731,7 @@ def _render_admin_html(health, stats, detail_conv, detail_messages, token):
         "site_visit_scheduled": "#6366f1",
         "budget_discussed": "#f97316",
         "human_handoff": "#ef4444",
+        "out_of_scope": "#64748b",
         "resting": "#6b7280",
         "cold_nurture": "#a855f7",
         "closed_won": "#22c55e",
@@ -371,17 +741,32 @@ def _render_admin_html(health, stats, detail_conv, detail_messages, token):
         "Hot": "#ef4444",
         "Warm": "#f59e0b",
         "Cold": "#3b82f6",
+        "Unknown": "#9ca3af",
     }
 
+    # Discrepancy stats — use totals from all bot-created conversations
+    discrepancy_counts = stats.get("discrepancy_counts", {"bot_over": 0, "bot_under": 0, "match": 0, "unknown": 0})
     conversations_rows = ""
+    discrepancy_rows = ""
     for c in stats.get("recent_conversations", []):
         ctx = {}
         try:
             ctx = json.loads(c.get("context") or "{}")
         except Exception:
             pass
-        label = c.get("pipedrive_label", "Cold")
-        label_badge = f'<span style="background:{pipedrive_label_colors.get(label, '#9ca3af')};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;text-transform:uppercase;">{label}</span>'
+        bot_label = ctx.get("bot_label") or ctx.get("pipedrive_label") or c.get("pipedrive_label", "Cold")
+        sales_label = ctx.get("sales_label")
+        discrepancy = ctx.get("discrepancy", "unknown")
+
+        label_badge = f'<span style="background:{pipedrive_label_colors.get(bot_label, '#9ca3af')};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;text-transform:uppercase;">{bot_label}</span>'
+        if sales_label and sales_label != bot_label:
+            sales_badge = f'<span style="background:{pipedrive_label_colors.get(sales_label, '#9ca3af')};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;text-transform:uppercase;">{sales_label}</span>'
+            discrepancy_color = {"bot_over": "#ef4444", "bot_under": "#f59e0b"}.get(discrepancy, "#9ca3af")
+            discrepancy_badge = f'<span style="background:{discrepancy_color};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;text-transform:uppercase;">{discrepancy}</span>'
+            label_cell = f'{label_badge}<br><span style="font-size:10px;color:#6b7280;">Sales:</span> {sales_badge}<br>{discrepancy_badge}'
+        else:
+            label_cell = label_badge
+
         stage_color = stage_colors.get(c.get("stage", ""), "#9ca3af")
         stage_badge = f'<span style="background:{stage_color};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;text-transform:uppercase;">{c.get("stage", "")}</span>'
         updated = _fmt_ts(c.get("updated_at"))
@@ -391,10 +776,21 @@ def _render_admin_html(health, stats, detail_conv, detail_messages, token):
             <td>{c.get('name') or '(none)'}</td>
             <td>{c.get('phone', '')}</td>
             <td>{stage_badge}</td>
-            <td>{label_badge}</td>
+            <td>{label_cell}</td>
             <td>{updated}</td>
         </tr>
         """
+
+        if discrepancy in ("bot_over", "bot_under"):
+            discrepancy_rows += f"""
+            <tr>
+                <td>#{c['id']}</td>
+                <td>{c.get('name') or '(none)'}</td>
+                <td>{bot_label}</td>
+                <td>{sales_label}</td>
+                <td><span style="background:{'#ef4444' if discrepancy=='bot_over' else '#f59e0b'};color:#fff;padding:2px 8px;border-radius:12px;font-size:11px;">{discrepancy}</span></td>
+            </tr>
+            """
 
     messages_rows = ""
     for m in stats.get("recent_messages", []):
@@ -491,6 +887,12 @@ def _render_admin_html(health, stats, detail_conv, detail_messages, token):
     @media (max-width: 800px) {{ .two-col {{ grid-template-columns: 1fr; }} }}
     .filter-bar {{ display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }}
     .filter-bar input, .filter-bar select {{ padding: 6px 10px; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 13px; }}
+    .bar-chart {{ display: flex; flex-direction: column; gap: 10px; }}
+    .bar-row {{ display: flex; align-items: center; gap: 12px; }}
+    .bar-label {{ width: 220px; font-size: 13px; color: #374151; text-align: right; flex-shrink: 0; }}
+    .bar-track {{ flex: 1; background: #f3f4f6; border-radius: 6px; height: 28px; position: relative; overflow: hidden; }}
+    .bar-fill {{ height: 100%; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: #fff; font-size: 12px; font-weight: 600; min-width: 30px; transition: width 0.5s ease; }}
+    .bar-count {{ width: 40px; font-size: 14px; font-weight: 700; color: #111; text-align: left; }}
 </style>
 </head>
 <body>
@@ -528,6 +930,7 @@ def _render_admin_html(health, stats, detail_conv, detail_messages, token):
                     <option value="site_visit_scheduled">site_visit_scheduled</option>
                     <option value="budget_discussed">budget_discussed</option>
                     <option value="human_handoff">human_handoff</option>
+                    <option value="out_of_scope">out_of_scope</option>
                     <option value="resting">resting</option>
                     <option value="cold_nurture">cold_nurture</option>
                     <option value="closed_won">closed_won</option>
@@ -544,9 +947,16 @@ def _render_admin_html(health, stats, detail_conv, detail_messages, token):
                 <h2>Stages</h2>
                 {by_stage_bars}
             </div>
-            <div class="section">
+            <div class="section" style="margin-bottom:24px;">
                 <h2>Pipedrive Labels</h2>
                 {by_pipedrive_bars}
+            </div>
+            <div class="section">
+                <h2>Bot Lead Label Discrepancies</h2>
+                <div style="display:flex;align-items:center;gap:8px;margin:4px 0;"><div style="width:12px;height:12px;border-radius:50%;background:#22c55e;"></div><div style="font-size:13px;">Match: <strong>{discrepancy_counts.get('match', 0)}</strong></div></div>
+                <div style="display:flex;align-items:center;gap:8px;margin:4px 0;"><div style="width:12px;height:12px;border-radius:50%;background:#ef4444;"></div><div style="font-size:13px;">Bot Over (false Hot): <strong>{discrepancy_counts.get('bot_over', 0)}</strong></div></div>
+                <div style="display:flex;align-items:center;gap:8px;margin:4px 0;"><div style="width:12px;height:12px;border-radius:50%;background:#f59e0b;"></div><div style="font-size:13px;">Bot Under (missed Hot): <strong>{discrepancy_counts.get('bot_under', 0)}</strong></div></div>
+                <div style="display:flex;align-items:center;gap:8px;margin:4px 0;"><div style="width:12px;height:12px;border-radius:50%;background:#9ca3af;"></div><div style="font-size:13px;">Pending sync: <strong>{discrepancy_counts.get('unknown', 0)}</strong></div></div>
             </div>
         </div>
     </div>
@@ -557,6 +967,20 @@ def _render_admin_html(health, stats, detail_conv, detail_messages, token):
             <thead><tr><th>Time</th><th>Dir</th><th>From</th><th>Content</th></tr></thead>
             <tbody>{messages_rows}</tbody>
         </table>
+    </div>
+
+    <div class="section">
+        <h2>Label Discrepancy Details</h2>
+        <p style="font-size:13px;color:#6b7280;margin-bottom:12px;">Leads where bot classification differs from sales team label in Pipedrive.</p>
+        <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Bot Label</th><th>Sales Label</th><th>Discrepancy</th></tr></thead>
+            <tbody>{discrepancy_rows if discrepancy_rows else '<tr><td colspan="5" style="text-align:center;color:#9ca3af;">No discrepancies found yet. Run sync script to populate.</td></tr>'}</tbody>
+        </table>
+    </div>
+
+    <div class="two-col">
+        {_build_hot_leads_chart(hot_leads_by_space)}
+        {_build_hot_leads_location_chart(hot_leads_by_location)}
     </div>
 </div>
 <script>

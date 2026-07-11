@@ -1,7 +1,21 @@
 """Unit tests for the memory engine."""
 
+import os
 import unittest
 from unittest.mock import patch
+
+# db.connection requires DATABASE_URL at import time.
+# Load from .env if not already present in the environment.
+if not os.environ.get("DATABASE_URL"):
+    env_path = os.path.join(os.path.dirname(__file__), "..", ".env")
+    if os.path.exists(env_path):
+        with open(env_path) as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    key, val = line.split("=", 1)
+                    if key == "DATABASE_URL" and key not in os.environ:
+                        os.environ[key] = val
 
 from core import memory_engine
 

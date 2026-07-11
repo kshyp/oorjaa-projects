@@ -2,34 +2,121 @@
 
 import json
 import os
-import tempfile
 import time
 import unittest
 from unittest.mock import patch
 
+# db.connection requires DATABASE_URL at import time.
+# Load from .env if not already present in the environment.
+if not os.environ.get("DATABASE_URL"):
+    env_path = os.path.join(os.path.dirname(__file__), "..", ".env")
+    if os.path.exists(env_path):
+        with open(env_path) as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    key, val = line.split("=", 1)
+                    if key == "DATABASE_URL" and key not in os.environ:
+                        os.environ[key] = val
+
 import db.connection as db
-from app import app
+from app import app, _flush_pending_messages
+
+
+TEST_PHONES = [
+    "919876543210",
+    "919999999999",
+    "919888888888",
+    "919777777777",
+    "919666666666",
+    "919555555555",
+    "919444444444",
+    "919333333333",
+    "919123456789",
+    "919123456790",
+    "919123456791",
+    "919222222222",
+    "919111111111",
+    "919000000000",
+    "919000000001",
+]
+
+
+TEST_MSG_IDS = [
+    "wamid.test", "wamid.stop", "wamid.price", "wamid.arch", "wamid.cat",
+    "wamid.hard1", "wamid.hard2", "wamid.hard3",
+]
+
+
+def _cleanup_test_data():
+    """Delete all test conversations and related rows from PostgreSQL."""
+    conn = db.get_db()
+    cursor = conn.cursor()
+    for phone in TEST_PHONES:
+        cursor.execute("SELECT id FROM conversations WHERE phone = %s", (phone,))
+        rows = cursor.fetchall()
+        for row in rows:
+            conv_id = row["id"]
+            cursor.execute("DELETE FROM messages WHERE conversation_id = %s", (conv_id,))
+            cursor.execute("DELETE FROM events WHERE conversation_id = %s", (conv_id,))
+            cursor.execute("DELETE FROM customer_profiles WHERE conversation_id = %s", (conv_id,))
+            cursor.execute("DELETE FROM conversation_summaries WHERE conversation_id = %s", (conv_id,))
+            cursor.execute("DELETE FROM project_interactions WHERE conversation_id = %s", (conv_id,))
+            cursor.execute("DELETE FROM conversations WHERE id = %s", (conv_id,))
+    # Also clear processed message IDs so deduplication doesn't skip test messages
+    for msg_id in TEST_MSG_IDS:
+        cursor.execute("DELETE FROM processed_messages WHERE meta_msg_id = %s", (msg_id,))
+    conn.commit()
+    conn.close()
+
+
+def _make_webhook_payload(phone: str, text: str, msg_id: str = "wamid.test") -> dict:
+    return {
+        "object": "whatsapp_business_account",
+        "entry": [
+            {
+                "changes": [
+                    {
+                        "value": {
+                            "messages": [
+                                {
+                                    "from": phone,
+                                    "id": msg_id,
+                                    "type": "text",
+                                    "text": {"body": text},
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        ],
+    }
 
 
 class WebhookTests(unittest.TestCase):
     def setUp(self):
         self.app = app.test_client()
-        # Use a unique temp DB per test to avoid background-thread locking issues
-        self.db_fd, self.db_path = tempfile.mkstemp(suffix=".db")
-        self._orig_db_path = db.DB_PATH
-        self._orig_database_url = db.DATABASE_URL
-        db.DB_PATH = self.db_path
-        db.DATABASE_URL = ""
+        # Ensure PostgreSQL tables exist (idempotent)
         db.init_db()
+        # Prevent tests from creating real Pipedrive leads
+        self.patcher = patch("core.pipedrive_client.sync_deal")
+        self.mock_sync = self.patcher.start()
+        self.mock_sync.return_value = {"id": "test-lead-id"}
+        # Clean stale test data
+        _cleanup_test_data()
 
     def tearDown(self):
-        try:
-            os.close(self.db_fd)
-            os.remove(self.db_path)
-        except (OSError, FileNotFoundError):
-            pass
-        db.DB_PATH = self._orig_db_path
-        db.DATABASE_URL = self._orig_database_url
+        self.patcher.stop()
+        _cleanup_test_data()
+
+    def _post_webhook_and_flush(self, payload):
+        """Post to webhook and immediately flush pending messages synchronously."""
+        response = self.app.post("/webhook", json=payload)
+        msg = payload["entry"][0]["changes"][0]["value"]["messages"][0]
+        phone = msg["from"]
+        _flush_pending_messages(phone)
+        return response
 
     def test_health(self):
         response = self.app.get("/health")
@@ -58,28 +145,8 @@ class WebhookTests(unittest.TestCase):
         mock_llm.return_value = "Welcome to Oorjaa. Tell me about your space."
         mock_send.return_value = {"messages": [{"id": "test.msg"}]}
 
-        payload = {
-            "object": "whatsapp_business_account",
-            "entry": [
-                {
-                    "changes": [
-                        {
-                            "value": {
-                                "messages": [
-                                    {
-                                        "from": "919876543210",
-                                        "id": "wamid.test",
-                                        "type": "text",
-                                        "text": {"body": "Hello, I'm looking for a living room light"},
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                }
-            ],
-        }
-        response = self.app.post("/webhook", json=payload)
+        payload = _make_webhook_payload("919876543210", "Hello, I'm looking for a living room light")
+        response = self._post_webhook_and_flush(payload)
         self.assertEqual(response.status_code, 200)
         data = response.get_json()
         self.assertEqual(data["status"], "accepted")
@@ -88,69 +155,27 @@ class WebhookTests(unittest.TestCase):
     def test_opt_out(self, mock_send):
         mock_send.return_value = {"messages": [{"id": "test.msg"}]}
 
-        payload = {
-            "object": "whatsapp_business_account",
-            "entry": [
-                {
-                    "changes": [
-                        {
-                            "value": {
-                                "messages": [
-                                    {
-                                        "from": "919999999999",
-                                        "id": "wamid.stop",
-                                        "type": "text",
-                                        "text": {"body": "Stop messaging me"},
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                }
-            ],
-        }
-        response = self.app.post("/webhook", json=payload)
+        payload = _make_webhook_payload("919999999999", "Stop messaging me", msg_id="wamid.stop")
+        response = self._post_webhook_and_flush(payload)
         self.assertEqual(response.status_code, 200)
         data = response.get_json()
         self.assertEqual(data["status"], "accepted")
-        # Wait for background thread to finish DB write
-        time.sleep(0.3)
+
         conv = db.get_or_create_conversation("919999999999")
         self.assertTrue(conv["opt_out"])
 
     @patch("core.whatsapp_api._send_message")
-    @patch("core.llm_engine.call_moonshot")
+    @patch("core.llm_engine.call_claude")
     def test_pricing_escalation(self, mock_llm, mock_send):
         mock_llm.return_value = "I'd be happy to help with that. To give you the most accurate direction, could you tell me a bit about the space you're lighting?"
         mock_send.return_value = {"messages": [{"id": "test.msg"}]}
 
-        payload = {
-            "object": "whatsapp_business_account",
-            "entry": [
-                {
-                    "changes": [
-                        {
-                            "value": {
-                                "messages": [
-                                    {
-                                        "from": "919888888888",
-                                        "id": "wamid.price",
-                                        "type": "text",
-                                        "text": {"body": "How much does the Coco Flower cost?"},
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                }
-            ],
-        }
-        response = self.app.post("/webhook", json=payload)
+        payload = _make_webhook_payload("919888888888", "How much does the Coco Flower cost?", msg_id="wamid.price")
+        response = self._post_webhook_and_flush(payload)
         self.assertEqual(response.status_code, 200)
         data = response.get_json()
         self.assertEqual(data["status"], "accepted")
-        # Wait for background thread to finish DB write
-        time.sleep(0.3)
+
         conv = db.get_or_create_conversation("919888888888")
         # Early pricing questions should NOT hardcode-escalate (score < 45).
         # The LLM handles it conversationally — stage moves via infer_stage.
@@ -163,32 +188,12 @@ class WebhookTests(unittest.TestCase):
         mock_llm.return_value = "That sounds like a beautiful project. Here are a few hospitality references from our portfolio..."
         mock_send.return_value = {"messages": [{"id": "test.msg"}]}
 
-        payload = {
-            "object": "whatsapp_business_account",
-            "entry": [
-                {
-                    "changes": [
-                        {
-                            "value": {
-                                "messages": [
-                                    {
-                                        "from": "919777777777",
-                                        "id": "wamid.arch",
-                                        "type": "text",
-                                        "text": {"body": "I'm an architect designing a hotel with 50 lights"},
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                }
-            ],
-        }
-        response = self.app.post("/webhook", json=payload)
+        payload = _make_webhook_payload("919777777777", "I'm an architect designing a hotel with 50 lights", msg_id="wamid.arch")
+        response = self._post_webhook_and_flush(payload)
         self.assertEqual(response.status_code, 200)
         data = response.get_json()
         self.assertEqual(data["status"], "accepted")
-        time.sleep(5)
+
         conv = db.get_or_create_conversation("919777777777")
         # Should NOT immediately hand off — should continue conversation
         self.assertNotEqual(conv["stage"], "human_handoff")
@@ -200,32 +205,12 @@ class WebhookTests(unittest.TestCase):
     def test_catalog_request(self, mock_send):
         mock_send.return_value = {"messages": [{"id": "test.msg"}]}
 
-        payload = {
-            "object": "whatsapp_business_account",
-            "entry": [
-                {
-                    "changes": [
-                        {
-                            "value": {
-                                "messages": [
-                                    {
-                                        "from": "919666666666",
-                                        "id": "wamid.cat",
-                                        "type": "text",
-                                        "text": {"body": "Can you send me your cork collection catalog?"},
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                }
-            ],
-        }
-        response = self.app.post("/webhook", json=payload)
+        payload = _make_webhook_payload("919666666666", "Can you send me your cork collection catalog?", msg_id="wamid.cat")
+        response = self._post_webhook_and_flush(payload)
         self.assertEqual(response.status_code, 200)
         data = response.get_json()
         self.assertEqual(data["status"], "accepted")
-        time.sleep(0.3)
+
         conv = db.get_or_create_conversation("919666666666")
         ctx = conv.get("context") or {}
         self.assertTrue(any("uncork" in c.lower() for c in ctx.get("catalogs_sent", [])))
@@ -253,30 +238,10 @@ class WebhookTests(unittest.TestCase):
             },
         )
 
-        payload = {
-            "object": "whatsapp_business_account",
-            "entry": [
-                {
-                    "changes": [
-                        {
-                            "value": {
-                                "messages": [
-                                    {
-                                        "from": phone,
-                                        "id": "wamid.hard1",
-                                        "type": "text",
-                                        "text": {"body": "Sounds good"},
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                }
-            ],
-        }
-        response = self.app.post("/webhook", json=payload)
+        payload = _make_webhook_payload(phone, "Sounds good", msg_id="wamid.hard1")
+        response = self._post_webhook_and_flush(payload)
         self.assertEqual(response.status_code, 200)
-        time.sleep(0.3)
+
         conv = db.get_or_create_conversation(phone)
         self.assertEqual(conv["stage"], "human_handoff")
 
@@ -294,30 +259,10 @@ class WebhookTests(unittest.TestCase):
             },
         )
 
-        payload = {
-            "object": "whatsapp_business_account",
-            "entry": [
-                {
-                    "changes": [
-                        {
-                            "value": {
-                                "messages": [
-                                    {
-                                        "from": phone,
-                                        "id": "wamid.hard2",
-                                        "type": "text",
-                                        "text": {"body": "Okay thanks"},
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                }
-            ],
-        }
-        response = self.app.post("/webhook", json=payload)
+        payload = _make_webhook_payload(phone, "Okay thanks", msg_id="wamid.hard2")
+        response = self._post_webhook_and_flush(payload)
         self.assertEqual(response.status_code, 200)
-        time.sleep(0.3)
+
         conv = db.get_or_create_conversation(phone)
         self.assertEqual(conv["stage"], "human_handoff")
 
@@ -342,30 +287,10 @@ class WebhookTests(unittest.TestCase):
             },
         )
 
-        payload = {
-            "object": "whatsapp_business_account",
-            "entry": [
-                {
-                    "changes": [
-                        {
-                            "value": {
-                                "messages": [
-                                    {
-                                        "from": phone,
-                                        "id": "wamid.hard3",
-                                        "type": "text",
-                                        "text": {"body": "How much will this cost?"},
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                }
-            ],
-        }
-        response = self.app.post("/webhook", json=payload)
+        payload = _make_webhook_payload(phone, "How much will this cost?", msg_id="wamid.hard3")
+        response = self._post_webhook_and_flush(payload)
         self.assertEqual(response.status_code, 200)
-        time.sleep(0.3)
+
         conv = db.get_or_create_conversation(phone)
         self.assertEqual(conv["stage"], "human_handoff")
 
@@ -438,21 +363,17 @@ class WebhookTests(unittest.TestCase):
 
 class WindowNudgeTests(unittest.TestCase):
     def setUp(self):
-        self.db_fd, self.db_path = tempfile.mkstemp(suffix=".db")
-        self._orig_db_path = db.DB_PATH
-        self._orig_database_url = db.DATABASE_URL
-        db.DB_PATH = self.db_path
-        db.DATABASE_URL = ""
+        # Ensure PostgreSQL tables exist (idempotent)
         db.init_db()
+        # Prevent tests from creating real Pipedrive leads
+        self.patcher = patch("core.pipedrive_client.sync_deal")
+        self.mock_sync = self.patcher.start()
+        # Clean stale test data
+        _cleanup_test_data()
 
     def tearDown(self):
-        try:
-            os.close(self.db_fd)
-            os.remove(self.db_path)
-        except (OSError, FileNotFoundError):
-            pass
-        db.DB_PATH = self._orig_db_path
-        db.DATABASE_URL = self._orig_database_url
+        self.patcher.stop()
+        _cleanup_test_data()
 
     @patch("core.whatsapp_api.send_text_message")
     def test_window_closing_nudge_sent(self, mock_send):

@@ -101,6 +101,10 @@ _EXPLICIT_IMAGE_REQUEST_KEYWORDS = [
     "lighting reference", "installation reference", "handcrafted reference",
     "artisanal reference", "earthy look", "wabi sabi style", "rustic reference",
     "contemporary reference", "minimal reference",
+    # Suggestion requests — user wants design direction / recommendations
+    "suggest", "suggestions", "recommend", "recommendations",
+    "what would work", "what do you suggest", "what would you recommend",
+    "give me ideas", "some ideas", "design ideas", "lighting ideas",
     # Project inquiries — user asks for projects/work/examples
     "projects you have done", "projects you have worked on", "projects you have",
     "show me your work", "tell me about your projects", "what projects have you done",
@@ -121,6 +125,24 @@ def _build_materials_styles_block(user_message: str) -> str | None:
     if any(kw in user_lower for kw in _MATERIALS_STYLE_KEYWORDS):
         return _MATERIALS_STYLES_BLOCK
     return None
+
+
+_PRICING_KEYWORDS = [
+    "how much", "pricing", "quote", "estimate", "what is the price", "what's the price",
+    "cost of", "price for", "price range", "cost range", "pricey", "expensive", "costly",
+    "too much", "over budget", "out of budget", "cheaper", "discount", "cost?",
+]
+_INSTALLATION_TIMELINE_KEYWORDS = [
+    "install", "installation", "how long", "delivery time", "lead time",
+    "when can", "how soon", "timeline", "time frame", "timeframe",
+    "turnaround", "how quickly", "how fast", "arrive", "delivered",
+]
+
+
+def _has_pricing_or_timeline_query(user_message: str) -> bool:
+    """Return True if the user message contains pricing or timeline queries."""
+    lowered = user_message.lower()
+    return any(kw in lowered for kw in _PRICING_KEYWORDS) or any(kw in lowered for kw in _INSTALLATION_TIMELINE_KEYWORDS)
 
 
 def _build_matching_projects_block(context: dict, user_message: str | None = None) -> str | None:
@@ -229,10 +251,11 @@ def _build_contextual_projects_block(context: dict, user_message: str | None = N
         return None
 
     preferred_type = context.get("detected_project_type")
+    detected_styles = context.get("detected_styles") or []
     outdoor_terms = media_manager.detect_outdoor_keywords(
         " ".join(filter(None, [
             context.get("detected_space_type", ""),
-            " ".join(context.get("detected_styles", [])),
+            " ".join(detected_styles),
         ]))
     )
     is_outdoor_context = bool(outdoor_terms) or context.get("detected_space_type") in ("Outdoor", "Terrace", "Courtyard", "Balcony", "Garden")
@@ -324,7 +347,7 @@ def _build_contextual_projects_block(context: dict, user_message: str | None = N
     )
 
 
-def build_conversation_context(conversation_id: int, user_message: str, stage: str = "welcomed", nudge: str | None = None, catalog_hint: str | None = None) -> list[dict]:
+def build_conversation_context(conversation_id: int, user_message: str, stage: str = "welcomed", nudge: str | None = None, catalog_hint: str | None = None, image_path: str | None = None) -> list[dict]:
     """Build messages array for LLM.
 
     CRITICAL: One concise system message. All dynamic guidance is combined
@@ -417,6 +440,16 @@ def build_conversation_context(conversation_id: int, user_message: str, stage: s
     if catalog_hint:
         system_parts.append(f"\n--- CATALOG GUIDANCE ---\n{catalog_hint}")
 
+    # Inject vision instructions when user sent a photo
+    if image_path:
+        system_parts.append(
+            "\n--- USER IMAGE ---\n"
+            "The user has shared a photo of their space. "
+            "Briefly describe what you see (room type, ceiling height, style, natural light). "
+            "Then suggest 1-2 relevant Oorjaa projects or collections that would suit this space. "
+            "Keep it to 1-2 short paragraphs."
+        )
+
     # Every-turn template reminder (project-first qualification)
     if stage not in ("human_handoff", "site_visit_scheduled", "resting"):
         from core import lead_scoring
@@ -431,6 +464,7 @@ def build_conversation_context(conversation_id: int, user_message: str, stage: s
             f"\n--- CONVERSATION PROGRESS ---",
             f"Lead temperature: {lead_temperature.upper()}. Template fields known: {filled}/{total}. Outbound turns so far: {outbound_turn_count}.",
         ]
+        has_pricing_query = _has_pricing_or_timeline_query(user_message)
         if lead_temperature == "hot":
             progress_lines.append("Flow: This is a HOT lead. Do NOT ask another question. Append escalate_human action immediately.")
         elif lead_temperature == "warm":
@@ -439,6 +473,16 @@ def build_conversation_context(conversation_id: int, user_message: str, stage: s
             progress_lines.append("Flow: Turn 1-3. This is NURTURE. Do NOT mention past projects or reference images unless the user explicitly asks for them. Do NOT mention catalogs. Ask the next missing question. EXCEPTION: if the user explicitly asks for projects/examples in their first message, you MAY mention 1-2 relevant projects from the injected list.")
         else:
             progress_lines.append("Flow: This is a NURTURE lead. Do NOT mention past projects or reference images unless the user explicitly asks for them. Ask next missing question.")
+
+        # Early pricing guidance: do NOT escalate on pricing until we have enough context
+        if has_pricing_query and outbound_turn_count < 3 and filled < 3:
+            progress_lines.append(
+                "PRICING GUIDANCE: The user asked about pricing or timeline early. "
+                "Do NOT escalate to human. Instead, ask about their budget range and project scope. "
+                "Give a brief 1-sentence explanation that every project is unique and we prepare custom estimates based on scope, materials, and timeline. "
+                "Then ask ONE question about their budget or space."
+            )
+
         system_parts.append(" ".join(progress_lines))
 
         missing = []
@@ -543,6 +587,16 @@ def build_conversation_context(conversation_id: int, user_message: str, stage: s
     # Message history
     for msg in recent:
         if msg.get("content_type") == "image":
+            # Include meaningful image captions as user messages so the LLM
+            # has the user's actual text intent even when sent as a caption.
+            caption = msg.get("caption", "") or msg.get("content", "")
+            if (
+                msg["direction"] == "inbound"
+                and caption
+                and caption.strip()
+                and caption != "(media)"
+            ):
+                messages.append({"role": "user", "content": caption})
             continue
         content = msg.get("content") or msg.get("caption", "")
         if not content or not content.strip():
@@ -550,12 +604,36 @@ def build_conversation_context(conversation_id: int, user_message: str, stage: s
         role = "user" if msg["direction"] == "inbound" else "assistant"
         messages.append({"role": role, "content": content})
 
+    # already_included must ignore image messages because their content is
+    # the caption, which is handled separately above.
     already_included = any(
-        m["content"] == user_message and m.get("direction") == "inbound"
+        m["content"] == user_message
+        and m.get("direction") == "inbound"
+        and m.get("content_type") != "image"
         for m in recent
     )
-    if not already_included:
-        messages.append({"role": "user", "content": user_message})
+    if not already_included and user_message and user_message.strip():
+        if image_path:
+            import base64
+            import mimetypes
+
+            mime_type, _ = mimetypes.guess_type(image_path)
+            mime_type = mime_type or "image/jpeg"
+            try:
+                with open(image_path, "rb") as f:
+                    image_data = base64.b64encode(f.read()).decode("utf-8")
+                messages.append({
+                    "role": "user",
+                    "content": [
+                        {"type": "image", "source": {"type": "base64", "media_type": mime_type, "data": image_data}},
+                        {"type": "text", "text": user_message},
+                    ],
+                })
+            except Exception:
+                logger.warning("Failed to read image %s for Claude vision, falling back to text only", image_path)
+                messages.append({"role": "user", "content": user_message})
+        else:
+            messages.append({"role": "user", "content": user_message})
 
     return messages
 
@@ -688,16 +766,23 @@ def extract_actions(response: str) -> dict:
     return {"action": "none"}
 
 
-def generate(conversation_id: int, user_message: str, temperature: float = 0.7, stage: str = "welcomed", nudge: str | None = None, catalog_hint: str | None = None) -> tuple[str, dict]:
+def generate(conversation_id: int, user_message: str, temperature: float = 0.7, stage: str = "welcomed", nudge: str | None = None, catalog_hint: str | None = None, image_path: str | None = None) -> tuple[str, dict]:
     """Full LLM pipeline: build context, call Claude, fall back to Moonshot, extract actions."""
-    messages = build_conversation_context(conversation_id, user_message, stage=stage, nudge=nudge, catalog_hint=catalog_hint)
+    messages = build_conversation_context(conversation_id, user_message, stage=stage, nudge=nudge, catalog_hint=catalog_hint, image_path=image_path)
 
-    # Primary: Claude (reliable, follows instructions precisely)
+    # Detect if any message contains an image block — Moonshot may not handle vision
+    has_image = any(
+        isinstance(m.get("content"), list) and any(c.get("type") == "image" for c in m.get("content", []))
+        for m in messages
+    )
+
+    # Primary: Claude (reliable, follows instructions precisely, supports vision)
     raw_response = call_claude(messages, temperature=temperature)
     logger.info("Claude response (first 200 chars): %s", raw_response[:200].replace("\n", " "))
 
     # Fallback: Moonshot (cheap, used only if Claude fails)
-    if not raw_response.strip():
+    # Skip Moonshot if the message contains an image — Moonshot does not reliably handle vision
+    if not raw_response.strip() and not has_image:
         logger.info("Claude returned empty — trying Moonshot fallback")
         raw_response = call_moonshot(messages, temperature=temperature)
         logger.info("Moonshot fallback response (first 200 chars): %s", raw_response[:200].replace("\n", " "))

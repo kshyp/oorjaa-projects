@@ -63,7 +63,7 @@ def compute_lead_temperature(
     Warm: 3+ fields AND 2+ outbound turns (turn 3+, but not hot), or materials/aesthetic question with 2+ turns.
     Nurture: < 3 fields, fewer than 2 turns, no materials question, no hot trigger.
     """
-    if filled >= 4 or outbound_turn_count >= 5 or (filled >= 3 and has_pricing_timeline_query):
+    if filled >= 4 or outbound_turn_count >= 5 or (filled >= 3 and outbound_turn_count >= 3 and has_pricing_timeline_query):
         return "hot"
     if (filled >= 3 and outbound_turn_count >= 3) or (is_materials_question and outbound_turn_count >= 3):
         return "warm"
